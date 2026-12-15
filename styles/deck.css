@@ -370,6 +370,12 @@
   height: 1em;
   line-height: 1;
 }
+.reel-strip > span::before {
+  content: attr(data-face);
+}
+.reel-point::before {
+  content: ".";
+}
 
 /* ── Heading and zones ─────────────────────────────────────────── */
 .deck-head {

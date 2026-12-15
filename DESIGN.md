@@ -217,12 +217,31 @@ No Lenis, no film, no scrub, no veil. Level changes apply at once, day/night cro
 - The films play their clean stretches only: desktop 0–7.8s, phone 35.3–47.6s. The last frame is held on a canvas and dissolves back to the start, so there is no hard loop cut.
 - The phone film arrives letterboxed (720×960 picture inside 720×1280). It is reframed so the bands never show.
 - `next/image` everywhere, AVIF/WebP, `preload` only on the hero poster. Night photographs load as their chapter nears, so the light never turns onto an empty frame.
-- `app/icon.svg` is the monogram; `app/opengraph-image.jpg` is the tower at night under its gold line.
+- `app/icon.svg` is the monogram. `npm run icons` draws the favicon, the Apple icon and the manifest icons from it. `app/opengraph-image.jpg` is the tower at night under its gold line.
 
 ## 10. Accessibility and performance floor
 
-WCAG 2.2 AA. Landmarks and one `h1`. 2px visible focus. Touch targets ≥ 44px. Rail exposes `role="slider"` with a spoken value ("Level 22, 74.8 meters, Sky Residences"). Film has a pause control. `100svh` / `100dvh`, no horizontal overflow, LCP < 2.5s, CLS ≈ 0, animation limited to `transform`, `opacity`, `filter`, `clip-path`.
+WCAG 2.2 AA. Landmarks (`header`, `nav`, `main`, `footer`, named sections) and one `h1`. 2px visible focus. Touch targets ≥ 44px. Rail exposes `role="slider"` with a spoken value ("Level 22, 74.8 meters, Sky Residences"). Film has a pause control. `100svh` / `100dvh`, no horizontal overflow, LCP < 2.5s, CLS ≈ 0, animation limited to `transform`, `opacity`, `filter`, `clip-path`.
 
 ## 11. Honesty rules
 
 Layouts, areas and availability are sample data and are labelled illustrative in the deck, the dossier and the closing line. The request form posts to `/api/request`, which reports success only when a delivery webhook is configured and accepts the request.
+
+## 12. Search, previews and AI crawlers
+
+**One file.** `src/lib/site-config.ts` holds the address, names, place, contacts and languages. Metadata, JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt` and the manifest read from it. Empty fields are left out of the output. The address is read while building, so a change needs a redeploy.
+
+**New pages.** Add the path to `routes` for the sitemap and export a `title` and `description` from the page. Canonical link, title suffix and link preview follow from the root layout. A page that sets its own `openGraph` replaces the whole object, so spread the shared fields.
+
+**New languages.** Add them to `locales`. Albanian is `sq` in hreflang, also when its address is `/al`.
+
+**The page is its text.**
+- Everything is in the server's HTML. Hidden starting states depend on the `.js` class, so nothing is hidden where scripts do not run.
+- A heading broken with `<br>` keeps a real space before the break. It never shows, but without it the words join wherever the text is read by a machine.
+- What repeats for effect (strip copies, odometer digits) is painted from `data-*` attributes by CSS, so it is not written into the page.
+- The `h1` opens with the brand, for screen readers: "The Ionis Grand: Sculpted by Light & Sea".
+
+**What we do not claim.**
+- The structured data says `Residence`, not `Hotel` or `LocalBusiness`: those describe a business that is open, with an address and a phone.
+- The tower stage carries `data-nosnippet`, because its availability is sample data and must not be quoted in search results.
+- The source photographs are not listed in the sitemap or the structured data: uncropped, they show the studio's watermark and a neighbouring hotel's sign.

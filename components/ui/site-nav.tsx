@@ -17,7 +17,7 @@ export const TONE_EVENT = "ionis:tone";
  * read on, or while a full-screen instrument (`data-nav="away"`) is in use.
  */
 export function SiteNav() {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
 
   useGSAP(
     () => {
@@ -76,15 +76,15 @@ export function SiteNav() {
   );
 
   return (
-    <div ref={ref} className="site-nav" data-tone="dark" data-hidden="false">
-      <header className="site-bar">
+    <header ref={ref} className="site-nav" data-tone="dark" data-hidden="false">
+      <nav className="site-bar" aria-label="Primary">
         <a href="#top" className="site-mark" aria-label="The Ionis Grand, back to top">
           <Monogram weight={12} className="size-9 shrink-0" />
           <span className="wordmark" translate="no">The Ionis Grand</span>
         </a>
 
         <p className="data site-coordinates">
-          40°27′N · 19°29′E
+          {"40°27′N · 19°29′E "}
           <LocalTime className="site-clock" />
         </p>
 
@@ -104,11 +104,11 @@ export function SiteNav() {
             <ArrowDown className="pill-arrow-down" size={15} strokeWidth={1.75} aria-hidden />
           </a>
         </Magnetic>
-      </header>
+      </nav>
 
       <div className="altitude-line" aria-hidden="true">
         <span className="altitude-fill" />
       </div>
-    </div>
+    </header>
   );
 }

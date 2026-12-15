@@ -21,9 +21,13 @@ export function LocalTime({ className }: { className?: string }) {
     () => "",
   );
   return (
-    <time className={className}>
-      <span className="sr-only">Local time in Vlora </span>
-      {time}
-    </time>
+    <span className={className}>
+      {time ? (
+        <>
+          <span className="sr-only">Local time in Vlora </span>
+          <time>{time}</time>
+        </>
+      ) : null}
+    </span>
   );
 }

@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     qualities: [75, 85],
   },
   turbopack: {
+    // Stated, so a lockfile in a folder above this one is never taken for the root.
+    root: import.meta.dirname,
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
@@ -23,7 +25,16 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
-        source: "/:dir(video|images)/:path*",
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+      {
+        source: "/:dir(video|images|icons)/:path*",
         headers: [
           {
             key: "Cache-Control",

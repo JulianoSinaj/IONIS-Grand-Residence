@@ -9,7 +9,7 @@ import { opening } from "@/lib/opening";
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
+  const titleRef = useRef<HTMLSpanElement>(null);
 
   useGSAP(
     () => {
@@ -36,6 +36,7 @@ export function Hero() {
             mask: "lines",
             linesClass: "split-line",
             autoSplit: true,
+            aria: "none", // whole lines read as they are
             onSplit: (self) => {
               const rise = gsap.from(self.lines, {
                 yPercent: 122,
@@ -87,7 +88,14 @@ export function Hero() {
   );
 
   return (
-    <section ref={ref} id="top" className="hero" data-chapter data-tone="dark">
+    <section
+      ref={ref}
+      id="top"
+      className="hero"
+      data-chapter
+      data-tone="dark"
+      aria-labelledby="hero-title"
+    >
       <HeroFilm>
         <Image
           src="/images/pool-day.webp"
@@ -105,10 +113,13 @@ export function Hero() {
       <div className="hero-dusk" aria-hidden="true" />
 
       <div className="hero-copy">
-        <h1 ref={titleRef} className="hero-title">
-          Sculpted by
-          <br />
-          <em>Light &amp; Sea</em>
+        <h1 id="hero-title" className="hero-title">
+          <span className="sr-only">The Ionis Grand: </span>
+          <span ref={titleRef} className="block">
+            {"Sculpted by "}
+            <br />
+            <em>Light &amp; Sea</em>
+          </span>
         </h1>
         <p className="hero-support enter">
           A 28-story residence and hotel on the Vlora waterfront.

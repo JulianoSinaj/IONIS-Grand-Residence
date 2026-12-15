@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "media": "node scripts/build-elevation.mjs"
+    "media": "node scripts/build-elevation.mjs",
+    "icons": "node scripts/build-icons.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

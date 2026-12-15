@@ -79,7 +79,12 @@ export function Tower({ altimeter, children }: TowerProps) {
 
       <m.div className="tower-clip" style={{ y: at }}>
         <m.div className="tower-plane" style={{ y: back }}>
-          <Image src="/images/elevation/tower-dusk.webp" alt="" {...RASTER} sizes={SIZES} />
+          <Image
+            src="/images/elevation/tower-dusk.webp"
+            alt="Elevation of The Ionis Grand at dusk: a white 28-story tower on a bronze podium, with the lower hotel wing beside it"
+            {...RASTER}
+            sizes={SIZES}
+          />
         </m.div>
       </m.div>
 
@@ -161,7 +166,7 @@ export function Ghost({ floor }: { floor: number | null }) {
     >
       <span className="ghost-line" />
       <span className="ghost-flag data glass backdrop-blur-xl">
-        Level {last}
+        {`Level ${last} `}
         <b>{altitudeOf(last).toFixed(1)} m</b>
       </span>
     </div>

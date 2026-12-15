@@ -4,7 +4,8 @@
  * Odometer digits. Adapted from Motion Primitives "Sliding Number". Changes: all
  * digits derive from one motion value with true carry, so a number never shows a
  * reading the instrument did not pass through; the original springs each digit
- * on its own and lets them disagree mid-flight.
+ * on its own and lets them disagree mid-flight. It is painted by CSS, so it
+ * adds no stray digits to the page's text: write the reading beside it, `sr-only`.
  */
 import { type MotionValue, useTransform } from "motion/react";
 import * as m from "motion/react-m";
@@ -31,7 +32,7 @@ export function Reel({ value, digits, decimals = 0, trim = false, className }: R
       {whole.map((place) => (
         <Digit key={place} value={value} place={place} finest={finest} trim={trim && place > 1} />
       ))}
-      {decimals > 0 ? <span className="reel-point">.</span> : null}
+      {decimals > 0 ? <span className="reel-point" /> : null}
       {parts.map((place) => (
         <Digit key={place} value={value} place={place} finest={finest} trim={false} />
       ))}
@@ -56,7 +57,7 @@ function Digit({ value, place, finest, trim }: DigitProps) {
     <span className="reel-window">
       <m.span className="reel-strip" style={{ y, opacity }}>
         {FACE.map((face, index) => (
-          <span key={index}>{face}</span>
+          <span key={index} data-face={face} />
         ))}
       </m.span>
     </span>

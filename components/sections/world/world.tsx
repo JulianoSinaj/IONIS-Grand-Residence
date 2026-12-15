@@ -21,7 +21,7 @@ const SCENES: { id: string; name: string; sizes: string; day: Shot; night: Shot 
     sizes: "(min-width: 64rem) 82vw, 190vw",
     day: {
       src: "/images/pool-day.webp",
-      alt: "The pool terrace in sunlight: curtained cabanas and a bar between the white tower and the marina",
+      alt: "The pool terrace of The Ionis Grand in sunlight: curtained cabanas and a bar between the white tower and Vlora Marina",
       window: { x: 150, y: 540, w: 888, h: 955 },
     },
     night: {
@@ -36,12 +36,12 @@ const SCENES: { id: string; name: string; sizes: string; day: Shot; night: Shot 
     sizes: "(min-width: 64rem) 66vw, 160vw",
     day: {
       src: "/images/promenade-day.webp",
-      alt: "The waterfront promenade at midday, curving between pines and a pale beach",
+      alt: "The Vlora waterfront promenade at midday, curving between pines and a pale beach",
       window: { x: 290, y: 200, w: 860, h: 1290 },
     },
     night: {
       src: "/images/promenade-night.webp",
-      alt: "The promenade at night under a crescent moon, its path lit from the lamps",
+      alt: "The Vlora waterfront promenade at night under a crescent moon, its path lit from the lamps",
       window: { x: 290, y: 200, w: 860, h: 1290 },
     },
   },
@@ -70,7 +70,7 @@ function Plate({ shot, sizes, loading }: PlateProps) {
 
 const Words = () => (
   <>
-    The same shore,
+    {"The same shore, "}
     <br />
     <em>twelve hours apart</em>
   </>

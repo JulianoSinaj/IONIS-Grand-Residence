@@ -173,7 +173,7 @@ export function HeroFilm({ children }: { children: ReactNode }) {
               className="hero-video"
               muted
               playsInline
-              preload="auto"
+              preload="metadata"
               aria-hidden="true"
               tabIndex={-1}
               disablePictureInPicture

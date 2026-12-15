@@ -146,6 +146,9 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
+.strip-run li[data-repeat]::before {
+  content: attr(data-repeat);
+}
 .strip-run li::after {
   content: "";
   width: 4px;

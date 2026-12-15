@@ -48,7 +48,7 @@ export function Curtain() {
     >
       <div className="curtain-stage">
         <MaskedHeading id="curtain-title" className="curtain-title" start="top 88%">
-          The Ionis
+          {"The Ionis "}
           <br />
           Grand
         </MaskedHeading>
@@ -70,9 +70,6 @@ export function Curtain() {
           </button>
         </Magnetic>
       </div>
-      <footer className="curtain-note">
-        Layouts, areas and availability shown are illustrative. Film and renderings by AhA! Studios.
-      </footer>
     </section>
   );
 }

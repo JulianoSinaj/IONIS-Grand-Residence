@@ -266,7 +266,11 @@ export function Plan({ altimeter, stage, slice, onLeave }: PlanProps) {
                   <Dossier
                     unit={shown}
                     onSee={see}
-                    heading={<Drawer.Title className="dossier-code">{shown.code}</Drawer.Title>}
+                    heading={
+                      <Drawer.Title className="dossier-code" render={<h3 />}>
+                        {shown.code}
+                      </Drawer.Title>
+                    }
                     close={
                       <Drawer.Close className="icon-button" aria-label="Close dossier">
                         <CloseMark />

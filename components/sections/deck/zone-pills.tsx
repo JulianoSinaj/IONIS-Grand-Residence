@@ -23,7 +23,7 @@ export function ZonePills({ altimeter }: { altimeter: Altimeter }) {
             {on ? (
               <m.span className="zone-fill" layoutId="zone-fill" transition={spring.tactile} />
             ) : null}
-            <span className="zone-name">{zone.pill}</span>
+            <span className="zone-name">{zone.pill}</span>{" "}
             <span className="zone-range data" aria-hidden="true">
               {twoDigits(zone.from)}–{twoDigits(zone.to)}
             </span>

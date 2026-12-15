@@ -43,7 +43,8 @@ export function LightDial({ light, ref }: { light: Light; ref: RefObject<HTMLBut
       type="button"
       role="switch"
       aria-checked={night}
-      aria-label="Midnight light"
+      // Both words on the dial, so either can be spoken to press it.
+      aria-label="Daylight, Midnight light"
       className="light-dial glass glass-dense backdrop-blur-xl"
       onClick={() => {
         if (!turned.current) toggle();
@@ -102,7 +103,7 @@ export function LightDial({ light, ref }: { light: Light; ref: RefObject<HTMLBut
         <path className="dial-horizon" d="M-92 4H92" />
       </svg>
       <span className="dial-words" aria-hidden="true">
-        <span data-on={!night}>Daylight</span>
+        <span data-on={!night}>Daylight</span>{" "}
         <span data-on={night}>Midnight</span>
       </span>
     </button>

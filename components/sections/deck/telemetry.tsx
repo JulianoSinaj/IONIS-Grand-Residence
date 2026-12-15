@@ -24,17 +24,18 @@ export function Telemetry({ altimeter, action }: { altimeter: Altimeter; action:
   const zone = zoneOf(active);
 
   return (
-    <aside className="hud glass backdrop-blur-xl" aria-label="Level telemetry">
+    <div className="hud glass backdrop-blur-xl" role="group" aria-label="Level telemetry">
       <div className="hud-level">
-        <span className="hud-label">Level</span>
+        <span className="hud-label">Level</span>{" "}
         <Reel value={level} digits={2} className="hud-numeral" />
+        <span className="sr-only">{active}</span>
         <Compass bearing={225} className="hud-compass" />
       </div>
 
       <dl className="hud-rows data">
-        <Row label="Altitude" reading={`${altitudeOf(active).toFixed(1)} m`}>
+        <Row label="Altitude" reading={altitudeOf(active).toFixed(1)}>
           <Reel value={altitude} digits={2} decimals={1} trim />
-          <span aria-hidden="true"> m</span>
+          <span> m</span>
         </Row>
         <Row label="Zone">{zone.short}</Row>
         <Row label="Orientation">
@@ -42,9 +43,9 @@ export function Telemetry({ altimeter, action }: { altimeter: Altimeter; action:
           <br />
           Marina &amp; Ionian Sea
         </Row>
-        <Row label="Horizon" reading={`${horizonOf(active).toFixed(1)} km`}>
+        <Row label="Horizon" reading={horizonOf(active).toFixed(1)}>
           <Reel value={horizon} digits={2} decimals={1} trim />
-          <span aria-hidden="true"> km</span>
+          <span> km</span>
         </Row>
       </dl>
 
@@ -53,10 +54,11 @@ export function Telemetry({ altimeter, action }: { altimeter: Altimeter; action:
         <p className="hud-count">{availabilityText(active)}</p>
       </div>
       {action}
-    </aside>
+    </div>
   );
 }
 
+/** `reading` is the number a reel in `children` shows, as text. */
 type RowProps = { label: string; children: ReactNode; reading?: string };
 
 function Row({ label, children, reading }: RowProps) {
@@ -64,8 +66,8 @@ function Row({ label, children, reading }: RowProps) {
     <div>
       <dt>{label}</dt>
       <dd>
-        {children}
         {reading ? <span className="sr-only">{reading}</span> : null}
+        {children}
       </dd>
     </div>
   );

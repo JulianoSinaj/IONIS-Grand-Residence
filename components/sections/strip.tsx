@@ -3,7 +3,7 @@
 /**
  * Adapted from Magic UI "Scroll Based Velocity". Changes: no idle loop, so it
  * rests when the page rests; travel is scrubbed by GSAP instead of a per-frame
- * spring; set in the display face; read out once.
+ * spring; set in the display face; written once, the repeats are painted by CSS.
  */
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -38,9 +38,9 @@ export function Strip() {
       <div className="strip-track">
         {COPIES.map((copy) => (
           <ul key={copy} className="strip-run" aria-hidden={copy > 0 || undefined}>
-            {FACTS.map((fact) => (
-              <li key={fact}>{fact}</li>
-            ))}
+            {FACTS.map((fact) =>
+              copy === 0 ? <li key={fact}>{fact}</li> : <li key={fact} data-repeat={fact} />,
+            )}
           </ul>
         ))}
       </div>

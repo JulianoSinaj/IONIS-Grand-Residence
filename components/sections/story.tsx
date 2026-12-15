@@ -101,7 +101,7 @@ export function Story() {
 
       <div className="story-grid">
         <MaskedHeading id="story-title" className="story-title">
-          Every floor
+          {"Every floor "}
           <br />
           <em>is a horizon</em>
         </MaskedHeading>
@@ -112,7 +112,7 @@ export function Story() {
               <div className="crop-plane">
                 <Image
                   src="/images/lobby.webp"
-                  alt="The Grand Lobby: a ring chandelier over a marble and walnut reception desk, with the house mark on a slatted walnut wall"
+                  alt="The Grand Lobby of The Ionis Grand: a ring chandelier over a marble and walnut reception desk, with the house mark on a slatted walnut wall"
                   width={1170}
                   height={1560}
                   quality={85}

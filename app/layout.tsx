@@ -5,6 +5,8 @@ import { RequestProvider } from "@/components/providers/request";
 import { Cursor } from "@/components/ui/cursor";
 import { SiteNav } from "@/components/ui/site-nav";
 import { Veil } from "@/components/ui/veil";
+import { JsonLd } from "@/src/components/seo/JsonLd";
+import { siteConfig } from "@/src/lib/site-config";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -25,24 +27,40 @@ const jetbrains = JetBrains_Mono({
   preload: false,
 });
 
-const title = "The Ionis Grand, a 28-story landmark on the Vlora waterfront";
-const description =
-  "Residences, hotel suites and sky penthouses beside Vlora Marina, Albania. Glide through all 28 floors and open any floorplate.";
+/** Full previews wherever the page is listed. */
+const crawl = {
+  index: true,
+  follow: true,
+  "max-image-preview": "large",
+  "max-snippet": -1,
+  "max-video-preview": -1,
+} as const;
 
+/**
+ * Defaults for every page. "./" is the address of the page itself, and link
+ * previews take their title and description from it, so a new page only has to
+ * name its own. The preview picture is `opengraph-image.jpg` beside this file.
+ */
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
-  title,
-  description,
-  alternates: { canonical: "/" },
+  metadataBase: new URL(siteConfig.siteUrl),
+  applicationName: siteConfig.brandName,
+  title: { default: siteConfig.title, template: siteConfig.titleTemplate },
+  description: siteConfig.description,
+  alternates: { canonical: "./" },
+  robots: { ...crawl, googleBot: crawl },
   openGraph: {
-    title,
-    description,
-    url: "/",
-    siteName: "The Ionis Grand",
     type: "website",
-    locale: "en_US",
+    siteName: siteConfig.brandName,
+    url: "./",
+    locale: siteConfig.locale,
   },
-  twitter: { card: "summary_large_image", title, description },
+  twitter: { card: "summary_large_image" },
+  verification: {
+    google: siteConfig.verification.google || undefined,
+    other: siteConfig.verification.bing
+      ? { "msvalidate.01": siteConfig.verification.bing }
+      : undefined,
+  },
   formatDetection: { telephone: false, address: false, email: false },
 };
 
@@ -52,14 +70,13 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   interactiveWidget: "resizes-content",
   colorScheme: "dark",
-  // --obsidian-950: the top of the page in either system theme.
-  themeColor: "#030711",
+  themeColor: siteConfig.themeColor,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang={siteConfig.language}
       className={`${cormorant.variable} ${jakarta.variable} ${jetbrains.variable}`}
       suppressHydrationWarning
     >
@@ -80,6 +97,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Cursor />
         </MotionRoot>
         <div className="grain" aria-hidden="true" />
+        <JsonLd />
       </body>
     </html>
   );

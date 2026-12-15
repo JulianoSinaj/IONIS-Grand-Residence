@@ -32,7 +32,12 @@ export function Elevation({ altimeter, onEnter }: ElevationProps) {
   );
 
   return (
-    <m.div className="elevation" exit={{ opacity: 0 }} transition={{ duration: duration.panelExit, ease: ease.silkExit }}>
+    <m.div
+      className="elevation"
+      data-nosnippet // availability is sample data: search results must not quote it
+      exit={{ opacity: 0 }}
+      transition={{ duration: duration.panelExit, ease: ease.silkExit }}
+    >
       <m.div
         className="elevation-scene"
         initial={{ scale: 1.14, opacity: 0 }}
