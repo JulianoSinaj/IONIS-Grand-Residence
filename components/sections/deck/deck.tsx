@@ -1,0 +1,123 @@
+"use client";
+
+import { AnimatePresence, LayoutGroup } from "motion/react";
+import * as m from "motion/react-m";
+import { type ComponentType, useEffect, useEffectEvent, useRef, useState } from "react";
+import { Elevation } from "@/components/sections/deck/elevation";
+import type { Plan } from "@/components/sections/deck/plan/plan";
+import { Announcer } from "@/components/ui/announcer";
+import { MaskedHeading } from "@/components/ui/masked-heading";
+import { useAltimeter } from "@/hooks/use-altimeter";
+import { availabilityText, describeLevel, OPENING_LEVEL } from "@/lib/building";
+import { type Edges, sliceWithin } from "@/lib/elevation";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { query } from "@/lib/motion";
+
+type Stage = "tower" | "plan";
+type PlanView = ComponentType<Parameters<typeof Plan>[0]>;
+
+const loadPlan = () => import("@/components/sections/deck/plan/plan").then((mod) => mod.Plan);
+
+/** Chapter 3: the 28-story elevation and blueprint command deck. */
+export function Deck() {
+  const ref = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const towerRef = useRef<HTMLDivElement>(null);
+  const altimeter = useAltimeter(OPENING_LEVEL);
+  const { place, ascend, active } = altimeter;
+  const [stage, setStage] = useState<Stage>("tower");
+  const [visited, setVisited] = useState(false);
+  const [PlanStage, setPlanStage] = useState<PlanView | null>(null);
+
+  /* The building completes itself once: the slice climbs from 01 to 22. */
+  useGSAP(
+    () => {
+      const trigger = ref.current;
+      if (!trigger) return;
+      // The drawings are fetched a screen ahead, so opening one never waits.
+      ScrollTrigger.create({
+        trigger,
+        start: "top 200%",
+        once: true,
+        onEnter: () => void loadPlan().then((view) => setPlanStage(() => view)),
+      });
+      const mm = gsap.matchMedia();
+      mm.add(query.motion, () => {
+        if (trigger.getBoundingClientRect().top < window.innerHeight * 0.5) return;
+        ScrollTrigger.create({ trigger, start: "top 150%", once: true, onEnter: () => place(1) });
+        ScrollTrigger.create({
+          trigger,
+          start: "top 42%",
+          once: true,
+          onEnter: () => ascend(OPENING_LEVEL),
+        });
+      });
+    },
+    { scope: ref },
+  );
+
+  async function enter() {
+    if (!PlanStage) {
+      const view = await loadPlan();
+      setPlanStage(() => view);
+    }
+    setVisited(true);
+    setStage("plan");
+  }
+
+  function slice(box: DOMRect): Edges | null {
+    const tower = towerRef.current?.getBoundingClientRect();
+    return tower ? sliceWithin(active, tower, box) : null;
+  }
+
+  /* The control that was pressed leaves with its stage, so focus moves on with it. */
+  const focused = useRef(stage);
+  const focusStage = useEffectEvent(() => {
+    stageRef.current
+      ?.querySelector<HTMLElement>(`[data-stage-focus="${stage}"]`)
+      ?.focus({ preventScroll: true });
+  });
+  useEffect(() => {
+    if (focused.current === stage) return;
+    focused.current = stage;
+    focusStage();
+  }, [stage]);
+
+  return (
+    <section
+      ref={ref}
+      id="tower"
+      className="deck"
+      data-chapter
+      data-tone="dark"
+      data-nav="away"
+      aria-labelledby="deck-title"
+    >
+      <m.div ref={stageRef} className="deck-stage" data-stage={stage} data-visited={visited} layoutRoot>
+        {/* The tower's place, measurable whichever stage is up. */}
+        <div ref={towerRef} className="tower tower-place" aria-hidden="true" />
+        <LayoutGroup id="deck">
+          <AnimatePresence initial={false}>
+            {stage === "plan" && PlanStage ? (
+              <PlanStage
+                key="plan"
+                altimeter={altimeter}
+                stage={stageRef}
+                slice={slice}
+                onLeave={() => setStage("tower")}
+              />
+            ) : (
+              <Elevation key="tower" altimeter={altimeter} onEnter={enter} />
+            )}
+          </AnimatePresence>
+        </LayoutGroup>
+        <div className="deck-head" inert={stage !== "tower"}>
+          <MaskedHeading id="deck-title" className="deck-title" start="top 88%">
+            Choose your <em>altitude</em>
+          </MaskedHeading>
+        </div>
+        <Announcer text={`${describeLevel(active)}. ${availabilityText(active)}.`} />
+      </m.div>
+    </section>
+  );
+}

@@ -1,0 +1,131 @@
+/* The Ionis Grand: design tokens. Primitive → semantic → component.
+   Rationale and tested contrast ratios: DESIGN.md §3–5. */
+
+/* ── Primitive ─────────────────────────────────────────────────── */
+:root {
+  /* Travertine plinth */
+  --stone-50: oklch(0.972 0.009 70);
+  --stone-100: oklch(0.936 0.018 67);
+  --stone-200: oklch(0.888 0.025 65);
+  --stone-300: oklch(0.82 0.034 63);
+
+  /* Lobby wall */
+  --walnut-900: oklch(0.235 0.028 45);
+  --walnut-700: oklch(0.36 0.04 45);
+  --walnut-500: oklch(0.455 0.042 47);
+
+  /* Brass plate, shaded and lit */
+  --brass-600: oklch(0.5 0.094 68);
+  --champagne-400: oklch(0.775 0.098 76);
+  --champagne-300: oklch(0.845 0.078 80);
+  --champagne-200: oklch(0.905 0.046 84);
+
+  /* Zenith of the night sky */
+  --obsidian-950: oklch(0.128 0.026 262);
+  --obsidian-900: oklch(0.165 0.034 261);
+  --obsidian-800: oklch(0.212 0.042 260);
+  --obsidian-700: oklch(0.275 0.05 258);
+
+  /* Harbour water */
+  --sea-700: oklch(0.255 0.05 247);
+  --sea-600: oklch(0.33 0.062 244);
+
+  --ivory: oklch(0.955 0.012 75);
+  --ivory-muted: oklch(0.775 0.018 75);
+  --ivory-faint: oklch(0.715 0.02 245);
+
+  /* ── Type ─────────────────────────────────────────────────────── */
+  --face-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --face-text: var(--font-jakarta), "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
+  --face-data: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
+  --type-hero: clamp(3.45rem, 1rem + 10.1vw, 10.75rem);
+  --type-display: clamp(2.95rem, 1.15rem + 7.1vw, 8rem);
+  --type-title: clamp(2.15rem, 1.55rem + 2.4vw, 3.9rem);
+  --type-lead: clamp(1.125rem, 1.04rem + 0.36vw, 1.375rem);
+  --type-body: 1rem;
+  --type-label: 0.8125rem;
+  --type-data: 0.75rem;
+
+  /* ── Space ────────────────────────────────────────────────────── */
+  --gutter: clamp(1.25rem, 3.2vw, 3.5rem);
+
+  /* ── Shape ────────────────────────────────────────────────────── */
+  --radius-stone: 3px;
+  --radius-sheet: 28px;
+  --radius-pill: 999px;
+
+  /* ── Layers ───────────────────────────────────────────────────── */
+  --z-nav: 40;
+  --z-sheet: 60;
+  --z-veil: 80;
+  --z-cursor: 90;
+  --z-grain: 95;
+
+  /* ── Motion (mirrors lib/motion.ts) ───────────────────────────── */
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-silk: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-touch: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-press: 140ms;
+  --dur-hover: 220ms;
+  --dur-panel: 420ms;
+}
+
+/* ── Semantic ──────────────────────────────────────────────────── */
+:root,
+[data-tone="dark"] {
+  --surface: var(--obsidian-900);
+  --ink: var(--ivory);
+  --ink-muted: var(--ivory-muted);
+  --accent: var(--champagne-300);
+  --line: oklch(0.955 0.012 75 / 0.14);
+  --line-strong: oklch(0.955 0.012 75 / 0.32);
+  --focus: var(--champagne-300);
+
+  /* Component: frosted glass */
+  --glass: oklch(0.2 0.04 260 / 0.52);
+  --glass-dense: oklch(0.175 0.036 260 / 0.8);
+  --glass-line: oklch(0.955 0.012 75 / 0.16);
+  --glass-sheen: oklch(0.98 0.01 80 / 0.14);
+  --glass-shadow:
+    0 1px 1px oklch(0.1 0.02 262 / 0.24), 0 8px 18px -6px oklch(0.1 0.02 262 / 0.34),
+    0 32px 64px -24px oklch(0.08 0.02 262 / 0.6);
+
+  /* Component: the one solid action */
+  --action: var(--champagne-300);
+  --action-ink: var(--obsidian-950);
+  --action-hover: var(--champagne-200);
+
+  /* Component: blueprint */
+  --plan-paper: oklch(0.158 0.036 261);
+  --plan-slab: oklch(0.216 0.045 259);
+  --plan-wall: oklch(0.47 0.045 256);
+  --plan-line: oklch(0.93 0.018 84);
+  --plan-fine: oklch(0.82 0.022 84);
+  --plan-glass: oklch(0.83 0.06 232);
+  --plan-sea: oklch(0.68 0.075 238);
+  --plan-pool: oklch(0.43 0.072 232);
+  --plan-lamp: oklch(0.74 0.125 70);
+}
+
+[data-tone="light"] {
+  --surface: var(--stone-100);
+  --ink: var(--walnut-900);
+  --ink-muted: var(--walnut-500);
+  --accent: var(--brass-600);
+  --line: oklch(0.235 0.028 45 / 0.16);
+  --line-strong: oklch(0.235 0.028 45 / 0.36);
+  --focus: var(--brass-600);
+
+  --glass: oklch(0.972 0.009 70 / 0.5);
+  --glass-dense: oklch(0.972 0.009 70 / 0.82);
+  --glass-line: oklch(0.235 0.028 45 / 0.14);
+  --glass-sheen: oklch(1 0 0 / 0.6);
+  --glass-shadow:
+    0 1px 1px oklch(0.235 0.028 45 / 0.06), 0 10px 20px -8px oklch(0.235 0.028 45 / 0.16),
+    0 32px 60px -28px oklch(0.235 0.028 45 / 0.3);
+
+  --action: var(--walnut-900);
+  --action-ink: var(--stone-50);
+  --action-hover: var(--walnut-700);
+}

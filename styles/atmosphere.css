@@ -1,0 +1,331 @@
+/* Chapter 4: one shore, two lights. Night is a second layer of everything,
+   opened by one circle from the dial (hooks/use-light.ts). */
+.world {
+  --view: max(100svh, 36rem);
+  position: relative;
+  z-index: 1;
+  overflow: clip;
+  isolation: isolate;
+  height: var(--view);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  color: var(--ink);
+  background:
+    radial-gradient(120% 60% at 50% 100%, oklch(0.93 0.036 74), transparent 70%),
+    linear-gradient(to bottom, var(--stone-100), var(--stone-200));
+}
+[data-night] {
+  clip-path: circle(0);
+}
+.world-night {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(90% 50% at 50% 100%, oklch(0.4 0.07 66 / 0.55), transparent 72%),
+    linear-gradient(to bottom, var(--obsidian-950), var(--obsidian-900) 55%, var(--sea-700));
+}
+
+.world-head {
+  display: grid;
+  padding: calc(4.75rem + env(safe-area-inset-top, 0px)) var(--gutter) 1.25rem;
+}
+.world-title {
+  grid-area: 1 / 1;
+  font-family: var(--face-display);
+  font-size: clamp(2.15rem, 11vw, 4.25rem);
+  font-weight: 300;
+  line-height: 0.96;
+  letter-spacing: -0.024em;
+  white-space: nowrap;
+}
+/* Both copies keep their own ink whatever the tone of the section is. */
+.world-title:not(.world-title-night) {
+  color: var(--walnut-900);
+}
+.world-title-night {
+  color: var(--ivory);
+  pointer-events: none;
+}
+
+.world-track {
+  display: flex;
+  gap: 0.625rem;
+  min-height: 0;
+  padding-inline: var(--gutter);
+  overflow: auto clip;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+}
+.world-track::-webkit-scrollbar {
+  display: none;
+}
+.world-scene {
+  flex: none;
+  width: 84%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  scroll-snap-align: start;
+}
+.world-scene:last-child {
+  scroll-snap-align: end;
+}
+.world-scene figcaption {
+  font-size: var(--type-label);
+  font-weight: 500;
+  transition: color 300ms var(--ease-touch);
+}
+.world-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: clip;
+  border-radius: var(--radius-stone);
+  background: var(--stone-300);
+}
+.world-frame > div {
+  position: absolute;
+  inset: 0;
+}
+
+/* A window of the source, scaled to cover its frame and never shown past its
+   own edges. 6% is spare for the drift. */
+.plate {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  container-type: size;
+}
+.plate-drift {
+  --cover: calc(max(100cqw, 100cqh * var(--w) / var(--h)) * 1.07);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--cover);
+  height: calc(var(--cover) * var(--h) / var(--w));
+  margin-left: calc(var(--cover) / -2);
+  margin-top: calc(var(--cover) * var(--h) / var(--w) / -2);
+  overflow: clip;
+}
+.plate img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  width: calc(1170 / var(--w) * 100%);
+  left: calc(var(--x) / var(--w) * -100%);
+  top: calc(var(--y) / var(--h) * -100%);
+}
+
+.world-copy {
+  display: none;
+}
+
+/* ── The dial ──────────────────────────────────────────────────── */
+.light-dial {
+  --size: 9.25rem;
+  position: relative;
+  z-index: 2;
+  justify-self: center;
+  width: var(--size);
+  height: var(--size);
+  margin: -5.25rem 0 calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  border-radius: 50%;
+  color: var(--ink);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform var(--dur-press) var(--ease-touch),
+    background-color 300ms var(--ease-touch),
+    border-color 300ms var(--ease-touch),
+    color 300ms var(--ease-touch);
+}
+/* Narrow phones: lower, so the first picture keeps its name. */
+@media (max-width: 22rem) {
+  .light-dial {
+    --size: 8.5rem;
+    margin-top: -2.5rem;
+  }
+}
+.light-dial:active {
+  transform: scale(0.98);
+}
+.light-dial svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+.light-dial .dial-tick {
+  stroke: currentColor;
+  stroke-opacity: 0.5;
+}
+.light-dial .dial-horizon {
+  stroke: var(--accent);
+  stroke-width: 1.2;
+}
+.light-dial .dial-sun {
+  fill: oklch(0.8 0.125 76);
+}
+.light-dial .dial-halo {
+  fill: oklch(0.83 0.11 80 / 0.28);
+}
+.light-dial .dial-moon {
+  fill: var(--champagne-200);
+}
+.dial-words {
+  position: absolute;
+  inset: 56% 0 auto;
+  display: grid;
+  gap: 0.2rem;
+  justify-items: center;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.dial-words span {
+  color: var(--ink-muted);
+  transition:
+    opacity 300ms var(--ease-touch),
+    color 300ms var(--ease-touch);
+}
+.dial-words [data-on="true"] {
+  color: var(--accent);
+  opacity: 1;
+}
+
+@media (min-width: 64rem) {
+  .world {
+    --drop: calc(var(--view) * 0.3);
+    --seam: 54%;
+    display: block;
+    height: calc(var(--view) + var(--drop));
+  }
+  .world-head {
+    position: absolute;
+    left: var(--seam);
+    right: 0;
+    top: 0;
+    height: var(--drop);
+    padding: 0 var(--gutter) clamp(1.25rem, 3svh, 2.25rem);
+    align-items: end;
+  }
+  .world-title {
+    font-size: clamp(3rem, min(5.4vw, 11svh), 6.5rem);
+  }
+  .world-track {
+    display: contents;
+  }
+  .world-scene {
+    display: block;
+    width: auto;
+  }
+  .world-frame {
+    position: absolute;
+    height: var(--view);
+    border-radius: 0;
+  }
+  [data-scene="pool"] .world-frame {
+    inset: 0 auto auto 0;
+    width: var(--seam);
+  }
+  [data-scene="promenade"] .world-frame {
+    inset: auto 0 0 auto;
+    width: calc(100% - var(--seam));
+  }
+  .world-scene figcaption {
+    position: absolute;
+    top: calc(var(--view) + 1.5rem);
+    font-size: 1rem;
+  }
+  [data-scene="pool"] figcaption {
+    left: var(--gutter);
+  }
+  [data-scene="promenade"] figcaption {
+    right: calc(100% - var(--seam) + 1.5rem);
+    top: auto;
+    bottom: 1.5rem;
+  }
+  .world-copy {
+    display: block;
+    position: absolute;
+    left: var(--gutter);
+    bottom: 1.5rem;
+    max-width: 27rem;
+    transition: color 300ms var(--ease-touch);
+  }
+  .light-dial {
+    --size: clamp(11.75rem, 15vw, 17rem);
+    position: absolute;
+    left: calc(var(--seam) - var(--size) / 2);
+    top: calc(var(--view) * 0.6 - var(--size) / 2);
+    margin: 0;
+  }
+  .dial-words {
+    font-size: 0.8125rem;
+    gap: 0.35rem;
+  }
+}
+
+/* ── Closing curtain ───────────────────────────────────────────── */
+.curtain {
+  position: relative;
+  overflow: clip;
+  min-height: max(100svh, 34rem);
+  display: grid;
+  background:
+    radial-gradient(70% 46% at 50% 66%, oklch(0.4 0.07 66 / 0.36), transparent 72%),
+    linear-gradient(to bottom, var(--obsidian-950), var(--obsidian-900));
+  color: var(--ink);
+}
+.curtain-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem var(--gutter) 7rem;
+  text-align: center;
+}
+.curtain-title {
+  font-family: var(--face-display);
+  font-size: min(18.8vw, 27svh);
+  font-weight: 300;
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.curtain-horizon {
+  width: min(34rem, 72vw);
+  height: 1px;
+  margin: clamp(1.75rem, 5svh, 3.25rem) 0 1.5rem;
+  background: linear-gradient(to right, transparent, var(--champagne-300), transparent);
+}
+.curtain-place {
+  margin-bottom: clamp(2rem, 5svh, 3rem);
+  font-size: clamp(0.8125rem, 0.95vw, 1.0625rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.curtain-pill {
+  min-height: 3.5rem;
+  padding-inline: 2.25rem;
+  font-size: 0.9375rem;
+}
+.curtain-note {
+  position: absolute;
+  inset: auto var(--gutter) calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  font-size: var(--type-data);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink-muted);
+}

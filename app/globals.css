@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@import "../styles/shell.css";
+@import "../styles/hero.css";
+@import "../styles/story.css";
+@import "../styles/deck.css";
+@import "../styles/blueprint.css";
+@import "../styles/atmosphere.css";
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-obsidian-950: var(--obsidian-950);
+  --color-obsidian-900: var(--obsidian-900);
+  --color-stone-100: var(--stone-100);
+  --color-champagne-300: var(--champagne-300);
+
+  --font-display: var(--face-display);
+  --font-sans: var(--face-text);
+  --font-mono: var(--face-data);
+
+  --text-hero: var(--type-hero);
+  --text-hero--line-height: 0.86;
+  --text-hero--letter-spacing: -0.028em;
+  --text-display: var(--type-display);
+  --text-display--line-height: 0.9;
+  --text-display--letter-spacing: -0.024em;
+  --text-title: var(--type-title);
+  --text-title--line-height: 1;
+  --text-title--letter-spacing: -0.015em;
+  --text-lead: var(--type-lead);
+  --text-lead--line-height: 1.55;
+  --text-body: var(--type-body);
+  --text-body--line-height: 1.6;
+  --text-label: var(--type-label);
+  --text-label--line-height: 1.35;
+  --text-data: var(--type-data);
+  --text-data--line-height: 1.4;
+}

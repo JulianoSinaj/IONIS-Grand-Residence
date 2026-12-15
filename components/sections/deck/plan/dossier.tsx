@@ -1,0 +1,151 @@
+"use client";
+
+import { ArrowRight, ArrowUpRight, X } from "lucide-react";
+import type { ReactNode } from "react";
+import { useRequest } from "@/components/providers/request";
+import { Magnetic } from "@/components/ui/magnetic";
+import { StatusMark } from "@/components/ui/status-mark";
+import {
+  altitudeOf,
+  compassPoint,
+  nearestAvailable,
+  STATUS_LABEL,
+  type Unit,
+  zoneOf,
+} from "@/lib/building";
+import { onBearing } from "@/lib/plan/geometry";
+import { plateOf } from "@/lib/plan/plates";
+
+type DossierProps = {
+  unit: Unit;
+  /** The heading and close control, supplied by whichever container holds it. */
+  heading: ReactNode;
+  close: ReactNode;
+  onSee: (unit: Unit) => void;
+};
+
+/** One residence on one sheet of glass. Shared by the side panel and the phone sheet. */
+export function Dossier({ unit, heading, close, onSee }: DossierProps) {
+  const zone = zoneOf(unit.level);
+  const plan = plateOf(zone.id).units.find(({ position }) => position === unit.position);
+  if (!plan) return null;
+
+  return (
+    <div className="dossier">
+      <header className="dossier-head">
+        {heading}
+        <p className="dossier-state" data-status={unit.status}>
+          <StatusMark status={unit.status} />
+          {STATUS_LABEL[unit.status]}
+        </p>
+        {close}
+      </header>
+      <p className="dossier-type">{unit.typology}</p>
+
+      <dl className="dossier-rows data">
+        <div>
+          <dt>Floor</dt>
+          <dd>
+            Level {unit.level}, {zone.short}
+          </dd>
+        </div>
+        <div>
+          <dt>Altitude</dt>
+          <dd>{altitudeOf(unit.level).toFixed(1)} m</dd>
+        </div>
+      </dl>
+
+      <div className="dossier-view">
+        <Dial bearing={unit.bearing} spread={unit.spread} />
+        <p>
+          <b>
+            {unit.bearing}° {compassPoint(unit.bearing)}
+          </b>
+          {unit.spread}° of open view over the marina and the Ionian Sea
+        </p>
+      </div>
+
+      <Proportions interior={plan.interior} terrace={plan.terrace} />
+      <Action unit={unit} onSee={onSee} />
+    </div>
+  );
+}
+
+/** Interior against terrace, drawn to scale. */
+function Proportions({ interior, terrace }: { interior: number; terrace: number }) {
+  return (
+    <div className="dossier-areas">
+      <p className="dossier-areas-label">Illustrative Layout</p>
+      <div className="dossier-bar" aria-hidden="true">
+        <i style={{ flexGrow: interior }} />
+        <i style={{ flexGrow: terrace }} data-part="terrace" />
+      </div>
+      <dl>
+        <div style={{ flexGrow: interior }}>
+          <dt>Interior</dt>
+          <dd>{interior} m²</dd>
+        </div>
+        <div style={{ flexGrow: terrace }}>
+          <dt>Terrace</dt>
+          <dd>{terrace} m²</dd>
+        </div>
+      </dl>
+    </div>
+  );
+}
+
+/** North up, with the width of the view as a lit sector. */
+function Dial({ bearing, spread }: { bearing: number; spread: number }) {
+  // `onBearing` is turned for the sheet; on this dial north is at the top.
+  const at = (degrees: number, radius: number) =>
+    onBearing([0, 0], radius, degrees + 45).map((value) => value.toFixed(2)).join(" ");
+  const [from, to] = [bearing - spread / 2, bearing + spread / 2];
+  return (
+    <svg viewBox="-56 -56 112 112" className="dial" aria-hidden="true" focusable="false">
+      <circle r="46" className="dial-line" />
+      <path className="dial-sector" d={`M0 0L${at(from, 46)}A46 46 0 ${spread > 180 ? 1 : 0} 1 ${at(to, 46)}Z`} />
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((degrees) => (
+        <path key={degrees} className="dial-line" d={`M${at(degrees, 46)}L${at(degrees, degrees % 90 ? 42 : 38)}`} />
+      ))}
+      <path className="dial-needle" d={`M0 0L${at(bearing, 46)}`} />
+      <circle r="2.6" className="dial-pin" />
+      <text y="-26" textAnchor="middle" className="dial-north">
+        N
+      </text>
+    </svg>
+  );
+}
+
+function Action({ unit, onSee }: { unit: Unit; onSee: (unit: Unit) => void }) {
+  const request = useRequest();
+  if (unit.status === "available") {
+    return (
+      <Magnetic className="dossier-pull" pull={0.16}>
+        <button
+          type="button"
+          className="pill pill-solid dossier-pill"
+          onClick={() =>
+            request({
+              id: unit.code,
+              title: `Residence ${unit.code}`,
+              lead: "Leave one address and the residence team will send you its dossier.",
+            })
+          }
+        >
+          Request Private Dossier
+          <ArrowUpRight className="pill-arrow" size={16} strokeWidth={1.75} aria-hidden />
+        </button>
+      </Magnetic>
+    );
+  }
+  const next = nearestAvailable(unit);
+  if (!next) return <p className="dossier-none">No other floor has this layout available.</p>;
+  return (
+    <button type="button" className="pill pill-glass glass dossier-pill" onClick={() => onSee(next)}>
+      See {next.code}, available
+      <ArrowRight className="pill-arrow-right" size={16} strokeWidth={1.75} aria-hidden />
+    </button>
+  );
+}
+
+export const CloseMark = () => <X size={18} strokeWidth={1.75} aria-hidden />;

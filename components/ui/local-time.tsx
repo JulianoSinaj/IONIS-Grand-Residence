@@ -1,0 +1,29 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+
+const clock = new Intl.DateTimeFormat("en-GB", {
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "Europe/Tirane",
+});
+
+function everyFewSeconds(notify: () => void) {
+  const id = window.setInterval(notify, 5000);
+  return () => window.clearInterval(id);
+}
+
+/** The time at the building. Empty on the server, where there is no "now". */
+export function LocalTime({ className }: { className?: string }) {
+  const time = useSyncExternalStore(
+    everyFewSeconds,
+    () => clock.format(new Date()),
+    () => "",
+  );
+  return (
+    <time className={className}>
+      <span className="sr-only">Local time in Vlora </span>
+      {time}
+    </time>
+  );
+}

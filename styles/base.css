@@ -1,0 +1,247 @@
+/* Base: document defaults and the platform fixes that make a page feel native. */
+@layer base {
+  html {
+    background: var(--obsidian-950);
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: oklch(0.6 0.03 80 / 0.5) transparent;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+  .lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  body {
+    background: var(--obsidian-950);
+    color: var(--ink);
+    font-family: var(--face-text);
+    font-size: var(--type-body);
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--face-display);
+    font-weight: 400;
+    font-variant-numeric: lining-nums;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  a,
+  [role="button"],
+  [role="slider"],
+  [role="switch"] {
+    touch-action: manipulation;
+  }
+  button,
+  [role="button"],
+  [role="slider"],
+  [role="switch"] {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    cursor: pointer;
+  }
+  input {
+    font-size: max(1rem, 16px);
+  }
+  img,
+  video,
+  svg {
+    display: block;
+  }
+  img,
+  video {
+    -webkit-user-drag: none;
+  }
+
+  ::selection {
+    background: var(--champagne-300);
+    color: var(--obsidian-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  /* Telemetry text: the only place mono type is allowed. */
+  .data {
+    font-family: var(--face-data);
+    font-size: var(--type-data);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+  }
+
+  .hairline {
+    background: var(--line);
+    height: 1px;
+  }
+
+  .skip-link {
+    position: fixed;
+    z-index: calc(var(--z-veil) + 1);
+    left: var(--gutter);
+    top: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-pill);
+    background: var(--champagne-300);
+    color: var(--obsidian-950);
+    font-size: var(--type-label);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+
+  /* Frosted architectural glass. Pair with `backdrop-blur-xl`. */
+  .glass {
+    background: linear-gradient(160deg, var(--glass-sheen), transparent 38%), var(--glass);
+    border: 1px solid var(--glass-line);
+    box-shadow:
+      inset 0 1px 0 var(--glass-sheen),
+      var(--glass-shadow);
+  }
+  .glass-dense {
+    background: linear-gradient(160deg, var(--glass-sheen), transparent 30%), var(--glass-dense);
+  }
+  @supports not (backdrop-filter: blur(1px)) {
+    .glass {
+      background: var(--glass-dense);
+    }
+  }
+
+  /* Pills. One solid action, one glass action. */
+  .pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border-radius: var(--radius-pill);
+    font-size: var(--type-label);
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      transform var(--dur-press) var(--ease-touch),
+      background-color var(--dur-hover) var(--ease-touch),
+      border-color var(--dur-hover) var(--ease-touch),
+      color var(--dur-hover) var(--ease-touch),
+      opacity var(--dur-hover) var(--ease-touch);
+  }
+  .pill:active {
+    transform: scale(0.97);
+  }
+  .pill-solid {
+    background: var(--action);
+    color: var(--action-ink);
+  }
+  .pill-glass {
+    color: var(--ink);
+  }
+  .pill-glow {
+    box-shadow:
+      0 0 0 1px oklch(0.905 0.046 84 / 0.5),
+      0 0 28px -2px oklch(0.845 0.078 80 / 0.45),
+      0 0 90px 6px oklch(0.775 0.098 76 / 0.28);
+  }
+  .pill svg,
+  .icon-button svg {
+    flex: none;
+    transition: transform var(--dur-hover) var(--ease-touch);
+  }
+
+  .icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-pill);
+    color: var(--ink);
+    transition:
+      transform var(--dur-press) var(--ease-touch),
+      background-color var(--dur-hover) var(--ease-touch),
+      color var(--dur-hover) var(--ease-touch),
+      opacity var(--dur-hover) var(--ease-touch);
+  }
+  .icon-button:active {
+    transform: scale(0.94);
+  }
+  .icon-button:disabled,
+  .icon-button[aria-disabled="true"] {
+    opacity: 0.34;
+    cursor: default;
+    transform: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pill-solid:hover {
+      background: var(--action-hover);
+    }
+    .pill-glass:hover {
+      border-color: var(--line-strong);
+    }
+    .pill:hover .pill-arrow {
+      transform: translate(2px, -2px);
+    }
+    .pill:hover .pill-arrow-down {
+      transform: translateY(2px);
+    }
+    .icon-button:not(:disabled, [aria-disabled="true"]):hover {
+      background: color-mix(in oklab, var(--ink) 9%, transparent);
+    }
+  }
+}
+
+/* An art-directed window onto a 1170×1560 photograph. `--x --y --w --h` name the
+   part of the source that fills the frame, in source pixels, so a breakpoint
+   re-crops by changing numbers rather than files. */
+@layer components {
+  .crop {
+    position: relative;
+    overflow: clip;
+    aspect-ratio: var(--w) / var(--h);
+    background: var(--walnut-700);
+  }
+  .crop-drift,
+  .crop-plane {
+    position: absolute;
+    inset: 0;
+  }
+  .crop-plane {
+    transform-origin: 50% 0;
+  }
+  .crop img {
+    position: absolute;
+    max-width: none;
+    height: auto;
+    width: calc(1170 / var(--w) * 100%);
+    left: calc(var(--x) / var(--w) * -100%);
+    top: calc(var(--y) / var(--h) * -100%);
+  }
+}

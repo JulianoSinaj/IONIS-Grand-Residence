@@ -1,0 +1,358 @@
+/* Shell: veil, navigation, scroll hairline, cursor, grain. */
+
+/* ── Opening veil ──────────────────────────────────────────────── */
+.veil {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-veil);
+  contain: strict;
+}
+.js .veil {
+  display: block;
+  /* Failsafe: if the timeline never starts, get out of the way. */
+  animation: step-aside 400ms var(--ease-silk) 6s forwards;
+}
+@keyframes step-aside {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.veil-half {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60vw 70vh at 50% 46%, oklch(0.24 0.05 258 / 0.7), transparent 70%),
+    var(--obsidian-950);
+}
+.veil-left {
+  clip-path: inset(0% 50% 0% 0%);
+}
+.veil-right {
+  clip-path: inset(0% 0% 0% 50%);
+}
+.veil-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    oklch(0.845 0.078 80 / 0.2),
+    var(--champagne-200) 50%,
+    var(--champagne-300)
+  );
+  box-shadow: 0 0 22px 1px oklch(0.845 0.078 80 / 0.55);
+  animation: veil-rise 850ms var(--ease-curtain) 250ms both;
+}
+@keyframes veil-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+.veil-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(5.5rem, 9vw, 8rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  padding: 0.35rem;
+  border-radius: 50%;
+  color: var(--champagne-300);
+  /* Hides the light-line behind the mark; mixed to the glow it sits on. */
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, oklch(0.24 0.05 258) 68%, var(--obsidian-950)) 82%,
+    transparent
+  );
+}
+.veil-mark [data-mark="arc"],
+.veil-mark [data-mark="bar"] {
+  stroke-dasharray: 1;
+  animation: veil-draw 950ms var(--ease-curtain) both;
+}
+.veil-mark [data-mark="bar"] {
+  animation-duration: 560ms;
+  animation-delay: 420ms;
+}
+.veil-mark [data-mark="fill"] {
+  animation: veil-fill 300ms var(--ease-touch) 780ms both;
+}
+@keyframes veil-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes veil-fill {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Text that GSAP will split waits, with the same failsafe. */
+.js .masked,
+.js .enter {
+  visibility: hidden;
+  animation: show-anyway 1ms 6s forwards;
+}
+@keyframes show-anyway {
+  to {
+    visibility: visible;
+  }
+}
+/* Room for ascenders and tails inside each mask. The space is given back on one
+   side only: negative margins on both would collapse between lines and the
+   heading would shrink when the split is undone. */
+.split-line-mask {
+  top: -0.22em;
+  padding-block: 0.22em;
+  margin-bottom: -0.44em;
+}
+
+/* ── Navigation ────────────────────────────────────────────────── */
+.site-nav {
+  color: var(--ink);
+  transition: color 420ms var(--ease-touch);
+}
+.site-bar {
+  position: fixed;
+  z-index: var(--z-nav);
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: calc(0.875rem + env(safe-area-inset-top, 0px))
+    max(var(--gutter), env(safe-area-inset-right, 0px)) 0.875rem
+    max(var(--gutter), env(safe-area-inset-left, 0px));
+  pointer-events: none;
+  transition:
+    transform 520ms var(--ease-reveal),
+    opacity 260ms var(--ease-touch),
+    visibility 0s;
+}
+/* Photographs pass behind the bar in both lights, so it brings its own ground.
+   The film has a vignette already and starts without one. */
+.site-bar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -1.5rem;
+  pointer-events: none;
+  opacity: 0;
+  backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(to bottom, black 48%, transparent);
+  mask-image: linear-gradient(to bottom, black 48%, transparent);
+  transition:
+    opacity 420ms var(--ease-touch),
+    background-color 420ms var(--ease-touch);
+}
+.site-nav[data-tone="light"] .site-bar::before {
+  background-color: color-mix(in oklab, var(--surface) 86%, transparent);
+  opacity: 1;
+}
+.site-bar > * {
+  pointer-events: auto;
+}
+.site-nav[data-hidden="true"] .site-bar:not(:focus-within) {
+  transform: translateY(-105%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 320ms var(--ease-silk),
+    opacity 260ms var(--ease-touch),
+    visibility 0s 320ms;
+}
+.site-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  justify-self: start;
+}
+.wordmark {
+  font-family: var(--face-display);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.site-coordinates {
+  display: none;
+  align-items: baseline;
+  gap: 1.1rem;
+  color: var(--ink);
+}
+.site-clock {
+  min-width: 5ch;
+}
+@media (max-width: 40rem) {
+  .site-bar {
+    gap: 0.625rem;
+  }
+  .site-mark {
+    gap: 0.5625rem;
+  }
+  .site-mark svg {
+    width: 2rem;
+    height: 2rem;
+  }
+  .wordmark {
+    font-size: clamp(0.8125rem, 4vw, 1.0625rem);
+    letter-spacing: 0.055em;
+  }
+  .site-bar .pill {
+    padding-inline: 1rem;
+  }
+  .site-bar .pill svg {
+    display: none;
+  }
+}
+@media (min-width: 64rem) {
+  .site-bar {
+    grid-template-columns: 1fr auto 1fr;
+    padding-top: 1.25rem;
+  }
+  .site-coordinates {
+    display: flex;
+  }
+  .wordmark {
+    font-size: 1.1875rem;
+  }
+}
+
+/* Phones with larger type: the bar gives up air before it gives up words. */
+@media (max-width: 19.9rem) {
+  .site-bar {
+    gap: 0.5rem;
+  }
+  .wordmark {
+    font-size: 3.4vw;
+    letter-spacing: 0.03em;
+  }
+}
+
+/* Scroll position as a hairline that fills from the roof down. */
+.altitude-line {
+  position: fixed;
+  z-index: var(--z-nav);
+  right: 0.1875rem;
+  top: 22vh;
+  width: 1px;
+  height: 56vh;
+  background: var(--line);
+  pointer-events: none;
+}
+.altitude-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+@media (min-width: 64rem) {
+  .altitude-line {
+    right: calc(var(--gutter) * 0.42);
+  }
+}
+
+/* ── Cursor ────────────────────────────────────────────────────── */
+.has-cursor,
+.has-cursor *:not(input, textarea, select) {
+  cursor: none;
+}
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 160ms var(--ease-touch);
+}
+.cursor[data-shown="true"] {
+  opacity: 1;
+}
+.cursor[data-state="native"] {
+  opacity: 0;
+}
+.cursor-ring,
+.cursor-cross {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.cursor-ring i {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  left: -19px;
+  top: -19px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.55;
+  transition:
+    transform 320ms var(--ease-touch),
+    opacity 220ms var(--ease-touch);
+}
+.cursor-cross i {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 13px;
+  height: 13px;
+  background:
+    linear-gradient(currentColor, currentColor) center / 13px 1px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 1px 13px no-repeat;
+  transition: transform 260ms var(--ease-touch);
+}
+.cursor[data-state="link"] .cursor-ring i {
+  transform: scale(1.4);
+  opacity: 0.9;
+}
+.cursor[data-state="link"] .cursor-cross i {
+  transform: rotate(45deg) scale(0.7);
+}
+.cursor[data-state="level"] .cursor-ring i {
+  transform: scale(0.36);
+  opacity: 1;
+}
+.cursor[data-state="level"] .cursor-cross i {
+  transform: scaleX(2.4) scaleY(0.4);
+}
+.cursor[data-pressed="true"] .cursor-ring i {
+  transform: scale(0.82);
+}
+
+/* ── Film grain ────────────────────────────────────────────────── */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 2.4 -.9'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .veil {
+    display: none;
+  }
+  .js .masked,
+  .js .enter {
+    visibility: visible;
+    animation: none;
+  }
+  .cursor {
+    display: none;
+  }
+}
