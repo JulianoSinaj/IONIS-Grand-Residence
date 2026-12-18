@@ -41,15 +41,15 @@
 .residences-teaser-title,
 .residences-intro-title {
   font-family: var(--face-display);
-  font-size: var(--type-display);
-  font-weight: 400;
+  font-size: var(--type-heading);
+  font-weight: var(--weight-heading);
   line-height: 0.95;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .residences-teaser-title em,
 .residences-intro-title em {
-  font-weight: 400;
+  font-weight: var(--weight-heading);
   color: var(--accent);
 }
 .residences-teaser-lead {

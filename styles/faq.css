@@ -23,14 +23,14 @@
 }
 .faq-title {
   font-family: var(--face-display);
-  font-size: var(--type-display);
-  font-weight: 400;
+  font-size: var(--type-heading);
+  font-weight: var(--weight-heading);
   line-height: 0.95;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .faq-title em {
-  font-weight: 400;
+  font-weight: var(--weight-heading);
 }
 
 .faq-topics {
@@ -296,14 +296,17 @@
 }
 .faq-teaser-title {
   font-family: var(--face-display);
-  font-size: clamp(1.75rem, 5.5vw, 3rem);
-  font-weight: 400;
+  /* A quiet aside, not a chapter: 70% of the section heading size. */
+  /* One line at every width: 10.7 em across, so the cap follows the viewport. */
+  font-size: min(calc(var(--type-heading) * 0.7), calc((100vw - 2 * var(--gutter)) / 11.2));
+  white-space: nowrap;
+  font-weight: var(--weight-heading);
   line-height: 1;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .faq-teaser-title em {
-  font-weight: 400;
+  font-weight: var(--weight-heading);
 }
 .faq-teaser-side {
   display: grid;

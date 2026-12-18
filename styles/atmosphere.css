@@ -79,14 +79,16 @@
 .world-title {
   grid-area: 1 / 1;
   font-family: var(--face-display);
-  font-size: clamp(2.4rem, 1.2rem + 4.6vw, 5.25rem);
-  font-weight: 400;
+  font-size: var(--type-heading);
+  font-weight: var(--weight-heading);
   line-height: 0.94;
   letter-spacing: -0.026em;
   text-wrap: balance;
 }
 .world-title em {
-  font-weight: 400;
+  font-weight: var(--weight-heading);
+  /* The second line steps in, so it does not sit straight under the first. */
+  padding-left: 0.9em;
 }
 /* Both copies keep their own ink whatever the tone of the section is. */
 .world-title:not(.world-title-night) {
@@ -297,13 +299,6 @@
   text-transform: uppercase;
   color: var(--ink);
 }
-.world-index {
-  font-family: var(--face-display);
-  font-size: 1.05rem;
-  font-style: italic;
-  letter-spacing: 0;
-  color: var(--accent);
-}
 .world-place {
   margin-left: auto;
   color: var(--ink-muted);
@@ -405,9 +400,10 @@
 }
 .curtain-title {
   font-family: var(--face-display);
-  font-size: min(11vw, 17svh);
+  /* One line at every width: 15 glyphs, 8.5 em across; 8.9 leaves a little air. */
+  font-size: min(calc((100vw - 2 * var(--gutter)) / 8.9), 17svh);
   font-weight: 400;
-  line-height: 0.82;
+  line-height: 0.9;
   letter-spacing: -0.03em;
   text-transform: uppercase;
   white-space: nowrap;

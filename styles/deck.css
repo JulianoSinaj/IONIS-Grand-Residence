@@ -386,13 +386,13 @@
   }
 }
 .deck-title {
-  font-size: clamp(1.6rem, 6.4vw, 2.25rem);
-  font-weight: 400;
+  font-size: var(--type-heading);
+  font-weight: var(--weight-heading);
   line-height: 1;
   letter-spacing: -0.018em;
 }
 .deck-title em {
-  font-weight: 400;
+  font-weight: var(--weight-heading);
 }
 .deck-hint {
   display: none;
@@ -615,7 +615,6 @@
     right: auto;
   }
   .deck-title {
-    font-size: min(5.1vw, 6.25rem);
     line-height: 0.92;
     letter-spacing: -0.024em;
   }

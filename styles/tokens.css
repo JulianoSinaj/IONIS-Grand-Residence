@@ -40,14 +40,17 @@
   --ivory-faint: oklch(0.715 0.02 245);
 
   /* ── Type ─────────────────────────────────────────────────────── */
-  --face-display: var(--font-serif), "Source Serif 4", Georgia, serif;
+  --face-display: var(--font-serif), "Cormorant Garamond", Georgia, serif;
   --face-text: var(--font-sans-face), Montserrat, "Helvetica Neue", sans-serif;
   --face-data: var(--font-sans-face), Montserrat, "Helvetica Neue", sans-serif;
-  --type-hero: clamp(3.1rem, 1rem + 9vw, 9.5rem);
-  --type-display: clamp(2rem, 1.1rem + 3.9vw, 4.75rem);
-  --type-title: clamp(1.6rem, 1.25rem + 1.5vw, 2.6rem);
+  --type-hero: clamp(3.45rem, 1rem + 10.1vw, 10.75rem);
+  --type-display: clamp(2.95rem, 1.15rem + 7.1vw, 8rem);
+  --type-title: clamp(2.15rem, 1.55rem + 2.4vw, 3.9rem);
   --type-lead: clamp(1.125rem, 1.04rem + 0.36vw, 1.375rem);
   --type-body: 1rem;
+  /* One size and one thin weight for every section heading. */
+  --type-heading: clamp(1.875rem, 8.5vw, 3rem);
+  --weight-heading: 300;
   --type-label: 0.8125rem;
   --type-data: 0.8125rem;
 
@@ -138,3 +141,9 @@
 }
 
 
+
+@media (min-width: 64rem) {
+  :root {
+    --type-heading: min(4.4vw, 4.75rem);
+  }
+}

@@ -61,9 +61,9 @@ Home rhythm (2026-12-18): film → **cold white** story → **navy** residences 
 
 | Role | Face | Use |
 | --- | --- | --- |
-| Display | Cormorant Garamond, 300–500, roman + italic | Headlines, level numeral, residence codes |
-| Text / UI | Plus Jakarta Sans, 400–600 | Body, buttons, labels |
-| Telemetry | JetBrains Mono, 400–500, tabular | Altitude, bearing, area, dimensions, coordinates |
+| Display | Cormorant Garamond, 300–500, roman + italic. Kept thin on purpose: Source Serif 4 was tried and dropped as too heavy (2026-12-18) | Headlines, level numeral, residence codes |
+| Text / UI | Montserrat, 400–600 | Body, buttons, labels |
+| Telemetry | Montserrat, tabular numerals | Altitude, bearing, area, dimensions, coordinates |
 
 Fluid scale with `clamp()`: `hero` 3.45→10.75rem (18.4vw on a phone), `display` 2.95→8rem, `title` 2.15→3.9rem, `lead` 1.125→1.375rem, `body` 1rem, `label` 0.8125rem, `data` 0.75rem. Display leading 0.88–0.95, tracking −0.02em. Lining numerals on the display face. `text-wrap: balance` on headings. The hero's second line is indented 0.74em so the tail of the *p* clears the *h* below it.
 

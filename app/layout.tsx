@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Source_Serif_4 } from "next/font/google";
+import { Cormorant_Garamond, Montserrat } from "next/font/google";
 import { MotionRoot } from "@/components/providers/motion-root";
 import { RequestProvider } from "@/components/providers/request";
 import { SiteNav } from "@/components/ui/site-nav";
@@ -8,7 +8,7 @@ import { JsonLd } from "@/src/components/seo/JsonLd";
 import { siteConfig } from "@/src/lib/site-config";
 import "./globals.css";
 
-const serif = Source_Serif_4({
+const serif = Cormorant_Garamond({
   subsets: ["latin"],
   style: ["normal", "italic"],
   variable: "--font-serif",

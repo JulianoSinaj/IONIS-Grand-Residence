@@ -10,14 +10,14 @@
 .contact-title {
   margin-top: 1.25rem;
   font-family: var(--face-display);
-  font-size: var(--type-display);
-  font-weight: 400;
+  font-size: calc(var(--type-heading) * 0.7);
+  font-weight: var(--weight-heading);
   line-height: 0.95;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .contact-title em {
-  font-weight: 400;
+  font-weight: var(--weight-heading);
 }
 .contact-lead {
   max-width: 30rem;

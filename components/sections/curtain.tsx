@@ -39,9 +39,7 @@ export function Curtain() {
     >
       <div className="curtain-stage">
         <MaskedHeading id="curtain-title" className="curtain-title" start="top 88%">
-          {"The Ionis "}
-          <br />
-          Grand
+          The Ionis Grand
         </MaskedHeading>
         <span className="curtain-horizon" aria-hidden="true" />
         <p className="curtain-place">Vlora Waterfront · Ionian Sea</p>

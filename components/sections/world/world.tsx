@@ -15,7 +15,6 @@ type Shot = { src: string; alt: string; window: Window };
 
 const SCENES: {
   id: string;
-  index: string;
   name: string;
   place: string;
   sizes: string;
@@ -24,7 +23,6 @@ const SCENES: {
 }[] = [
   {
     id: "pool",
-    index: "01",
     name: "Pool & marina",
     place: "Level 02 terrace",
     sizes: "(min-width: 64rem) 62vw, 100vw",
@@ -41,7 +39,6 @@ const SCENES: {
   },
   {
     id: "promenade",
-    index: "02",
     name: "Promenade",
     place: "Vlora waterfront",
     sizes: "(min-width: 64rem) 30vw, 72vw",
@@ -165,7 +162,7 @@ export function World() {
       </header>
 
       <div className="world-stage" role="group" aria-label="Two views of the shore">
-        {SCENES.map(({ id, index, name, place, sizes, day, night: dark }) => (
+        {SCENES.map(({ id, name, place, sizes, day, night: dark }) => (
           <figure key={id} className="world-scene" data-scene={id}>
             <div className="world-frame">
               <div aria-hidden={night}>
@@ -182,7 +179,6 @@ export function World() {
               )}
             </div>
             <figcaption data-ink="day">
-              <span className="world-index">{index}</span>
               <span className="world-name">{name}</span>
               <span className="world-place">{place}</span>
             </figcaption>
