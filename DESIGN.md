@@ -29,7 +29,7 @@ Plain, exact, unhurried. Physical nouns (walnut, brass, travertine), real number
 | Approximated logo | Monogram traced from the real mark (film, 0:01): four open G arcs, exact 90° pinwheel |
 | Invented proof, awards, quotes | None on the page |
 | Success messages that lie | The request form confirms only after a real delivery |
-| Glass everywhere | Glass only where something moves behind it: HUD over the horizon, light dial over the photographs, sheets |
+| Glass everywhere | Glass only where something moves behind it: HUD over the horizon, light switch over the photographs, sheets |
 
 ## 3. Color
 
@@ -37,22 +37,25 @@ Sampled from the building's own materials, then tuned for contrast. All tokens a
 
 | Primitive | Value | Source |
 | --- | --- | --- |
-| `stone-50…300` | `0.972 0.009 70` → `0.82 0.034 63` | travertine plinth, `entrance.webp` |
+| `frost-50…300` | `0.993 0.001 250` → `0.915 0.004 250` | cold white of the terraces in north light (replaced travertine, 2026-12-18) |
 | `walnut-500…900` | `0.455 0.042 47` → `0.235 0.028 45` | lobby wall, `lobby.webp` |
 | `brass-600` | `0.50 0.094 68` | shaded side of the brass plate |
 | `champagne-200…400` | `0.905 0.046 84` → `0.775 0.098 76` | lit side of the brass plate |
 | `obsidian-700…950` | `0.275 0.05 258` → `0.128 0.026 262` | zenith of the sky, `promenade-night.webp` |
+| `navy-700/900` | `0.305 0.08 257` / `0.245 0.07 257` | marine navy, the bay an hour after sunset: ground of the home page's residences and contact chapters and the wave (2026-12-18) |
 | `sea-600/700` | `0.33 0.062 244` / `0.255 0.05 247` | harbour water, `pool-night.webp` |
 | `ivory`, `-muted`, `-faint` | `0.955 0.012 75`, `0.775 0.018 75`, `0.715 0.02 245` | type on obsidian, three strengths |
 | `plan-*` | paper, slab, wall, line, fine, glass, sea, pool, lamp | the blueprint's inks, used nowhere else |
 
-Dominant: travertine and obsidian, alternating. One sharp accent: champagne on dark, brass on light. Never pure black or white.
+Dominant: cold white and obsidian, alternating. Ink on white is obsidian, not walnut. One sharp accent: champagne on dark, brass on light. Never pure black or white.
 
-Tested contrast (WCAG 2): ink on travertine 13.9, muted on travertine 6.1, brass on travertine 5.1, ivory on obsidian 16.9, muted ivory on obsidian 9.5, muted ivory on sea 7.7, champagne on obsidian 11.9, obsidian on champagne 12.5.
+Tested contrast (WCAG 2), measured on frost-200, the darkest white: ink 17.3, muted 6.7, brass 5.5; ivory on navy-900 14.3, muted ivory on navy-900 8.0, champagne on navy-900 10.1, ivory on obsidian 16.9, muted ivory on obsidian 9.5, muted ivory on sea 7.7, champagne on obsidian 11.9, obsidian on champagne 12.5.
 
 Text over film and photographs is measured against the painted pixels behind it, not a token. Transparent tints use `color-mix(in oklab, …)`: relative `oklch(from …)` loses the hue of near-neutral colors in Chrome.
 
-Rhythm: film → **travertine** → **obsidian** deck → **travertine ⇄ obsidian** (visitor decides) → **obsidian** curtain.
+Rhythm: film → **travertine** → **obsidian** deck → **travertine ⇄ obsidian** (visitor decides) → **travertine** pointer to `/faq` → **obsidian** curtain. `/faq`: **travertine** questions → **obsidian** curtain.
+
+Home rhythm (2026-12-18): film → **cold white** story → **navy** residences → shore → **navy** contact → **cold white** questions → curtain. The navy is a lighter step of the opening veil's night, so the blue reads as blue. Seams are never flat: the residences chapter rises into the story as a page-wide arch with the tower standing across it, contact opens with one small breaking wave at the left (`components/ui/wave-crest.tsx`, fixed 5:1): navy body, champagne foam line and barrel spiral, white showing inside the curl; the horizon carries on to the right as a fading champagne hairline, and the questions chapter comes back with one rounded corner cut into the night.
 
 ## 4. Type
 
@@ -95,7 +98,10 @@ Fluid scale with `clamp()`: `hero` 3.45→10.75rem (18.4vw on a phone), `display
 
 - **Deck, stage A.** The rail is the tower's own left edge. Zones are stacked bottom left. The level numeral lives in the HUD, next to the button it leads to. This layout starts at 72rem; below it the phone layout holds, with more air.
 - **Deck, stage B.** The sheet is nearly full-bleed. Readings left, compass rose top right, dossier right, residence pills and zoom bottom center.
-- **Day ⇄ night.** A diptych split at 54%, the promenade hung 30% lower. Every night layer is clipped by one shared circle centered on the dial, so the dark visibly comes out of the thing you touched.
+- **Day ⇄ night.** (Redrawn 2026-12-18.) Editorial head: eyebrow and heading left, copy and switch right. Below, the pool plate (8 columns) and the promenade plate (4 columns, shorter) share a bottom line; each has a hairline caption with an italic index (01, 02). The switch is a small sky on a rail: an orb that turns from sun to moon while the sky deepens and its stars come out, riding the same value as the change. Night closes over the whole chapter in nine horizontal louvres, top to bottom, each a beat behind the last (1.7s, `duskfall`), with the night photograph settling from 106% scale. Text on both grounds (`[data-ink]`) turns only once its louvre reaches it. A glass clock on the pool plate counts 12:00 → 00:00 with the louvres. Reduced motion: a plain crossfade. The circle from the pill was dropped (disliked). The band above the contact wave is the shore chapter's own ground running on under it (`--seam-wave`), so night reaches the wave too; at night the wave gets a champagne crest line that fades out toward the horizon.
+- **Questions pointer (home).** One travertine band before the curtain: "More questions *about the tower?*" left, one line and a solid "Read the answers" pill to `/faq` right; stacked on phones.
+- **Questions page (`/faq`).** Its own route, so the home page stays about the tower. Title is the page's h1; the curtain closes it as on home. The nav re-reads chapters on every route change and ignores pages Next keeps hidden in the DOM; on `/faq` the mark leads home and Explore Tower to `/#tower`.
+- **Questions.** About one screen tall. Three topics (The building, Residences, Buying) in a segmented control whose fill slides by `layoutId` (`tactile`); only the active topic's two or three questions show, the first one open. Desktop: title, topics and a "Not answered here?" link to the access form on the left (5fr), questions on the right (7fr) with a fixed minimum height so switching topics never moves the page. Phone: stacked in that order. Base UI Tabs + Accordion. The answer panel animates `height` from `--accordion-panel-height` (420ms, `silkExit`): a deliberate exception to the transform/opacity rule, requested by the client. Reduced motion: instant. Every number is read from `lib/building.ts`; prices, dates and legal terms are not stated.
 - **Nav.** Hides going down, returns going up. On light chapters it carries a blurred travertine ground so it never sits raw on a photograph. The coordinate tag also shows the time in Vlora.
 
 Alignment: copy is left-aligned on the gutter; the curtain is the only centered composition.
@@ -103,6 +109,8 @@ Alignment: copy is left-aligned on the gutter; the curtain is the only centered 
 **Phone (390):** recomposed, not shrunk. Deck fits `100svh`: title + zone pills, tower, HUD bar, altimeter scrubber, CTA, with every control in the lower third. The blueprint uses the tall canvas for the view cone, and choosing a residence flies the camera to it. The dossier is a bottom sheet. Floor up/down sits in the HUD bar. Day/night is a full-height swipe track. Checked down to 320px and with the browser's text size doubled.
 
 ## 7. The deck
+
+The deck lives on its own page, `/residences` (intro screen, deck, curtain). The home page keeps only a pointer to it: `ResidencesTeaser`, the lit facade beside "Choose a floor, then the view." and one button. The nav button reads "Residences" everywhere and "Home" on `/residences`.
 
 ### Numbers that are computed, not typed
 - Altitude = level × 3.4 m (Level 22 = 74.8 m).
@@ -112,13 +120,13 @@ Alignment: copy is left-aligned on the gutter; the curtain is the only centered 
 ### Zones
 | Levels | Zone | Massing in the elevation |
 | --- | --- | --- |
-| 01–02 | Grand Lobby & Podium | Bronze podium, pool terrace on its roof |
-| 03–08 | The Ionis Hotel Suites | Stone wing + tower |
-| 09–26 | Private Branded Residences | White tower |
-| 27–28 | Sky Penthouse Collection | Crown |
+| 01–02 | Grand Lobby & Podium | Double-height glass lobby |
+| 03–08 | The Ionis Hotel Suites | Curved balcony storeys |
+| 09–26 | Private Branded Residences | Curved balcony storeys |
+| 27–28 | Sky Penthouse Collection | Glazed penthouse under the wave-shaped crown |
 
 ### Elevation asset
-No frontal picture of the building exists, and `pool-day.webp` shows about eight storeys in perspective. `scripts/build-elevation.mjs` flattens that façade storey by storey and stacks it to 28, lit (`tower-lit.webp`) and at dusk (`tower-dusk.webp`). The linework, gold slice, rail ticks and hit areas share its coordinate system, so alignment holds at every size.
+Source: `public/images/elevation/tower-facade.png`, a frontal night render. Its balcony slabs repeat on a 58.4 px pitch; the lobby is levels 01–02 and the crown is level 28. `scripts/build-elevation.mjs` (`npm run media`) measures that pitch, keys out the background and places the tower at 60 units per floor in a 732 × 1800 frame, in three lightings: `facade-dim.webp` (lights off, above the slice), `facade-night.webp` (as rendered, the floors reached) and `facade-lit.webp` (every room lit, the floor at the slice). The gold slice, rail ticks, zone extents and hit areas share that coordinate system, so alignment holds at every size.
 
 ### Plates
 Four drawings in `lib/plan/`: residences, hotel, penthouse, podium. Interior / terrace in m², measured from the geometry:
@@ -205,7 +213,7 @@ Scroll unlocks 0.42s into the parting. The headline is already painted under the
 Body copy, HUD rows, menu-like lists, form fields. Keyboard steps on the rail settle faster than drags.
 
 ### Interruption
-One motion value per physical quantity. Every spring retargets from its current position and speed. Drag is 1:1; physics starts on release. Quick repeated steps count from where the slice is heading, not from where it is. A second tap on the dial turns the light back from its current edge. Escape closes exactly one layer at a time. A residence lights only for a mouse that moved, not for a sheet that slid under a resting one.
+One motion value per physical quantity. Every spring retargets from its current position and speed. Drag is 1:1; physics starts on release. Quick repeated steps count from where the slice is heading, not from where it is. A second tap on the light switch turns the light back from its current edge. Escape closes exactly one layer at a time. A residence lights only for a mouse that moved, not for a sheet that slid under a resting one.
 
 ### Reduced motion
 No Lenis, no film, no scrub, no veil. Level changes apply at once, day/night cross-fades in 200ms. Everything stays reachable.
@@ -218,6 +226,16 @@ No Lenis, no film, no scrub, no veil. Level changes apply at once, day/night cro
 - The phone film arrives letterboxed (720×960 picture inside 720×1280). It is reframed so the bands never show.
 - `next/image` everywhere, AVIF/WebP, `preload` only on the hero poster. Night photographs load as their chapter nears, so the light never turns onto an empty frame.
 - `app/icon.svg` is the monogram. `npm run icons` draws the favicon, the Apple icon and the manifest icons from it. `app/opengraph-image.jpg` is the tower at night under its gold line.
+
+### Landing pages share the home opening
+
+Every page opens with `<Hero />` (`components/sections/hero.tsx`) as the first child of `main`. No page invents its own opening.
+
+- **Pass:** `id` (`<page>-top`), `eyebrow`, `title` (an `em` for the italic half) and `poster` (`src`, `alt`, optional `position`). The `h1` lives in the hero and nowhere else on the page; the chapters below use an `h2` or an `aria-label`.
+- **Same type and light:** the hero's title weight, size, centring and dusk wash are not overridden per page.
+- **Chapters slide up:** everything after the hero is a sibling, so `.hero ~ *` lifts it over the sticky film. Each chapter sets its own `data-tone`.
+- **Film:** until a page has its own, it plays the home film. When it arrives, give `HeroFilm` a `films` prop (`phone` and `wide` cuts, as `FILMS` in `hero-film.tsx`). Files go in `public/video`, and the clean stretches are noted here.
+- **Posters today:** `/residences` pool-night, `/faq` lobby, `/contact` promenade-night.
 
 ## 10. Accessibility and performance floor
 

@@ -1,13 +1,46 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { type ReactNode, useRef } from "react";
 import { HeroFilm } from "@/components/sections/hero-film";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
-import { query, scrub } from "@/lib/motion";
+import { query } from "@/lib/motion";
 import { opening } from "@/lib/opening";
 
-export function Hero() {
+type HeroProps = {
+  /** Anchor id; the home page's is `top`. */
+  id?: string;
+  /** The poster under the film, until the film plays. */
+  poster?: { src: string; alt: string; position?: string };
+  /** Small caption over the title. Landing pages use it, the home page does not. */
+  eyebrow?: string;
+  /** The page's h1 text; set an `em` for the italic half. */
+  title?: ReactNode;
+  /** Accessible prefix read before the title. */
+  titlePrefix?: string;
+};
+
+const HOME_POSTER = {
+  src: "/images/pool-day.webp",
+  alt: "The white terraces of The Ionis Grand above its pool deck, with Vlora Marina and the Ionian Sea beyond",
+};
+
+/**
+ * The film opening every page shares: poster, film, dusk wash and one line of
+ * type. The home page and each landing page differ only in what they pass.
+ */
+export function Hero({
+  id = "top",
+  poster = HOME_POSTER,
+  eyebrow,
+  title = (
+    <>
+      {"Sculpted by "}
+      <em>Light &amp; Sea</em>
+    </>
+  ),
+  titlePrefix = "The Ionis Grand: ",
+}: HeroProps = {}) {
   const ref = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLSpanElement>(null);
 
@@ -54,27 +87,9 @@ export function Hero() {
         });
 
         const offFilm = opening.onPart(() => {
-          if (seen) {
-            gsap.set(at(".hero-support"), { autoAlpha: 1 });
-            return;
-          }
+          if (seen) return;
           gsap.to(at(".hero-intro"), { scale: 1, duration: 1.6, ease: "architecturalReveal" });
-          gsap.fromTo(
-            at(".hero-support"),
-            { autoAlpha: 0 },
-            { autoAlpha: 1, duration: 0.8, delay: 0.75, ease: "touch" },
-          );
         });
-
-        /* Departure: the film sinks and grows while the words leave first. */
-        gsap
-          .timeline({
-            defaults: { ease: "none" },
-            scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub },
-          })
-          .to(at(".hero-depth"), { yPercent: 12, scale: 1.08 }, 0)
-          .to(at(".hero-copy"), { yPercent: -34 }, 0)
-          .to(at(".hero-dusk"), { opacity: 1 }, 0);
 
         return () => {
           alive = false;
@@ -90,16 +105,16 @@ export function Hero() {
   return (
     <section
       ref={ref}
-      id="top"
+      id={id}
       className="hero"
       data-chapter
       data-tone="dark"
-      aria-labelledby="hero-title"
+      aria-labelledby={`${id}-title`}
     >
       <HeroFilm>
         <Image
-          src="/images/pool-day.webp"
-          alt="The white terraces of The Ionis Grand above its pool deck, with Vlora Marina and the Ionian Sea beyond"
+          src={poster.src}
+          alt={poster.alt}
           fill
           preload
           fetchPriority="high"
@@ -107,26 +122,22 @@ export function Hero() {
           quality={85}
           sizes="(max-width: 40rem) and (orientation: portrait) 165vw, 100vw"
           className="hero-poster"
+          style={poster.position ? { objectPosition: poster.position } : undefined}
         />
       </HeroFilm>
       <div className="hero-light" aria-hidden="true" />
       <div className="hero-dusk" aria-hidden="true" />
 
       <div className="hero-copy">
-        <h1 id="hero-title" className="hero-title">
-          <span className="sr-only">The Ionis Grand: </span>
+        {eyebrow ? <p className="hero-eyebrow data">{eyebrow}</p> : null}
+        <h1 id={`${id}-title`} className="hero-title">
+          <span className="sr-only">{titlePrefix}</span>
           <span ref={titleRef} className="block">
-            {"Sculpted by "}
-            <br />
-            <em>Light &amp; Sea</em>
+            {title}
           </span>
         </h1>
-        <p className="hero-support enter">
-          A 28-story residence and hotel on the Vlora waterfront.
-        </p>
       </div>
 
-      <span className="scroll-beam" aria-hidden="true" />
     </section>
   );
 }

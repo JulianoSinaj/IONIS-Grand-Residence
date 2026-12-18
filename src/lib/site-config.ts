@@ -94,7 +94,7 @@ export const siteConfig: SiteConfig = {
     bing: process.env.BING_SITE_VERIFICATION || "",
   },
 
-  routes: ["/"],
+  routes: ["/", "/residences", "/faq"],
   locales: [{ language: "en", prefix: "" }],
 };
 
@@ -107,3 +107,28 @@ export const whatsappUrl = (number: string) => {
   const digits = number.replace(/\D/g, "");
   return digits ? `https://wa.me/${digits}` : "";
 };
+
+export type ContactChannel = {
+  label: string;
+  /** What is shown: the address or number, or "Available soon" while it is empty. */
+  value: string;
+  /** Empty while the detail is not set: the row is then shown, but not a link. */
+  href: string;
+};
+
+/** Email, phone, WhatsApp and Instagram, in that order, for the contact chapter and page. */
+export function contactChannels(): ContactChannel[] {
+  const { email, phone, whatsapp, sameAs } = siteConfig;
+  const instagram = sameAs.find((url) => url.includes("instagram.com")) ?? "";
+  const soon = (value: string) => value || "Available soon";
+  return [
+    { label: "Email", value: soon(email), href: email ? `mailto:${email}` : "" },
+    { label: "Phone", value: soon(phone), href: phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : "" },
+    { label: "WhatsApp", value: soon(whatsapp), href: whatsappUrl(whatsapp) },
+    {
+      label: "Instagram",
+      value: instagram ? `@${instagram.replace(/\/+$/, "").split("/").pop()}` : "Available soon",
+      href: instagram,
+    },
+  ];
+}

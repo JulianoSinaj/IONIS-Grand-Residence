@@ -5,9 +5,9 @@ import { useRequest } from "@/components/providers/request";
 import { Magnetic } from "@/components/ui/magnetic";
 import { MaskedHeading } from "@/components/ui/masked-heading";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { query, scrub } from "@/lib/motion";
+import { query } from "@/lib/motion";
 
-/** The last screen. It comes out from under the shore instead of scrolling in. */
+/** The last screen: a still sheet like every other chapter. */
 export function Curtain() {
   const ref = useRef<HTMLElement>(null);
   const request = useRequest();
@@ -17,15 +17,6 @@ export function Curtain() {
       const at = gsap.utils.selector(ref);
       const mm = gsap.matchMedia();
       mm.add(query.motion, () => {
-        gsap.fromTo(
-          at(".curtain-stage"),
-          { yPercent: -46 },
-          {
-            yPercent: 0,
-            ease: "none",
-            scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom bottom", scrub },
-          },
-        );
         gsap.from(at(".curtain-horizon"), {
           scaleX: 0,
           duration: 1.6,
@@ -43,7 +34,7 @@ export function Curtain() {
       id="access"
       className="curtain"
       data-chapter
-      data-tone="dark"
+      data-tone="light"
       aria-labelledby="curtain-title"
     >
       <div className="curtain-stage">

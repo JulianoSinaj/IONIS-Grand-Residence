@@ -27,7 +27,8 @@ export const duration = {
   hover: 0.22,
   panel: 0.42,
   panelExit: 0.3,
-  light: 0.9,
+  /** Day ⇄ night: nine louvres, each a beat behind the last. */
+  light: 1.7,
   reveal: 1.1,
 };
 

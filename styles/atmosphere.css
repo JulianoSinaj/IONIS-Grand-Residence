@@ -1,98 +1,363 @@
 /* Chapter 4: one shore, two lights. Night is a second layer of everything,
-   opened by one circle from the dial (hooks/use-light.ts). */
+   closed over the day in nine louvres (hooks/use-light.ts). */
 .world {
-  --view: max(100svh, 36rem);
   position: relative;
   z-index: 1;
   overflow: clip;
   isolation: isolate;
-  height: var(--view);
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: clamp(4rem, 12vw, 5rem) var(--gutter)
+    calc(clamp(3.5rem, 10vw, 4.5rem) + var(--seam-wave));
   color: var(--ink);
   background:
-    radial-gradient(120% 60% at 50% 100%, oklch(0.93 0.036 74), transparent 70%),
-    linear-gradient(to bottom, var(--stone-100), var(--stone-200));
+    radial-gradient(110% 55% at 80% 0%, var(--frost-50), transparent 70%),
+    linear-gradient(to bottom, var(--frost-100), var(--frost-200));
 }
+/* Hidden until the louvres open them, so nothing flashes before the script. */
 [data-night] {
-  clip-path: circle(0);
+  clip-path: inset(0 0 100% 0);
 }
 .world-night {
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(90% 50% at 50% 100%, oklch(0.4 0.07 66 / 0.55), transparent 72%),
-    linear-gradient(to bottom, var(--obsidian-950), var(--obsidian-900) 55%, var(--sea-700));
+    radial-gradient(60% 35% at 30% 92%, oklch(0.4 0.07 66 / 0.35), transparent 72%),
+    radial-gradient(60% 50% at 85% 0%, oklch(0.24 0.05 258 / 0.8), transparent 70%),
+    linear-gradient(to bottom, var(--obsidian-950), var(--obsidian-900) 55%, var(--navy-900));
 }
 
+/* Text that sits on both grounds turns only once the night has reached it. */
+[data-ink] {
+  transition:
+    color 420ms var(--ease-touch),
+    border-color 420ms var(--ease-touch);
+}
+[data-ink="day"] {
+  --ink: var(--obsidian-900);
+  --ink-muted: oklch(0.45 0.035 255);
+  --accent: var(--brass-600);
+  --line: oklch(0.165 0.034 261 / 0.16);
+  --line-strong: oklch(0.165 0.034 261 / 0.34);
+}
+[data-ink="night"] {
+  --ink: var(--ivory);
+  --ink-muted: var(--ivory-muted);
+  --accent: var(--champagne-300);
+  --line: oklch(0.955 0.012 75 / 0.16);
+  --line-strong: oklch(0.955 0.012 75 / 0.34);
+}
+
+/* ── Head ──────────────────────────────────────────────────────── */
 .world-head {
   display: grid;
-  padding: calc(4.75rem + env(safe-area-inset-top, 0px)) var(--gutter) 1.25rem;
+  gap: 2rem;
+  margin-bottom: clamp(2.5rem, 9vw, 3.5rem);
+}
+.world-heading {
+  display: grid;
+  gap: 1.25rem;
+}
+.world-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--face-data);
+  font-size: var(--type-data);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.world-eyebrow::before {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: currentColor;
+}
+.world-titles {
+  display: grid;
 }
 .world-title {
   grid-area: 1 / 1;
   font-family: var(--face-display);
-  font-size: clamp(2.15rem, 11vw, 4.25rem);
-  font-weight: 300;
-  line-height: 0.96;
-  letter-spacing: -0.024em;
-  white-space: nowrap;
+  font-size: clamp(2.4rem, 1.2rem + 4.6vw, 5.25rem);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+}
+.world-title em {
+  font-weight: 400;
 }
 /* Both copies keep their own ink whatever the tone of the section is. */
 .world-title:not(.world-title-night) {
-  color: var(--walnut-900);
+  color: var(--obsidian-900);
+}
+.world-title:not(.world-title-night) em {
+  color: var(--brass-600);
 }
 .world-title-night {
   color: var(--ivory);
   pointer-events: none;
 }
-
-.world-track {
-  display: flex;
-  gap: 0.625rem;
-  min-height: 0;
-  padding-inline: var(--gutter);
-  overflow: auto clip;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--gutter);
-  scrollbar-width: none;
+.world-title-night em {
+  color: var(--champagne-300);
 }
-.world-track::-webkit-scrollbar {
-  display: none;
+.world-side {
+  display: grid;
+  gap: 1.75rem;
+  justify-items: start;
+  align-content: end;
+}
+.world-copy {
+  max-width: 24rem;
+  font-size: var(--type-lead);
+  line-height: 1.55;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+
+/* ── The switch: a small sky on a rail ─────────────────────────── */
+.light-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.75rem;
+  color: var(--ink-muted);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.light-switch:focus-visible {
+  outline: none;
+}
+.light-switch:focus-visible .light-switch-track {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.light-switch-word {
+  font-family: var(--face-data);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 300ms var(--ease-touch);
+}
+.light-switch-word[data-on="true"] {
+  color: var(--ink);
+}
+.light-switch-track {
+  position: relative;
+  width: 5.5rem;
+  height: 2.5rem;
+  flex: none;
+  overflow: clip;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to bottom, oklch(0.84 0.055 228), oklch(0.93 0.035 82));
+  box-shadow:
+    inset 0 1px 3px oklch(0.165 0.034 261 / 0.25),
+    inset 0 0 0 1px oklch(0.165 0.034 261 / 0.1),
+    0 1px 0 oklch(1 0 0 / 0.6);
+  transition: transform var(--dur-press) var(--ease-touch);
+}
+.light-switch:active .light-switch-track {
+  transform: scale(0.97);
+}
+.light-switch-sky,
+.light-switch-stars {
+  position: absolute;
+  inset: 0;
+}
+.light-switch-sky-night {
+  background: linear-gradient(to bottom, var(--obsidian-950), var(--sea-700));
+}
+.light-switch-stars {
+  background:
+    radial-gradient(1px 1px at 22% 30%, var(--ivory) 99%, transparent),
+    radial-gradient(1px 1px at 38% 68%, var(--ivory) 99%, transparent),
+    radial-gradient(1.5px 1.5px at 14% 58%, var(--champagne-200) 99%, transparent),
+    radial-gradient(1px 1px at 52% 24%, var(--ivory) 99%, transparent),
+    radial-gradient(1px 1px at 30% 82%, var(--ivory-muted) 99%, transparent);
+}
+.light-switch-orb {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: var(--brass-600);
+  background: radial-gradient(circle at 35% 30%, oklch(0.99 0.01 85), var(--champagne-200) 70%);
+  box-shadow:
+    0 0 0 4px oklch(0.95 0.06 85 / 0.18),
+    0 4px 10px -3px oklch(0.165 0.034 261 / 0.45);
+}
+.light-switch-glyph {
+  grid-area: 1 / 1;
+  display: grid;
+}
+@media (hover: hover) and (pointer: fine) {
+  .light-switch:hover .light-switch-word:not([data-on="true"]) {
+    color: var(--ink);
+  }
+}
+
+/* ── The two views ─────────────────────────────────────────────── */
+.world-stage {
+  display: grid;
+  gap: 2.75rem;
 }
 .world-scene {
-  flex: none;
-  width: 84%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  scroll-snap-align: start;
-}
-.world-scene:last-child {
-  scroll-snap-align: end;
-}
-.world-scene figcaption {
-  font-size: var(--type-label);
-  font-weight: 500;
-  transition: color 300ms var(--ease-touch);
+  display: grid;
+  gap: 1rem;
+  align-content: end;
 }
 .world-frame {
   position: relative;
-  flex: 1;
-  min-height: 0;
   overflow: clip;
   border-radius: var(--radius-stone);
-  background: var(--stone-300);
+  background: var(--frost-300);
+  box-shadow:
+    0 1px 2px oklch(0.165 0.034 261 / 0.1),
+    0 30px 60px -36px oklch(0.165 0.034 261 / 0.5);
 }
 .world-frame > div {
   position: absolute;
   inset: 0;
 }
+.world-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.08);
+  pointer-events: none;
+}
+[data-scene="pool"] .world-frame {
+  aspect-ratio: 4 / 3;
+}
+[data-scene="promenade"] {
+  width: 78%;
+  justify-self: end;
+}
+[data-scene="promenade"] .world-frame {
+  aspect-ratio: 4 / 5;
+}
+
+/* Noon or midnight, read off the louvres as they turn. */
+.world-clock {
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  left: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid oklch(0.955 0.012 75 / 0.18);
+  background: oklch(0.128 0.026 262 / 0.42);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  font-family: var(--face-data);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--ivory);
+}
+.world-clock-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.world-clock-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-transform: uppercase;
+  color: var(--ivory-muted);
+}
+.world-clock-place::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--champagne-300);
+}
+
+.world-scene figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--face-data);
+  font-size: var(--type-data);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.world-index {
+  font-family: var(--face-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+.world-place {
+  margin-left: auto;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+@media (max-width: 40rem) {
+  .world-scene figcaption {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+  .world-place {
+    flex-basis: 100%;
+    margin-left: 0;
+    text-align: left;
+    padding-left: 1.9rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .world {
+    padding: clamp(3.5rem, 8vh, 5rem) max(var(--gutter), calc((100% - 80rem) / 2))
+      calc(clamp(2.5rem, 6vh, 4rem) + var(--seam-wave));
+  }
+  .world-head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: end;
+    margin-bottom: clamp(2rem, 5vh, 3rem);
+  }
+  .world-stage {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: end;
+  }
+  [data-scene="pool"] .world-frame {
+    aspect-ratio: 16 / 9;
+    max-height: 56svh;
+    width: 100%;
+  }
+  [data-scene="promenade"] {
+    width: auto;
+  }
+  [data-scene="promenade"] .world-frame {
+    aspect-ratio: 7 / 8;
+  }
+  .world-clock {
+    top: 1.5rem;
+    left: 1.5rem;
+  }
+}
 
 /* A window of the source, scaled to cover its frame and never shown past its
-   own edges. 6% is spare for the drift. */
+   own edges. 7% is spare for the drift and the night's settle. */
 .plate {
   position: absolute;
   inset: 0;
@@ -119,160 +384,6 @@
   top: calc(var(--y) / var(--h) * -100%);
 }
 
-.world-copy {
-  display: none;
-}
-
-/* ── The dial ──────────────────────────────────────────────────── */
-.light-dial {
-  --size: 9.25rem;
-  position: relative;
-  z-index: 2;
-  justify-self: center;
-  width: var(--size);
-  height: var(--size);
-  margin: -5.25rem 0 calc(1.25rem + env(safe-area-inset-bottom, 0px));
-  border-radius: 50%;
-  color: var(--ink);
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-  transition:
-    transform var(--dur-press) var(--ease-touch),
-    background-color 300ms var(--ease-touch),
-    border-color 300ms var(--ease-touch),
-    color 300ms var(--ease-touch);
-}
-/* Narrow phones: lower, so the first picture keeps its name. */
-@media (max-width: 22rem) {
-  .light-dial {
-    --size: 8.5rem;
-    margin-top: -2.5rem;
-  }
-}
-.light-dial:active {
-  transform: scale(0.98);
-}
-.light-dial svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-}
-.light-dial .dial-tick {
-  stroke: currentColor;
-  stroke-opacity: 0.5;
-}
-.light-dial .dial-horizon {
-  stroke: var(--accent);
-  stroke-width: 1.2;
-}
-.light-dial .dial-sun {
-  fill: oklch(0.8 0.125 76);
-}
-.light-dial .dial-halo {
-  fill: oklch(0.83 0.11 80 / 0.28);
-}
-.light-dial .dial-moon {
-  fill: var(--champagne-200);
-}
-.dial-words {
-  position: absolute;
-  inset: 56% 0 auto;
-  display: grid;
-  gap: 0.2rem;
-  justify-items: center;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.dial-words span {
-  color: var(--ink-muted);
-  transition:
-    opacity 300ms var(--ease-touch),
-    color 300ms var(--ease-touch);
-}
-.dial-words [data-on="true"] {
-  color: var(--accent);
-  opacity: 1;
-}
-
-@media (min-width: 64rem) {
-  .world {
-    --drop: calc(var(--view) * 0.3);
-    --seam: 54%;
-    display: block;
-    height: calc(var(--view) + var(--drop));
-  }
-  .world-head {
-    position: absolute;
-    left: var(--seam);
-    right: 0;
-    top: 0;
-    height: var(--drop);
-    padding: 0 var(--gutter) clamp(1.25rem, 3svh, 2.25rem);
-    align-items: end;
-  }
-  .world-title {
-    font-size: clamp(3rem, min(5.4vw, 11svh), 6.5rem);
-  }
-  .world-track {
-    display: contents;
-  }
-  .world-scene {
-    display: block;
-    width: auto;
-  }
-  .world-frame {
-    position: absolute;
-    height: var(--view);
-    border-radius: 0;
-  }
-  [data-scene="pool"] .world-frame {
-    inset: 0 auto auto 0;
-    width: var(--seam);
-  }
-  [data-scene="promenade"] .world-frame {
-    inset: auto 0 0 auto;
-    width: calc(100% - var(--seam));
-  }
-  .world-scene figcaption {
-    position: absolute;
-    top: calc(var(--view) + 1.5rem);
-    font-size: 1rem;
-  }
-  [data-scene="pool"] figcaption {
-    left: var(--gutter);
-  }
-  [data-scene="promenade"] figcaption {
-    right: calc(100% - var(--seam) + 1.5rem);
-    top: auto;
-    bottom: 1.5rem;
-  }
-  .world-copy {
-    display: block;
-    position: absolute;
-    left: var(--gutter);
-    bottom: 1.5rem;
-    max-width: 27rem;
-    transition: color 300ms var(--ease-touch);
-  }
-  .light-dial {
-    --size: clamp(11.75rem, 15vw, 17rem);
-    position: absolute;
-    left: calc(var(--seam) - var(--size) / 2);
-    top: calc(var(--view) * 0.6 - var(--size) / 2);
-    margin: 0;
-  }
-  .dial-words {
-    font-size: 0.8125rem;
-    gap: 0.35rem;
-  }
-}
-
 /* ── Closing curtain ───────────────────────────────────────────── */
 .curtain {
   position: relative;
@@ -280,8 +391,8 @@
   min-height: max(100svh, 34rem);
   display: grid;
   background:
-    radial-gradient(70% 46% at 50% 66%, oklch(0.4 0.07 66 / 0.36), transparent 72%),
-    linear-gradient(to bottom, var(--obsidian-950), var(--obsidian-900));
+    radial-gradient(70% 46% at 50% 66%, var(--frost-50), transparent 72%),
+    linear-gradient(to bottom, var(--frost-100), var(--frost-200));
   color: var(--ink);
 }
 .curtain-stage {
@@ -294,8 +405,8 @@
 }
 .curtain-title {
   font-family: var(--face-display);
-  font-size: min(18.8vw, 27svh);
-  font-weight: 300;
+  font-size: min(11vw, 17svh);
+  font-weight: 400;
   line-height: 0.82;
   letter-spacing: -0.03em;
   text-transform: uppercase;
@@ -305,7 +416,7 @@
   width: min(34rem, 72vw);
   height: 1px;
   margin: clamp(1.75rem, 5svh, 3.25rem) 0 1.5rem;
-  background: linear-gradient(to right, transparent, var(--champagne-300), transparent);
+  background: linear-gradient(to right, transparent, var(--brass-600), transparent);
 }
 .curtain-place {
   margin-bottom: clamp(2rem, 5svh, 3rem);
@@ -315,17 +426,12 @@
   text-transform: uppercase;
   color: var(--ink-muted);
 }
+.curtain .pill-glow {
+  box-shadow: 0 1.25rem 2.25rem -1rem oklch(0.5 0.094 68 / 0.55);
+}
 .curtain-pill {
   min-height: 3.5rem;
   padding-inline: 2.25rem;
   font-size: 0.9375rem;
 }
-.curtain-note {
-  position: absolute;
-  inset: auto var(--gutter) calc(1.25rem + env(safe-area-inset-bottom, 0px));
-  font-size: var(--type-data);
-  line-height: 1.5;
-  text-align: center;
-  text-wrap: balance;
-  color: var(--ink-muted);
-}
+

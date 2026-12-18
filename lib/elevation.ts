@@ -1,14 +1,11 @@
 /**
- * The elevation's shared coordinate system: 60 units per floor. The raster
- * (`scripts/build-elevation.mjs`), the linework, the rail, the gold slice and
- * the hit areas all use it, so they stay aligned at every size.
+ * The elevation's shared coordinate system: 60 units per floor. The rasters
+ * (`scripts/build-elevation.mjs`), the rail, the gold slice and the hit areas
+ * all use it, so they stay aligned at every size.
  */
 import { clampLevel, LEVELS, zoneOf, type ZoneId } from "./building";
 
-export const ELEVATION = { width: 1240, height: 1800, ground: 1760, floor: 60 } as const;
-
-/** Share of a storey that is glass; the rest is the white spandrel below it. */
-export const GLAZING = 0.607;
+export const ELEVATION = { width: 732, height: 1800, ground: 1760, floor: 60 } as const;
 
 /** Height of a level's top edge from the top of the frame, 0–1. */
 export const sliceAt = (level: number) =>
@@ -24,12 +21,15 @@ export function levelAt(ratio: number): number {
 export const levelUnder = (ratio: number) =>
   (ELEVATION.ground - ratio * ELEVATION.height) / ELEVATION.floor;
 
-/** How far each zone's floors reach across the elevation, in units. */
+/**
+ * How far each zone's floors reach across the elevation, in units, measured
+ * by the build script: lobby glass, balcony slabs, the crown.
+ */
 export const EXTENT: Record<ZoneId, { from: number; to: number }> = {
-  podium: { from: 290, to: 1220 },
-  hotel: { from: 20, to: 903 },
-  residences: { from: 310, to: 903 },
-  penthouse: { from: 362, to: 851 },
+  podium: { from: 199, to: 535 },
+  hotel: { from: 192, to: 541 },
+  residences: { from: 192, to: 541 },
+  penthouse: { from: 199, to: 534 },
 };
 
 export const extentOf = (level: number) => EXTENT[zoneOf(level).id];

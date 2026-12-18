@@ -1,12 +1,13 @@
 "use client";
 
-import { ArrowDown } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useRef } from "react";
-import { LocalTime } from "@/components/ui/local-time";
 import { Magnetic } from "@/components/ui/magnetic";
 import { Monogram } from "@/components/ui/monogram";
+import { RegisterButton, SiteIndex, SiteLinks } from "@/components/ui/site-index";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { scrollToElement } from "@/lib/scroll";
 
 /** Fired by a chapter that changes its own tone while it is on screen. */
 export const TONE_EVENT = "ionis:tone";
@@ -18,6 +19,9 @@ export const TONE_EVENT = "ionis:tone";
  */
 export function SiteNav() {
   const ref = useRef<HTMLElement>(null);
+  const pathname = usePathname();
+  const home = pathname === "/";
+  const residences = pathname === "/residences";
 
   useGSAP(
     () => {
@@ -25,7 +29,10 @@ export function SiteNav() {
       if (!root) return;
 
       // `gsap.utils.toArray` would only look inside the nav: this hook is scoped.
-      const chapters = [...document.querySelectorAll<HTMLElement>("[data-chapter]")];
+      // A page left behind stays in the DOM, hidden, so only visible chapters count.
+      const chapters = [...document.querySelectorAll<HTMLElement>("[data-chapter]")].filter(
+        (chapter) => chapter.checkVisibility(),
+      );
       let current: HTMLElement | undefined = chapters[0];
       let heading = -1;
 
@@ -72,38 +79,35 @@ export function SiteNav() {
       paint();
       return () => window.removeEventListener(TONE_EVENT, paint);
     },
-    { scope: ref },
+    // Each page brings its own chapters: read them again after every navigation.
+    { scope: ref, dependencies: [pathname], revertOnUpdate: true },
   );
 
   return (
     <header ref={ref} className="site-nav" data-tone="dark" data-hidden="false">
       <nav className="site-bar" aria-label="Primary">
-        <a href="#top" className="site-mark" aria-label="The Ionis Grand, back to top">
-          <Monogram weight={12} className="size-9 shrink-0" />
+        <Link
+          href={home ? "#top" : "/"}
+          className="site-mark"
+          aria-label={home ? "The Ionis Grand, back to top" : "The Ionis Grand, home"}
+        >
+          <Monogram weight={12} className="shrink-0" />
           <span className="wordmark" translate="no">The Ionis Grand</span>
-        </a>
+        </Link>
 
-        <p className="data site-coordinates">
-          {"40°27′N · 19°29′E "}
-          <LocalTime className="site-clock" />
-        </p>
-
-        <Magnetic className="justify-self-end">
-          <a
-            href="#tower"
-            className="pill pill-glass glass backdrop-blur-xl"
-            onClick={(event) => {
-              const deck = document.getElementById("tower");
-              if (!deck) return;
-              event.preventDefault();
-              event.stopPropagation();
-              scrollToElement(deck);
-            }}
-          >
-            Explore Tower
-            <ArrowDown className="pill-arrow-down" size={15} strokeWidth={1.75} aria-hidden />
-          </a>
-        </Magnetic>
+        <div className="site-actions">
+          <SiteLinks />
+          <RegisterButton className="site-register" />
+          {residences ? (
+            <Magnetic>
+              <Link href="/" className="pill pill-glass glass backdrop-blur-xl">
+                <ArrowLeft className="pill-arrow-back" size={15} strokeWidth={1.75} aria-hidden />
+                Home
+              </Link>
+            </Magnetic>
+          ) : null}
+          <SiteIndex />
+        </div>
       </nav>
 
       <div className="altitude-line" aria-hidden="true">

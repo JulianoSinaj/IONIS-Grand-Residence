@@ -1,0 +1,395 @@
+/* Contact: a travertine chapter on the homepage, and the /contact page,
+   where the night promenade holds still beside the form. */
+
+/* ── Shared ────────────────────────────────────────────────────── */
+.contact-eyebrow {
+  color: var(--accent);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.contact-title {
+  margin-top: 1.25rem;
+  font-family: var(--face-display);
+  font-size: var(--type-display);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.contact-title em {
+  font-weight: 400;
+}
+.contact-lead {
+  max-width: 30rem;
+  margin-top: 1.5rem;
+  font-size: var(--type-lead);
+  line-height: 1.5;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+.contact-place {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  font-style: normal;
+  font-size: var(--type-label);
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+.contact-place .data {
+  color: var(--accent);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ── Channel rows ──────────────────────────────────────────────── */
+.channels {
+  border-top: 1px solid var(--line);
+}
+.channel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.5rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4.25rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+  overflow: clip;
+}
+.channel-label {
+  font-size: var(--type-label);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.channel-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--face-display);
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  line-height: 1.2;
+}
+.channel[data-soon] .channel-value {
+  font-style: italic;
+  color: var(--ink-muted);
+}
+.channel-arrow {
+  transition: transform var(--dur-hover) var(--ease-touch);
+}
+/* A hairline of brass that draws itself under the row on hover. */
+.channel-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 520ms var(--ease-reveal);
+}
+@media (hover: hover) and (pointer: fine) {
+  a.channel:hover .channel-fill {
+    transform: scaleX(1);
+  }
+  a.channel:hover .channel-arrow {
+    transform: translate(3px, -3px);
+  }
+}
+a.channel:focus-visible {
+  outline-offset: 2px;
+}
+
+/* ── Homepage chapter ──────────────────────────────────────────── */
+.contact {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  --wave: var(--seam-wave);
+  color: var(--ink);
+  z-index: 1;
+  /* Above the water the band is the shore chapter's own ground, which runs on
+     under it (atmosphere.css), so day and night reach the wave too. One pixel
+     of overlap, so no sub-pixel gap opens. */
+  margin-top: calc(1px - var(--wave));
+  padding-top: calc(var(--wave) - 1px);
+  /* Room for the FAQ's rounded corner below. */
+  padding-bottom: clamp(3rem, 10vw, 9rem);
+}
+/* The night starts where the wave's own solid bottom row ends. */
+.contact::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(var(--wave) - 1px) 0 0;
+  background:
+    radial-gradient(60vw 70vh at 78% 30%, color-mix(in oklab, var(--navy-700) 85%, transparent), transparent 70%),
+    var(--navy-900);
+}
+.contact-wave {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: var(--wave);
+  aspect-ratio: 5;
+  overflow: visible;
+  /* On the right, curling in toward the page. */
+  transform: scaleX(-1);
+}
+/* By day the wave is a plain silhouette. At night it would sink into the dark
+   ground, so the moon catches its crest: a champagne line along the surface. */
+.contact-wave .wave-line {
+  fill: none;
+  stroke: url(#wave-crest);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-touch) 900ms;
+}
+:root:has(#shore[data-tone="dark"]) .contact-wave .wave-line {
+  opacity: 0.7;
+}
+.contact-grid {
+  display: grid;
+  gap: 3.5rem;
+  padding: clamp(5rem, 16vw, 9rem) var(--gutter) clamp(5rem, 14vw, 8rem);
+}
+.contact-pull {
+  margin-top: 2.25rem;
+  justify-self: start;
+}
+.contact-head {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+}
+.contact-cta {
+  min-height: 3.25rem;
+  padding-inline: 1.75rem;
+  font-size: 0.9375rem;
+}
+@media (min-width: 64rem) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: clamp(3rem, 8vw, 9rem);
+    align-items: end;
+  }
+  /* The list sits low, so the heading and the channels read as two weights. */
+  .contact-side {
+    padding-bottom: 0.5rem;
+  }
+}
+
+/* ── /contact page ─────────────────────────────────────────────── */
+.contact-page {
+  background: var(--obsidian-950);
+  color: var(--ink);
+}
+/* Slides up over the film, like every chapter after a hero. */
+.contact-sheet {
+  display: grid;
+  gap: 3.5rem;
+  padding: clamp(4.5rem, 14vw, 7rem) var(--gutter) calc(5rem + env(safe-area-inset-bottom, 0px));
+  background:
+    radial-gradient(70vw 50vw at 12% 0%, var(--sea-700), transparent 70%),
+    var(--obsidian-950);
+}
+.contact-intro {
+  display: grid;
+  gap: 3.5rem;
+  align-content: start;
+}
+.contact-sheet .enquiry {
+  margin-top: 0;
+}
+.contact-direct .channels {
+  margin-top: 1.25rem;
+}
+@media (min-width: 64rem) {
+  .contact-sheet {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: clamp(3rem, 8vw, 9rem);
+    align-items: start;
+    padding-block: clamp(6rem, 14vh, 9rem);
+  }
+}
+
+/* ── Form ──────────────────────────────────────────────────────── */
+.enquiry {
+  display: grid;
+  gap: 2rem;
+  max-width: 40rem;
+  margin-top: 3rem;
+}
+.enquiry-row {
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 40rem) {
+  .enquiry-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.enquiry-field {
+  display: grid;
+  gap: 0.375rem;
+}
+.enquiry-field > span,
+.enquiry-choice legend {
+  font-size: var(--type-label);
+  font-weight: 600;
+}
+.enquiry-field em,
+.enquiry-choice em {
+  margin-left: 0.375rem;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+.enquiry-field :is(input, textarea) {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: none;
+  font-family: var(--face-display);
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  color: var(--ink);
+  caret-color: var(--champagne-300);
+  outline: none;
+  transition:
+    border-color var(--dur-hover) var(--ease-touch),
+    box-shadow var(--dur-hover) var(--ease-touch);
+}
+.enquiry-field textarea {
+  resize: vertical;
+  min-height: 7rem;
+  line-height: 1.4;
+}
+.enquiry-field :is(input, textarea)::placeholder {
+  color: var(--ivory-faint);
+  opacity: 1;
+}
+.enquiry-field :is(input, textarea):focus {
+  border-color: var(--champagne-300);
+  box-shadow: 0 1px 0 var(--champagne-300);
+}
+.enquiry-field [aria-invalid="true"] {
+  border-color: oklch(0.74 0.14 38);
+}
+
+.enquiry-choice {
+  display: grid;
+  gap: 0.75rem;
+}
+.choice-set {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.choice {
+  position: relative;
+}
+.choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.choice span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  font-size: var(--type-label);
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition:
+    background-color var(--dur-hover) var(--ease-touch),
+    border-color var(--dur-hover) var(--ease-touch),
+    color var(--dur-hover) var(--ease-touch),
+    transform var(--dur-press) var(--ease-touch);
+}
+.choice input:checked + span {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--action-ink);
+}
+.choice input:active + span {
+  transform: scale(0.97);
+}
+.choice input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .choice input:not(:checked):hover + span {
+    border-color: var(--ink-muted);
+    color: var(--ink);
+  }
+}
+
+.enquiry-problem {
+  min-height: 1.5rem;
+  margin-bottom: -1rem;
+  font-size: var(--type-label);
+  line-height: 1.5;
+  color: oklch(0.82 0.1 45);
+}
+.enquiry-pull {
+  justify-self: start;
+}
+.enquiry-send {
+  min-height: 3.25rem;
+  padding-inline: 1.75rem;
+  font-size: 0.9375rem;
+}
+.enquiry-send[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.enquiry-sent {
+  margin-top: 3rem;
+  animation: enquiry-in 900ms var(--ease-reveal) both;
+}
+.enquiry-sent-title {
+  font-family: var(--face-display);
+  font-size: var(--type-title);
+  font-weight: 400;
+}
+@keyframes enquiry-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .enquiry-sent {
+    animation: none;
+  }
+  .channel-fill {
+    transition: none;
+  }
+}
+
+/* Kept close: heading and channels read as one group. */
+@media (min-width: 64rem) {
+  .contact-grid {
+    max-width: 76rem;
+    margin-inline: auto;
+    column-gap: clamp(2.5rem, 5vw, 5rem);
+  }
+}
+
+/* Tighter vertical rhythm. */
+.contact {
+  padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
+}
+.contact-grid {
+  gap: 2.5rem;
+  padding-block: clamp(3rem, 9vw, 5rem);
+}

@@ -1,0 +1,165 @@
+/* ── Home: the pointer to /residences ───────────────────────────── */
+.residences-teaser {
+  position: relative;
+  display: grid;
+  gap: clamp(2.5rem, 7vw, 3.5rem);
+  z-index: 1;
+  padding: clamp(4rem, 12vw, 5.5rem) var(--gutter);
+  background:
+    radial-gradient(60vw 55vh at 30% 50%, color-mix(in oklab, var(--navy-700) 85%, transparent), transparent 70%),
+    var(--navy-900);
+  color: var(--ink);
+  overflow: clip;
+}
+.residences-teaser-media {
+  position: relative;
+  justify-self: center;
+  align-self: center;
+  margin: 0;
+}
+.residences-teaser-media img {
+  display: block;
+  width: auto;
+  height: min(58svh, 30rem);
+  filter: drop-shadow(0 1.75rem 2.25rem oklch(0.14 0.05 258 / 0.6));
+}
+.residences-teaser-copy {
+  position: relative;
+}
+.residences-teaser-copy {
+  display: grid;
+  gap: 1.5rem;
+  align-content: center;
+}
+.residences-teaser-eyebrow {
+  font-family: var(--face-data);
+  font-size: var(--type-data);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.residences-teaser-title,
+.residences-intro-title {
+  font-family: var(--face-display);
+  font-size: var(--type-display);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.residences-teaser-title em,
+.residences-intro-title em {
+  font-weight: 400;
+  color: var(--accent);
+}
+.residences-teaser-lead {
+  max-width: 30rem;
+  font-size: var(--type-lead);
+  line-height: 1.55;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+.residences-teaser-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  max-width: 32rem;
+}
+.residences-teaser-facts > div {
+  display: grid;
+  gap: 0.35rem;
+  padding-block: 1rem;
+}
+.residences-teaser-facts dt {
+  order: 2;
+  font-size: var(--type-data);
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+.residences-teaser-facts dd {
+  order: 1;
+  font-family: var(--face-display);
+  font-size: var(--type-title);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.residences-teaser-pill svg {
+  transition: transform var(--dur-hover) var(--ease-touch);
+}
+@media (hover: hover) and (pointer: fine) {
+  .residences-teaser-pill:hover svg {
+    transform: translateX(3px);
+  }
+}
+@media (min-width: 64rem) {
+  .residences-teaser {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: center;
+    padding-block: clamp(5rem, 12vh, 7rem);
+  }
+  .residences-teaser-media img {
+    height: min(78svh, 44rem);
+  }
+}
+
+/* ── /residences: opening screen ────────────────────────────────── */
+.residences-intro {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(4rem, 12vw, 6rem) var(--gutter);
+  background:
+    radial-gradient(80vw 60vw at 85% 0%, var(--frost-50), transparent 70%),
+    var(--surface);
+  color: var(--ink);
+}
+.residences-intro-side {
+  display: grid;
+  gap: 1.75rem;
+}
+.residences-intro-zones {
+  display: grid;
+  border-top: 1px solid var(--line);
+  max-width: 28rem;
+}
+.residences-intro-zones li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  align-items: baseline;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-muted);
+}
+.residences-intro-levels {
+  font-family: var(--face-data);
+  font-size: var(--type-data);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+@media (min-width: 64rem) {
+  .residences-intro {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: end;
+    column-gap: 6vw;
+    padding-block: clamp(5rem, 12vh, 8rem);
+  }
+  .residences-intro > .residences-teaser-eyebrow {
+    align-self: start;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pill:hover .pill-arrow-back {
+    transform: translateX(-2px);
+  }
+}
+
+/* Kept close: the picture and its words sit as one group, not at the edges. */
+@media (min-width: 64rem) {
+  .residences-teaser {
+    padding-inline: max(var(--gutter), calc((100% - 72rem) / 2));
+  }
+  .residences-teaser-media {
+    justify-self: end;
+  }
+}

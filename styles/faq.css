@@ -1,0 +1,343 @@
+/* Questions: travertine, before the curtain. Three topics, one open at a time,
+   so the chapter stays about one screen tall. */
+.faq {
+  position: relative;
+  overflow: clip;
+  background:
+    radial-gradient(80vw 60vw at 12% 0%, var(--frost-50), transparent 70%),
+    linear-gradient(to bottom, var(--frost-100), var(--frost-200));
+  color: var(--ink);
+}
+
+.faq-grid {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(4.5rem, 14vw, 6rem) var(--gutter) clamp(4.5rem, 16vw, 6.5rem);
+}
+
+/* ── Head: title and topics ─────────────────────────────────────── */
+.faq-head {
+  display: grid;
+  gap: 1.75rem;
+  justify-items: start;
+}
+.faq-title {
+  font-family: var(--face-display);
+  font-size: var(--type-display);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.faq-title em {
+  font-weight: 400;
+}
+
+.faq-topics {
+  display: inline-flex;
+  gap: 0.125rem;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: color-mix(in oklab, var(--frost-50) 55%, transparent);
+}
+.faq-topic {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--type-label);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color var(--dur-hover) var(--ease-touch);
+}
+.faq-topic[data-active] {
+  color: var(--action-ink);
+}
+.faq-topic:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.faq-topic-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--action);
+}
+.faq-topic-label {
+  position: relative;
+}
+@media (hover: hover) and (pointer: fine) {
+  .faq-topic:not([data-active]):hover {
+    color: var(--ink);
+  }
+}
+
+/* ── Body: the active topic's questions ─────────────────────────── */
+.faq-topic-panel {
+  transition:
+    opacity var(--dur-panel) var(--ease-silk),
+    transform var(--dur-panel) var(--ease-reveal);
+}
+.faq-topic-panel[data-starting-style] {
+  opacity: 0;
+  transform: translateY(0.75rem);
+}
+.faq-topic-panel:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 6px;
+}
+
+.faq-list {
+  border-top: 1px solid var(--line-strong);
+}
+.faq-entry {
+  border-bottom: 1px solid var(--line);
+}
+.faq-trigger {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.125rem 0;
+  text-align: left;
+  font-family: var(--face-display);
+  font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+  color: var(--ink);
+  cursor: pointer;
+}
+.faq-trigger:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+.faq-mark {
+  flex: none;
+  color: var(--accent);
+  transition: transform var(--dur-panel) var(--ease-touch);
+}
+.faq-trigger[data-panel-open] .faq-mark {
+  transform: rotate(45deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .faq-trigger span {
+    transition: transform var(--dur-hover) var(--ease-touch);
+  }
+  .faq-trigger:hover span {
+    transform: translateX(0.3rem);
+  }
+}
+
+/* Base UI measures the answer into --accordion-panel-height. */
+.faq-panel {
+  height: var(--accordion-panel-height);
+  overflow: hidden;
+  transition: height var(--dur-panel) var(--ease-silk);
+}
+.faq-panel[data-starting-style],
+.faq-panel[data-ending-style] {
+  height: 0;
+}
+.faq-a {
+  max-width: 36rem;
+  padding-bottom: 1.375rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+  text-wrap: pretty;
+  transition:
+    opacity var(--dur-panel) var(--ease-silk),
+    transform var(--dur-panel) var(--ease-reveal);
+}
+.faq-panel[data-starting-style] .faq-a,
+.faq-panel[data-ending-style] .faq-a {
+  opacity: 0;
+  transform: translateY(-0.5rem);
+}
+
+.faq-data {
+  font-family: var(--face-data);
+  font-size: var(--type-data);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.faq-a .faq-data {
+  font-size: 0.875em;
+  color: var(--ink);
+}
+
+.faq-zones {
+  display: grid;
+  gap: 0.5rem;
+}
+.faq-zones li {
+  display: grid;
+  grid-template-columns: 7.25rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+}
+.faq-zones .faq-data {
+  color: var(--accent);
+}
+
+/* ── Foot: the way out ──────────────────────────────────────────── */
+.faq-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  font-size: var(--type-label);
+  color: var(--ink-muted);
+}
+.faq-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+  transition: text-decoration-color var(--dur-hover) var(--ease-touch);
+}
+.faq-link svg {
+  color: var(--accent);
+  transition: transform var(--dur-hover) var(--ease-touch);
+}
+.faq-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .faq-link:hover {
+    text-decoration-color: var(--ink);
+  }
+  .faq-link:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-topic-panel,
+  .faq-panel,
+  .faq-a,
+  .faq-mark,
+  .faq-trigger span,
+  .faq-link svg {
+    transition-duration: 1ms;
+  }
+}
+
+/* ── Desktop: title and topics left, questions right ────────────── */
+@media (min-width: 64rem) {
+  .faq-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+    gap: 0 6vw;
+    align-content: start;
+    padding-block: clamp(5.5rem, 13vh, 8rem);
+  }
+  .faq-head {
+    grid-area: 1 / 1;
+    gap: 2.5rem;
+  }
+  .faq-body {
+    grid-area: 1 / 2 / 3 / 3;
+    /* Holds the tallest topic, so switching topics never moves the page below. */
+    min-height: 24rem;
+    padding-top: 0.5rem;
+  }
+  .faq-more {
+    grid-area: 2 / 1;
+    align-self: end;
+  }
+}
+
+/* ── /faq: the section slides up over the film ── */
+.faq-page .faq-more {
+  align-self: end;
+}
+
+/* ── Home: the pointer to /faq ──────────────────────────────────── */
+/* A sheet rising over the night of the contact chapter, in the same stone as
+   the closing screen below it, so the two read as one page, not a stray band. */
+.faq-teaser {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1.75rem;
+  margin-top: calc(var(--radius-sheet) * -1);
+  padding: clamp(2.75rem, 8vw, 3.75rem) var(--gutter) clamp(2.25rem, 6vw, 3rem);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--frost-100);
+  color: var(--ink);
+}
+.faq-teaser-head {
+  display: grid;
+  gap: 0.875rem;
+}
+.faq-teaser-eyebrow {
+  font-size: var(--type-data);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.faq-teaser-title {
+  font-family: var(--face-display);
+  font-size: clamp(1.75rem, 5.5vw, 3rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.faq-teaser-title em {
+  font-weight: 400;
+}
+.faq-teaser-side {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+.faq-teaser-side p {
+  max-width: 24rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.faq-teaser-pill svg {
+  transition: transform var(--dur-hover) var(--ease-touch);
+}
+@media (hover: hover) and (pointer: fine) {
+  .faq-teaser-pill:hover {
+    background: var(--action-hover);
+  }
+  .faq-teaser-pill:hover svg {
+    transform: translateX(3px);
+  }
+}
+@media (min-width: 64rem) {
+  .faq-teaser {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center;
+    gap: clamp(2.5rem, 5vw, 5rem);
+    padding-block: clamp(3.5rem, 7vh, 4.5rem) clamp(2.5rem, 5vh, 3.5rem);
+    padding-inline: max(var(--gutter), calc((100% - 74rem) / 2));
+  }
+  /* A hairline binds the two halves into one statement. */
+  .faq-teaser-side {
+    padding-left: clamp(2rem, 4vw, 3.5rem);
+    border-left: 1px solid var(--line-strong);
+  }
+}

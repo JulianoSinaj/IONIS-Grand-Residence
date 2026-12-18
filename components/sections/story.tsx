@@ -16,21 +16,9 @@ export function Story() {
       const mm = gsap.matchMedia();
 
       mm.add(
-        { motion: query.motion, desktop: `${query.desktop} and ${query.motion}` },
+        { motion: query.motion },
         (context) => {
           if (!context.conditions?.motion) return;
-          const desktop = Boolean(context.conditions.desktop);
-
-          /* The word crosses the wall as the page passes it. */
-          gsap.fromTo(
-            at(".story-watermark span"),
-            { xPercent: desktop ? 30 : 14 },
-            {
-              xPercent: desktop ? -48 : -46,
-              ease: "none",
-              scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub },
-            },
-          );
 
           /* Each frame opens upward while its picture settles back. */
           for (const frame of gsap.utils.toArray<HTMLElement>(at("[data-opens]"))) {
@@ -52,41 +40,12 @@ export function Story() {
               );
           }
 
-          /* Depth: the lobby is far, the bench is near. */
+          /* The lobby drifts a little slower than the page. */
           gsap.to(at(".story-lobby .crop-drift"), {
             yPercent: -7,
             ease: "none",
             scrollTrigger: { trigger: at(".story-lobby"), start: "top bottom", end: "bottom top", scrub },
           });
-          gsap.fromTo(
-            at(".story-entrance"),
-            { y: () => window.innerHeight * (desktop ? 0.2 : 0.05) },
-            {
-              y: () => window.innerHeight * (desktop ? -0.24 : -0.05),
-              ease: "none",
-              scrollTrigger: {
-                trigger: at(".story-lobby"),
-                start: "center bottom",
-                end: "bottom top",
-                scrub,
-                invalidateOnRefresh: true,
-              },
-            },
-          );
-          gsap.fromTo(
-            at(".story-entrance .crop-drift"),
-            { yPercent: 4 },
-            {
-              yPercent: -4,
-              ease: "none",
-              scrollTrigger: {
-                trigger: at(".story-lobby"),
-                start: "center bottom",
-                end: "bottom top",
-                scrub,
-              },
-            },
-          );
         },
       );
     },
@@ -95,10 +54,6 @@ export function Story() {
 
   return (
     <section ref={ref} id="story" className="story" data-chapter data-tone="light" aria-labelledby="story-title">
-      <div className="story-watermark" aria-hidden="true">
-        <span>IONIS</span>
-      </div>
-
       <div className="story-grid">
         <MaskedHeading id="story-title" className="story-title">
           {"Every floor "}
@@ -116,24 +71,7 @@ export function Story() {
                   width={1170}
                   height={1560}
                   quality={85}
-                  sizes="(min-width: 64rem) 73vw, 128vw"
-                />
-              </div>
-            </div>
-          </div>
-        </figure>
-
-        <figure className="story-entrance">
-          <div className="crop" data-opens="0.1">
-            <div className="crop-drift">
-              <div className="crop-plane">
-                <Image
-                  src="/images/entrance.webp"
-                  alt="A curved travertine bench at the entrance, set with a brass plate engraved The Ionis Grand"
-                  width={1170}
-                  height={1560}
-                  quality={85}
-                  sizes="(min-width: 64rem) 41vw, 88vw"
+                  sizes="(min-width: 64rem) 45vw, 130vw"
                 />
               </div>
             </div>

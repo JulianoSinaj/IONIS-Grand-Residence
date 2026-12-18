@@ -3,11 +3,11 @@
 
 /* ── Primitive ─────────────────────────────────────────────────── */
 :root {
-  /* Travertine plinth */
-  --stone-50: oklch(0.972 0.009 70);
-  --stone-100: oklch(0.936 0.018 67);
-  --stone-200: oklch(0.888 0.025 65);
-  --stone-300: oklch(0.82 0.034 63);
+  /* Cold white: the terraces in north light */
+  --frost-50: oklch(0.993 0.001 250);
+  --frost-100: oklch(0.982 0.002 250);
+  --frost-200: oklch(0.966 0.003 250);
+  --frost-300: oklch(0.915 0.004 250);
 
   /* Lobby wall */
   --walnut-900: oklch(0.235 0.028 45);
@@ -26,27 +26,34 @@
   --obsidian-800: oklch(0.212 0.042 260);
   --obsidian-700: oklch(0.275 0.05 258);
 
+  /* Marine navy: the bay an hour after sunset */
+  --navy-700: oklch(0.305 0.08 257);
+  --navy-900: oklch(0.245 0.07 257);
+
   /* Harbour water */
   --sea-700: oklch(0.255 0.05 247);
   --sea-600: oklch(0.33 0.062 244);
+
 
   --ivory: oklch(0.955 0.012 75);
   --ivory-muted: oklch(0.775 0.018 75);
   --ivory-faint: oklch(0.715 0.02 245);
 
   /* ── Type ─────────────────────────────────────────────────────── */
-  --face-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --face-text: var(--font-jakarta), "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
-  --face-data: var(--font-jetbrains), "JetBrains Mono", ui-monospace, monospace;
-  --type-hero: clamp(3.45rem, 1rem + 10.1vw, 10.75rem);
-  --type-display: clamp(2.95rem, 1.15rem + 7.1vw, 8rem);
-  --type-title: clamp(2.15rem, 1.55rem + 2.4vw, 3.9rem);
+  --face-display: var(--font-serif), "Source Serif 4", Georgia, serif;
+  --face-text: var(--font-sans-face), Montserrat, "Helvetica Neue", sans-serif;
+  --face-data: var(--font-sans-face), Montserrat, "Helvetica Neue", sans-serif;
+  --type-hero: clamp(3.1rem, 1rem + 9vw, 9.5rem);
+  --type-display: clamp(2rem, 1.1rem + 3.9vw, 4.75rem);
+  --type-title: clamp(1.6rem, 1.25rem + 1.5vw, 2.6rem);
   --type-lead: clamp(1.125rem, 1.04rem + 0.36vw, 1.375rem);
   --type-body: 1rem;
   --type-label: 0.8125rem;
-  --type-data: 0.75rem;
+  --type-data: 0.8125rem;
 
   /* ── Space ────────────────────────────────────────────────────── */
+  /* The seam between the shore and contact: the wave's height. */
+  --seam-wave: clamp(3.25rem, 5.6vw, 5.25rem);
   --gutter: clamp(1.25rem, 3.2vw, 3.5rem);
 
   /* ── Shape ────────────────────────────────────────────────────── */
@@ -109,23 +116,25 @@
 }
 
 [data-tone="light"] {
-  --surface: var(--stone-100);
-  --ink: var(--walnut-900);
-  --ink-muted: var(--walnut-500);
+  --surface: var(--frost-100);
+  --ink: var(--obsidian-900);
+  --ink-muted: oklch(0.45 0.035 255);
   --accent: var(--brass-600);
-  --line: oklch(0.235 0.028 45 / 0.16);
-  --line-strong: oklch(0.235 0.028 45 / 0.36);
+  --line: oklch(0.165 0.034 261 / 0.14);
+  --line-strong: oklch(0.165 0.034 261 / 0.32);
   --focus: var(--brass-600);
 
-  --glass: oklch(0.972 0.009 70 / 0.5);
-  --glass-dense: oklch(0.972 0.009 70 / 0.82);
-  --glass-line: oklch(0.235 0.028 45 / 0.14);
+  --glass: oklch(0.993 0.001 250 / 0.5);
+  --glass-dense: oklch(0.993 0.001 250 / 0.82);
+  --glass-line: oklch(0.165 0.034 261 / 0.12);
   --glass-sheen: oklch(1 0 0 / 0.6);
   --glass-shadow:
-    0 1px 1px oklch(0.235 0.028 45 / 0.06), 0 10px 20px -8px oklch(0.235 0.028 45 / 0.16),
-    0 32px 60px -28px oklch(0.235 0.028 45 / 0.3);
+    0 1px 1px oklch(0.165 0.034 261 / 0.06), 0 10px 20px -8px oklch(0.165 0.034 261 / 0.14),
+    0 32px 60px -28px oklch(0.165 0.034 261 / 0.26);
 
-  --action: var(--walnut-900);
-  --action-ink: var(--stone-50);
-  --action-hover: var(--walnut-700);
+  --action: var(--obsidian-900);
+  --action-ink: var(--frost-50);
+  --action-hover: var(--obsidian-700);
 }
+
+

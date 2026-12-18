@@ -1,6 +1,8 @@
+import { Contact } from "@/components/sections/contact";
 import { Curtain } from "@/components/sections/curtain";
-import { Deck } from "@/components/sections/deck/deck";
+import { FaqTeaser } from "@/components/sections/faq-teaser";
 import { Hero } from "@/components/sections/hero";
+import { ResidencesTeaser } from "@/components/sections/residences-teaser";
 import { Story } from "@/components/sections/story";
 import { World } from "@/components/sections/world/world";
 
@@ -10,14 +12,12 @@ export default function Page() {
       <main id="content">
         <Hero />
         <Story />
-        <Deck />
+        <ResidencesTeaser />
         <World />
+        <Contact />
+        <FaqTeaser />
         <Curtain />
       </main>
-      {/* Lies over the foot of the curtain, but belongs to the page, not to that chapter. */}
-      <footer className="curtain-note">
-        Layouts, areas and availability shown are illustrative. Film and renderings by AhA! Studios.
-      </footer>
     </div>
   );
 }

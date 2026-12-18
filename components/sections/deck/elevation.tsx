@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import * as m from "motion/react-m";
 import { Rail } from "@/components/sections/deck/rail";
 import { Telemetry, TelemetryBar } from "@/components/sections/deck/telemetry";
-import { Horizon, Slice, Tower } from "@/components/sections/deck/tower";
+import { Slice, Tower, Water } from "@/components/sections/deck/tower";
 import { Wheel } from "@/components/sections/deck/wheel";
 import { ZonePills } from "@/components/sections/deck/zone-pills";
 import { Magnetic } from "@/components/ui/magnetic";
@@ -46,8 +46,7 @@ export function Elevation({ altimeter, onEnter }: ElevationProps) {
         transition={{ duration: duration.panel * 1.4, ease: ease.silkExit }}
         style={{ originY: `calc(var(--frame-top) + var(--frame-h) * ${sliceAt(active)})`, originX: "var(--axis)" }}
       >
-        <Horizon level={level} />
-        <div className="quay" />
+        <Water level={level} />
         <Tower altimeter={altimeter}>
           <Rail altimeter={altimeter} />
         </Tower>

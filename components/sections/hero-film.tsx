@@ -1,7 +1,6 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
-import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useRef } from "react";
 import { query } from "@/lib/motion";
 import { opening } from "@/lib/opening";
 
@@ -17,7 +16,7 @@ type Film = {
 
 const PHONE = "(max-width: 40rem) and (orientation: portrait)";
 
-const FILMS: Record<"phone" | "wide", Film> = {
+export const FILMS: Record<"phone" | "wide", Film> = {
   // The studio's phone film runs 60s with title cards; these are its clean
   // chapters: door plate, lobby, lift, then the tower over the marina.
   phone: {
@@ -42,21 +41,24 @@ const DISSOLVE_MS = 1400;
  * The film loops with a dissolve instead of a hard cut: the last frame is held
  * on a canvas while the video rewinds underneath it.
  */
-export function HeroFilm({ children }: { children: ReactNode }) {
+export function HeroFilm({
+  children,
+  films = FILMS,
+}: {
+  children: ReactNode;
+  /** Per-page cuts; every page uses the home film until its own arrives. */
+  films?: Record<"phone" | "wide", Film>;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const paused = useRef(false);
   const onScreen = useRef(true);
-  const [status, setStatus] = useState<"off" | "playing" | "paused">("off");
 
   const play = useCallback(() => {
     const video = videoRef.current;
     if (!video || paused.current || !onScreen.current) return;
-    video.play().then(
-      () => setStatus("playing"),
-      // Low-power mode or a strict autoplay policy: keep the poster, offer play.
-      () => setStatus("paused"),
-    );
+    // Low-power mode or a strict autoplay policy: the poster stays.
+    video.play().catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -68,7 +70,7 @@ export function HeroFilm({ children }: { children: ReactNode }) {
       .connection;
     if (!window.matchMedia(query.motion).matches || connection?.saveData) return;
 
-    const film = FILMS[window.matchMedia(PHONE).matches ? "phone" : "wide"];
+    const film = films[window.matchMedia(PHONE).matches ? "phone" : "wide"];
     let cut = film.first;
     let frame = 0;
     let timer = 0;
@@ -147,20 +149,7 @@ export function HeroFilm({ children }: { children: ReactNode }) {
       video.removeAttribute("src");
       video.load();
     };
-  }, [play]);
-
-  function toggle() {
-    const video = videoRef.current;
-    if (!video) return;
-    if (status === "playing") {
-      paused.current = true;
-      video.pause();
-      setStatus("paused");
-    } else {
-      paused.current = false;
-      play();
-    }
-  }
+  }, [play, films]);
 
   return (
     <>
@@ -183,20 +172,6 @@ export function HeroFilm({ children }: { children: ReactNode }) {
           </div>
         </div>
       </div>
-      {status === "off" ? null : (
-        <button
-          type="button"
-          className="hero-toggle icon-button glass backdrop-blur-xl"
-          onClick={toggle}
-          aria-label={status === "playing" ? "Pause film" : "Play film"}
-        >
-          {status === "playing" ? (
-            <Pause size={16} strokeWidth={1.5} aria-hidden />
-          ) : (
-            <Play size={16} strokeWidth={1.5} aria-hidden />
-          )}
-        </button>
-      )}
     </>
   );
 }

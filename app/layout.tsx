@@ -1,30 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Montserrat, Source_Serif_4 } from "next/font/google";
 import { MotionRoot } from "@/components/providers/motion-root";
 import { RequestProvider } from "@/components/providers/request";
-import { Cursor } from "@/components/ui/cursor";
 import { SiteNav } from "@/components/ui/site-nav";
 import { Veil } from "@/components/ui/veil";
 import { JsonLd } from "@/src/components/seo/JsonLd";
 import { siteConfig } from "@/src/lib/site-config";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+const serif = Source_Serif_4({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
+  variable: "--font-serif",
   display: "swap",
 });
-const jakarta = Plus_Jakarta_Sans({
+const sans = Montserrat({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-sans-face",
   display: "swap",
-});
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-  preload: false,
 });
 
 /** Full previews wherever the page is listed. */
@@ -77,7 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang={siteConfig.language}
-      className={`${cormorant.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      className={`${serif.variable} ${sans.variable}`}
       suppressHydrationWarning
     >
       <body>
@@ -94,7 +87,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <SiteNav />
             {children}
           </RequestProvider>
-          <Cursor />
         </MotionRoot>
         <div className="grain" aria-hidden="true" />
         <JsonLd />

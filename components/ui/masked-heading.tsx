@@ -10,13 +10,21 @@ type MaskedHeadingProps = {
   id?: string;
   /** ScrollTrigger start. Later for headings that share a screen with media. */
   start?: string;
+  /** The page's own title is an h1; chapter titles are h2. */
+  as?: "h1" | "h2";
 };
 
 /**
  * A heading whose lines rise out of their own baselines once, on scroll.
  * The split is undone afterwards so the text is plain DOM again.
  */
-export function MaskedHeading({ children, className, id, start = "top 80%" }: MaskedHeadingProps) {
+export function MaskedHeading({
+  children,
+  className,
+  id,
+  start = "top 80%",
+  as: Tag = "h2",
+}: MaskedHeadingProps) {
   const ref = useRef<HTMLHeadingElement>(null);
 
   useGSAP(
@@ -58,8 +66,8 @@ export function MaskedHeading({ children, className, id, start = "top 80%" }: Ma
   );
 
   return (
-    <h2 ref={ref} id={id} className={`masked ${className ?? ""}`}>
+    <Tag ref={ref} id={id} className={`masked ${className ?? ""}`}>
       {children}
-    </h2>
+    </Tag>
   );
 }

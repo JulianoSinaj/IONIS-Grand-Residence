@@ -1,13 +1,13 @@
 "use client";
 
 /**
- * Adapted from Magic UI "Scroll Based Velocity". Changes: no idle loop, so it
- * rests when the page rests; travel is scrubbed by GSAP instead of a per-frame
- * spring; set in the display face; written once, the repeats are painted by CSS.
+ * Adapted from Magic UI "Scroll Based Velocity". Changes: a steady GSAP loop
+ * that always plays; set in the display face; written once, the repeats are
+ * painted by CSS.
  */
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { query, scrub } from "@/lib/motion";
+import { query } from "@/lib/motion";
 
 const FACTS = ["28 Stories", "Vlora Marina", "Private Waterfront", "Branded Residences"];
 const COPIES = [0, 1, 2, 3];
@@ -19,14 +19,12 @@ export function Strip() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(query.motion, () => {
+        // One copy is a quarter of the track, so travelling 25% and starting
+        // over is seamless. It runs on its own clock, not the scroll.
         gsap.fromTo(
           ".strip-track",
-          { xPercent: -4 },
-          {
-            xPercent: -34,
-            ease: "none",
-            scrollTrigger: { trigger: ref.current, start: "top bottom", end: "bottom top", scrub },
-          },
+          { xPercent: 0 },
+          { xPercent: -25, ease: "none", duration: 9, repeat: -1 },
         );
       });
     },

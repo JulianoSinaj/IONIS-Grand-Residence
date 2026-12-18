@@ -1,5 +1,8 @@
 .hero {
-  position: relative;
+  /* Held in place: the chapters after it slide up over the film. */
+  position: sticky;
+  top: 0;
+  z-index: 0;
   height: 100vh;
   height: 100svh;
   min-height: 34rem;
@@ -92,28 +95,28 @@
   gap: clamp(1.25rem, 2.4vw, 2rem);
   padding: 0 var(--gutter) calc(clamp(6.75rem, 15svh, 8.5rem) + env(safe-area-inset-bottom, 0px));
 }
+.hero-eyebrow {
+  text-align: center;
+  font-size: var(--type-data);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
 .hero-title {
-  font-size: var(--type-hero);
-  font-weight: 300;
-  line-height: 0.88;
-  letter-spacing: -0.028em;
+  font-size: clamp(1.75rem, 0.9rem + 3.4vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
   text-wrap: nowrap;
+  text-align: center;
 }
 .hero-title em {
   font-weight: 400;
-  /* Set so the tail of the p above falls over the g, clear of the h. */
-  padding-left: 0.74em;
-}
-.hero-support {
-  max-width: 21rem;
-  text-wrap: balance;
-  font-size: var(--type-lead);
-  line-height: 1.45;
-  color: oklch(0.955 0.012 75 / 0.88);
+  padding-left: 0;
 }
 @media (max-width: 40rem) and (orientation: portrait) {
   .hero-title {
-    font-size: clamp(3.4rem, 18.4vw, 7rem);
+    font-size: clamp(1.15rem, 6.2vw, 2.5rem);
   }
   /* White balconies run behind the first line here, so dusk climbs higher. */
   .hero-light {
@@ -128,54 +131,15 @@
       );
   }
 }
-.hero-toggle {
-  position: absolute;
-  z-index: 3;
-  right: 1rem;
-  bottom: 1rem;
-}
 @media (min-width: 64rem) {
   .hero-copy {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr;
     align-items: end;
     padding-bottom: clamp(3.5rem, 8svh, 5.5rem);
   }
-  .hero-support {
-    max-width: 18rem;
-    padding-bottom: 0.7rem;
-    margin-right: 4.5rem;
-  }
 }
 
-/* Thin gold light falling to the bottom edge: the veil's line, now a scroll cue. */
-.scroll-beam {
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  bottom: 0;
-  width: 1px;
-  height: 88px;
-  overflow: hidden;
-  background: linear-gradient(to bottom, transparent, oklch(0.845 0.078 80 / 0.45));
-}
-.scroll-beam::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, transparent, var(--champagne-200));
-  animation: beam-fall 2.8s var(--ease-curtain) 2.6s infinite both;
-}
-@keyframes beam-fall {
-  0% {
-    transform: translateY(-100%);
-  }
-  62%,
-  100% {
-    transform: translateY(100%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .scroll-beam::after {
-    animation: none;
-  }
+.hero ~ * {
+  position: relative;
+  z-index: 1;
 }
