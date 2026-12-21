@@ -64,8 +64,9 @@ Home rhythm (2026-12-18): film → **cold white** story → **navy** residences 
 | Display | Cormorant Garamond, 300–500, roman + italic. Kept thin on purpose: Source Serif 4 was tried and dropped as too heavy (2026-12-18) | Headlines, level numeral, residence codes |
 | Text / UI | Montserrat, 400–600 | Body, buttons, labels |
 | Telemetry | Montserrat, tabular numerals | Altitude, bearing, area, dimensions, coordinates |
+| Figures | Montserrat everywhere (digits, %, °), via a ranged face at 90% ahead of the serif in `app/layout.tsx` | Every number, including those inside serif headings |
 
-Fluid scale with `clamp()`: `hero` 3.45→10.75rem (18.4vw on a phone), `display` 2.95→8rem, `title` 2.15→3.9rem, `lead` 1.125→1.375rem, `body` 1rem, `label` 0.8125rem, `data` 0.75rem. Display leading 0.88–0.95, tracking −0.02em. Lining numerals on the display face. `text-wrap: balance` on headings. The hero's second line is indented 0.74em so the tail of the *p* clears the *h* below it.
+Fluid scale with `clamp()`: `hero` 3.45→10.75rem (18.4vw on a phone), `display` 2.95→8rem, `title` 2.15→3.9rem, `lead` 0.9375→1.0625rem, `body` 0.875rem, `label` and `data` 0.75rem (descriptions and info kept small on purpose, 2026-12-21; form inputs stay at 16px or more). Display leading 0.88–0.95, tracking −0.02em. Lining numerals on the display face. `text-wrap: balance` on headings. The hero's second line is indented 0.74em so the tail of the *p* clears the *h* below it.
 
 ## 5. Space, shape, depth
 
@@ -236,6 +237,11 @@ Every page opens with `<Hero />` (`components/sections/hero.tsx`) as the first c
 - **Chapters slide up:** everything after the hero is a sibling, so `.hero ~ *` lifts it over the sticky film. Each chapter sets its own `data-tone`.
 - **Film:** until a page has its own, it plays the home film. When it arrives, give `HeroFilm` a `films` prop (`phone` and `wide` cuts, as `FILMS` in `hero-film.tsx`). Files go in `public/video`, and the clean stretches are noted here.
 - **Posters today:** `/residences` pool-night, `/faq` lobby, `/contact` promenade-night.
+
+### Renders (2026-12-21)
+The studio's renders arrive in `renderat/` (not committed). Web copies live in `public/images/renders/`, upscaled 2× (lanczos, light sharpen, WebP 95) from 1086 × 1448 portrait sources and served at quality 92; `.crop` and `.plate` still count in source pixels. `Gallery` (`lib/gallery.ts`) is a native sideways rail: amenities on `/`, interiors on `/residences`. Posters: home pool-day, `/residences` facade-day, `/faq` vlora-night, `/contact` shore-dusk.
+
+**Confirmed by the client (2026-12-21):** 29 floors above ground, 4 below (parking −1 to −3, spa −4). Copy says 29 (`STORIES`). **Open:** the deck still draws a 28-level wavy tower (`LEVELS`); the real massing is being explored in `app/lab/altitude`.
 
 ## 10. Accessibility and performance floor
 

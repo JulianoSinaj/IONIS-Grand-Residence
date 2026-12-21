@@ -40,7 +40,7 @@ export function SiteNav() {
         if (!current) return;
         root.dataset.tone = current.dataset.tone ?? "dark";
         const away = current.dataset.nav === "away";
-        root.dataset.hidden = String(away || (heading === 1 && window.scrollY > 120));
+        root.dataset.hidden = String(away || (heading === 1 && window.scrollY > 50));
       };
 
       for (const chapter of chapters) {
@@ -65,9 +65,28 @@ export function SiteNav() {
         end: "max",
         onUpdate: (self) => {
           setFill?.(self.progress);
+          // Read the chapter under the bar directly (the last match lies on top of
+          // a held hero), so a missed toggle never
+          // leaves dark ink over a photograph.
+          const under = chapters.findLast((chapter) => {
+            const box = chapter.getBoundingClientRect();
+            return box.top <= 44 && box.bottom > 44;
+          });
+          if (under && under !== current) {
+            current = under;
+            paint();
+          }
           const y = self.scroll();
+          root.dataset.scrolled = String(y > 50);
           // Ignore jitter: the bar answers a decision, not a tremor.
-          if (Math.abs(y - anchor) > 8) {
+          if (y <= 50) {
+            // Near the top the bar always stays.
+            anchor = y;
+            if (heading !== -1) {
+              heading = -1;
+              paint();
+            }
+          } else if (Math.abs(y - anchor) > 6) {
             heading = y > anchor ? 1 : -1;
             anchor = y;
             paint();
@@ -84,7 +103,7 @@ export function SiteNav() {
   );
 
   return (
-    <header ref={ref} className="site-nav" data-tone="dark" data-hidden="false">
+    <header ref={ref} className="site-nav" data-tone="dark" data-hidden="false" data-scrolled="false">
       <nav className="site-bar" aria-label="Primary">
         <Link
           href={home ? "#top" : "/"}

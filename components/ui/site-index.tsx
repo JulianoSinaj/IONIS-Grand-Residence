@@ -11,7 +11,7 @@ type Entry = { label: string; note: string; href: string };
 
 /** Everything the site holds so far, in reading order. */
 export const ENTRIES: Entry[] = [
-  { label: "Residences", note: "28 stories, floor by floor", href: "/residences" },
+  { label: "Residences", note: "29 stories, floor by floor", href: "/residences" },
   { label: "The Story", note: "The tower and its site", href: "/#story" },
   { label: "Marina", note: "The shore, day to night", href: "/#shore" },
   { label: "Contact", note: "A private viewing", href: "/contact" },

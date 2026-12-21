@@ -10,7 +10,7 @@ import { ELEVATION, extentOf, levelAt, sliceAt } from "@/lib/elevation";
 import { spring } from "@/lib/motion";
 
 // The deck is the main picture of /residences, so its tower is never lazy.
-const RASTER = { width: 732, height: 1800, quality: 85, loading: "eager" } as const;
+const RASTER = { width: 732, height: 1800, quality: 92, loading: "eager" } as const;
 const SIZES = "(min-width: 72rem) 24vw, 56vw";
 
 /**
@@ -77,7 +77,7 @@ export function Tower({ altimeter, children }: TowerProps) {
       <div className="tower-plane">
         <Image
           src="/images/elevation/facade-night.webp"
-          alt="Elevation of The Ionis Grand at night: a slender white 28-story tower of curved balconies over a double-height glass lobby, under a wave-shaped crown"
+          alt="Elevation of The Ionis Grand at night: a slender white 29-story tower of curved balconies over a double-height glass lobby, under a wave-shaped crown"
           {...RASTER}
           sizes={SIZES}
         />

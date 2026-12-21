@@ -9,7 +9,7 @@ import { useLight } from "@/hooks/use-light";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { query, scrub } from "@/lib/motion";
 
-/** The part of a 1170 × 1560 source that may be shown, in its own pixels. */
+/** The part of a 1086 × 1448 source that may be shown, in its own pixels. */
 type Window = { x: number; y: number; w: number; h: number };
 type Shot = { src: string; alt: string; window: Window };
 
@@ -25,32 +25,32 @@ const SCENES: {
     id: "pool",
     name: "Pool & marina",
     place: "Level 02 terrace",
-    sizes: "(min-width: 64rem) 62vw, 100vw",
+    sizes: "(min-width: 64rem) 72vw, 130vw",
     day: {
-      src: "/images/pool-day.webp",
-      alt: "The pool terrace of The Ionis Grand in sunlight: curtained cabanas and a bar between the white tower and Vlora Marina",
-      window: { x: 0, y: 470, w: 1170, h: 760 },
+      src: "/images/renders/infinity-pool.webp",
+      alt: "The infinity pool of The Ionis Grand in daylight: a swimmer at the glass edge, a curtained cabana and the open Ionian Sea",
+      window: { x: 0, y: 120, w: 1086, h: 705 },
     },
     night: {
-      src: "/images/pool-night.webp",
+      src: "/images/renders/pool-night.webp",
       alt: "The same terrace after dark: guests in a lit cabana beside the glowing pool, yachts behind",
-      window: { x: 0, y: 190, w: 1170, h: 760 },
+      window: { x: 0, y: 176, w: 1086, h: 705 },
     },
   },
   {
     id: "promenade",
     name: "Promenade",
     place: "Vlora waterfront",
-    sizes: "(min-width: 64rem) 30vw, 72vw",
+    sizes: "(min-width: 64rem) 36vw, 90vw",
     day: {
-      src: "/images/promenade-day.webp",
+      src: "/images/renders/promenade-day.webp",
       alt: "The Vlora waterfront promenade at midday, curving between pines and a pale beach",
-      window: { x: 60, y: 160, w: 1050, h: 1340 },
+      window: { x: 56, y: 149, w: 975, h: 1244 },
     },
     night: {
-      src: "/images/promenade-night.webp",
+      src: "/images/renders/promenade-night.webp",
       alt: "The Vlora waterfront promenade at night under a crescent moon, its path lit from the lamps",
-      window: { x: 60, y: 160, w: 1050, h: 1340 },
+      window: { x: 56, y: 149, w: 975, h: 1244 },
     },
   },
 ];
@@ -65,9 +65,9 @@ function Plate({ shot, sizes, loading }: PlateProps) {
         <Image
           src={shot.src}
           alt={shot.alt}
-          width={1170}
-          height={1560}
-          quality={85}
+          width={1086}
+          height={1448}
+          quality={92}
           sizes={sizes}
           loading={loading}
         />

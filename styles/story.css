@@ -26,10 +26,10 @@
 }
 
 .story-lobby .crop {
-  --x: 232;
-  --y: 140;
-  --w: 900;
-  --h: 960;
+  --x: 0;
+  --y: 0;
+  --w: 1086;
+  --h: 1159;
 }
 .story-copy {
   display: grid;
@@ -38,10 +38,10 @@
   padding: clamp(2rem, 8vw, 3rem) var(--gutter) clamp(3rem, 12vw, 4.5rem);
 }
 .story-copy .text-lead {
-  font-size: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
+  font-size: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
 }
 .story-copy p:last-child {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 .story-copy p:last-child {
   max-width: 23rem;
@@ -62,10 +62,10 @@
     grid-area: 1 / 1 / 5 / 2;
   }
   .story-lobby .crop {
-    --x: 220;
-    --y: 100;
-    --w: 900;
-    --h: 1080;
+    --x: 0;
+    --y: 40;
+    --w: 1086;
+    --h: 1303;
   }
   .story-title {
     grid-area: 2 / 2;
@@ -99,7 +99,7 @@
   align-items: center;
   padding-block: clamp(0.875rem, 1.1vw, 1.125rem);
   font-family: var(--face-display);
-  font-size: clamp(1rem, 1.5vw, 1.5rem);
+  font-size: clamp(0.875rem, 1.2vw, 1.25rem);
   font-weight: 500;
   font-variant-numeric: lining-nums;
   line-height: 1;

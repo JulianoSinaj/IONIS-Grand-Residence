@@ -58,10 +58,10 @@ export const siteConfig: SiteConfig = {
   shortName: "Ionis Grand",
   alternateNames: ["Ionis Grand", "IONIS Grand"],
 
-  title: "The Ionis Grand | 28-Story Luxury Waterfront Residences & Hotel in Vlora",
+  title: "The Ionis Grand | 29-Story Luxury Waterfront Residences & Hotel in Vlora",
   titleTemplate: "%s | The Ionis Grand",
   description:
-    "The Ionis Grand is a 28-story landmark of waterfront residences and hotel suites beside Vlora Marina, Albania. Explore every floor above the Ionian Sea.",
+    "The Ionis Grand is a 29-story landmark of waterfront residences and hotel suites beside Vlora Marina, Albania. Explore every floor above the Ionian Sea.",
   language: "en",
   locale: "en_US",
   // --obsidian-950 in styles/tokens.css, for browser bars and the installed app.

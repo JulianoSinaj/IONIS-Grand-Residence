@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Magnetic } from "@/components/ui/magnetic";
 import { MaskedHeading } from "@/components/ui/masked-heading";
-import { LEVELS, ZONES } from "@/lib/building";
+import { STORIES, ZONES } from "@/lib/building";
 
 const residences = ZONES.find((zone) => zone.id === "residences");
 const penthouses = ZONES.find((zone) => zone.id === "penthouse");
@@ -11,7 +11,7 @@ const penthouses = ZONES.find((zone) => zone.id === "penthouse");
 const facts = [
   { value: `${residences?.from}–${residences?.to}`, label: "Residence levels" },
   { value: `${penthouses?.from}–${penthouses?.to}`, label: "Sky penthouses" },
-  { value: String(LEVELS), label: "Stories over the marina" },
+  { value: String(STORIES), label: "Stories over the marina" },
 ];
 
 /** The home page's pointer to /residences: the tower deck lives there now. */
@@ -27,10 +27,11 @@ export function ResidencesTeaser() {
 
       <figure className="residences-teaser-media">
         <Image
-          src="/images/elevation/facade-lit.webp"
-          alt="The tower's facade at dusk, its residence floors lit from within"
-          width={732}
-          height={1800}
+          src="/images/renders/tower-pines.webp"
+          alt="The Ionis Grand seen through the pines against a clear sky"
+          width={1086}
+          height={1448}
+          quality={92}
           sizes="(min-width: 64rem) 34vw, 100vw"
         />
       </figure>
@@ -47,7 +48,7 @@ export function ResidencesTeaser() {
         </MaskedHeading>
         <p className="residences-teaser-lead">
           One-bedroom residences with a study, three-bedroom corners and four-bedroom sky
-          penthouses. Walk all {LEVELS} stories, open each plan and ask for its dossier.
+          penthouses. Walk all {STORIES} stories, open each plan and ask for its dossier.
         </p>
 
         <dl className="residences-teaser-facts">

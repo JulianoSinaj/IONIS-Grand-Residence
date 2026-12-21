@@ -124,6 +124,7 @@
   position: fixed;
   z-index: var(--z-nav);
   inset: 0 0 auto;
+  width: 100%;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
@@ -132,42 +133,44 @@
     max(var(--gutter), env(safe-area-inset-right, 0px)) 0.75rem
     max(var(--gutter), env(safe-area-inset-left, 0px));
   pointer-events: none;
+  /* Clear over the hero; the ground arrives once the page moves. */
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
+  /* Smart sticky: one 300ms slide both ways, so a flick up answers at once. */
   transition:
-    transform 520ms var(--ease-reveal),
-    opacity 260ms var(--ease-touch),
-    visibility 0s;
+    transform 300ms var(--ease-silk),
+    visibility 0s,
+    background-color 300ms var(--ease-touch),
+    border-color 300ms var(--ease-touch),
+    box-shadow 300ms var(--ease-touch),
+    -webkit-backdrop-filter 300ms var(--ease-touch),
+    backdrop-filter 300ms var(--ease-touch);
 }
-/* Photographs pass behind the bar in both lights, so it brings its own ground.
-   The film has a vignette already and starts without one. */
-.site-bar::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 -1.5rem;
-  pointer-events: none;
-  opacity: 0;
-  backdrop-filter: blur(14px);
-  -webkit-mask-image: linear-gradient(to bottom, black 48%, transparent);
-  mask-image: linear-gradient(to bottom, black 48%, transparent);
-  transition:
-    opacity 420ms var(--ease-touch),
-    background-color 420ms var(--ease-touch);
-}
-.site-nav[data-tone="light"] .site-bar::before {
-  background-color: color-mix(in oklab, var(--surface) 86%, transparent);
-  opacity: 1;
+/* Scrolled: frosted glass in the tone of the chapter behind it. */
+.site-nav[data-scrolled="true"] .site-bar {
+  background-color: var(--glass);
+  border-bottom-color: var(--glass-line);
+  box-shadow: 0 10px 30px -18px oklch(0.1 0.02 262 / 0.45);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  backdrop-filter: blur(16px) saturate(1.2);
 }
 .site-bar > * {
   pointer-events: auto;
 }
 .site-nav[data-hidden="true"] .site-bar:not(:focus-within) {
-  transform: translateY(-105%);
-  opacity: 0;
+  transform: translateY(-100%);
   visibility: hidden;
   transition:
-    transform 320ms var(--ease-silk),
-    opacity 260ms var(--ease-touch),
-    visibility 0s 320ms;
+    transform 300ms var(--ease-silk),
+    visibility 0s 300ms,
+    background-color 300ms var(--ease-touch),
+    border-color 300ms var(--ease-touch),
+    box-shadow 300ms var(--ease-touch),
+    -webkit-backdrop-filter 300ms var(--ease-touch),
+    backdrop-filter 300ms var(--ease-touch);
 }
 .site-mark {
   display: inline-flex;

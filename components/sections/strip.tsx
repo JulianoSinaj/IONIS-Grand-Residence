@@ -9,7 +9,7 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { query } from "@/lib/motion";
 
-const FACTS = ["28 Stories", "Vlora Marina", "Private Waterfront", "Branded Residences"];
+const FACTS = ["29 Stories", "Vlora Marina", "Private Waterfront", "Branded Residences"];
 const COPIES = [0, 1, 2, 3];
 
 export function Strip() {

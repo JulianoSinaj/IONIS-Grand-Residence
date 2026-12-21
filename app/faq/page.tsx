@@ -6,7 +6,7 @@ import { Faq } from "@/components/sections/faq";
 export const metadata: Metadata = {
   title: "Questions",
   description:
-    "Where The Ionis Grand stands, what is on each of its 28 levels, which residences there are and how to ask for a private dossier.",
+    "Where The Ionis Grand stands, what is on each of its 29 floors, which residences there are and how to ask for a private dossier.",
 };
 
 export default function FaqPage() {
@@ -22,8 +22,8 @@ export default function FaqPage() {
           </>
         }
         poster={{
-          src: "/images/lobby.webp",
-          alt: "The lobby of The Ionis Grand",
+          src: "/images/renders/vlora-night.webp",
+          alt: "The bay of Vlora at nightfall, seen from the hills above the city",
         }}
       />
       <Faq heading={false} />

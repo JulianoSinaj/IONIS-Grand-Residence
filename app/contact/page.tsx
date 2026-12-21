@@ -24,8 +24,8 @@ export default function ContactPage() {
           </>
         }
         poster={{
-          src: "/images/promenade-night.webp",
-          alt: "The promenade of The Ionis Grand at night, beside Vlora Marina",
+          src: "/images/renders/shore-dusk.webp",
+          alt: "The Ionis Grand at sunset, seen from the water with its windows lit",
         }}
       />
 

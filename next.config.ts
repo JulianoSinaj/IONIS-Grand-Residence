@@ -10,7 +10,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [75, 85],
+    qualities: [75, 92],
+    // Optimised pictures are kept a month rather than re-encoded every four hours.
+    minimumCacheTTL: 2592000,
   },
   turbopack: {
     // Stated, so a lockfile in a folder above this one is never taken for the root.

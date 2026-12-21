@@ -66,11 +66,11 @@ export function Story() {
             <div className="crop-drift">
               <div className="crop-plane">
                 <Image
-                  src="/images/lobby.webp"
-                  alt="The Grand Lobby of The Ionis Grand: a ring chandelier over a marble and walnut reception desk, with the house mark on a slatted walnut wall"
-                  width={1170}
-                  height={1560}
-                  quality={85}
+                  src="/images/renders/arrival.webp"
+                  alt="The entrance of The Ionis Grand: the house mark over the glass doors, a water garden and a curved stone walk"
+                  width={1086}
+                  height={1448}
+                  quality={92}
                   sizes="(min-width: 64rem) 45vw, 130vw"
                 />
               </div>
@@ -81,12 +81,12 @@ export function Story() {
         <div className="story-copy">
           <p className="text-lead">
             However high you stand, the sea meets the sky exactly at eye level.{" "}
-            <span className="whitespace-nowrap">Twenty-eight</span> floors of white terraces are
+            <span className="whitespace-nowrap">Twenty-nine</span> floors of white terraces are
             drawn around that line.
           </p>
           <p>
-            At the ground it begins with a travertine bench, a brass plate, and a lobby in walnut
-            and grey marble.
+            At the ground it begins with a water garden, a brass plate, and a lobby in walnut and
+            grey marble.
           </p>
         </div>
       </div>

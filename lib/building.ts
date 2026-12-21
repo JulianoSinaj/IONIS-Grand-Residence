@@ -2,6 +2,10 @@
  * The building as data. Altitude and horizon are computed; availability is
  * sample data and is labelled illustrative wherever it appears.
  */
+/** The building as built: floors above ground, and below it parking (−1 to −3) and the spa (−4). */
+export const STORIES = 29;
+export const BASEMENTS = 4;
+/** Levels the elevation deck draws; it predates the 29-story brief. */
 export const LEVELS = 28;
 export const OPENING_LEVEL = 22;
 const STORY_METERS = 3.4;

@@ -10,6 +10,7 @@
 @import "../styles/faq.css";
 @import "../styles/residences.css";
 @import "../styles/contact.css";
+@import "../styles/gallery.css";
 
 @theme inline {
   --color-surface: var(--surface);

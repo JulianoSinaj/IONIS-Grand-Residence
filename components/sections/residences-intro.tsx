@@ -2,7 +2,7 @@
 
 import { ArrowDown } from "lucide-react";
 import { Magnetic } from "@/components/ui/magnetic";
-import { LEVELS, ZONES } from "@/lib/building";
+import { STORIES, ZONES } from "@/lib/building";
 import { scrollToElement } from "@/lib/scroll";
 
 /** Slides up over the /residences film: the zones of the tower, then the way into the deck. */
@@ -15,7 +15,7 @@ export function ResidencesIntro() {
       data-tone="light"
       aria-label="The zones of the tower"
     >
-      <p className="residences-teaser-eyebrow">{LEVELS} stories, five zones</p>
+      <p className="residences-teaser-eyebrow">{STORIES} stories, five zones</p>
 
       <div className="residences-intro-side">
         <ol className="residences-intro-zones">

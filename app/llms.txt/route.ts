@@ -1,4 +1,4 @@
-import { LEVELS, ZONES } from "@/lib/building";
+import { STORIES, ZONES } from "@/lib/building";
 import { absoluteUrl, siteConfig, whatsappUrl } from "@/src/lib/site-config";
 
 /** The building in plain text, for AI search engines. Format: llmstxt.org. */
@@ -18,13 +18,13 @@ function profile(): string {
     "",
     `> ${description}`,
     "",
-    `${brandName} (also written ${alternateNames[0]}) is a single sculptural tower of ${LEVELS} stories on the waterfront of ${location.city}, ${location.country}, directly adjacent to Vlora Marina and facing the Ionian Sea. It brings a hotel, private branded residences and sky penthouses together in one building. The city is ${location.cityLocal} in Albanian.`,
+    `${brandName} (also written ${alternateNames[0]}) is a single sculptural tower of ${STORIES} stories on the waterfront of ${location.city}, ${location.country}, directly adjacent to Vlora Marina and facing the Ionian Sea. It brings a hotel, private branded residences and sky penthouses together in one building. The city is ${location.cityLocal} in Albanian.`,
     "",
     "## Key facts",
     "",
     `- Name: ${brandName}`,
     "- Type: waterfront residences and hotel",
-    `- Height: ${LEVELS} stories`,
+    `- Height: ${STORIES} stories above ground, 4 below: parking on -1 to -3, spa on -4`,
     `- Location: ${location.name}, adjacent to Vlora Marina, ${location.city} (${location.cityLocal}), ${location.country}`,
     `- Coordinates: ${location.lat}, ${location.lng}`,
     "",
@@ -38,7 +38,7 @@ function profile(): string {
     "",
     "## Pages",
     "",
-    `- [${brandName}](${absoluteUrl("/")}): an interactive elevation of all ${LEVELS} floors, a floorplate for each level, and the shore by day and by night`,
+    `- [${brandName}](${absoluteUrl("/")}): an interactive elevation of all ${STORIES} floors, a floorplate for each level, and the shore by day and by night`,
     ...(contact.length > 0 ? ["", "## Contact", "", ...contact] : []),
     "",
   ].join("\n");

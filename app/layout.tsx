@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Montserrat } from "next/font/google";
+import localFont from "next/font/local";
 import { MotionRoot } from "@/components/providers/motion-root";
 import { RequestProvider } from "@/components/providers/request";
 import { SiteNav } from "@/components/ui/site-nav";
@@ -18,6 +19,27 @@ const sans = Montserrat({
   subsets: ["latin"],
   variable: "--font-sans-face",
   display: "swap",
+});
+
+/**
+ * Every figure on the site is set in Montserrat, as the altitude reading is.
+ * The face covers digits, % and ° only, and leads the display stack, so numbers
+ * inside serif headings take it too. No fallback: an unranged one would take
+ * over the letters.
+ */
+const numerals = localFont({
+  src: [
+    { path: "./fonts/montserrat-latin.woff2", weight: "100 900", style: "normal" },
+    { path: "./fonts/montserrat-latin.woff2", weight: "100 900", style: "italic" },
+  ],
+  declarations: [
+    { prop: "unicode-range", value: "U+0025, U+0030-0039, U+00B0" },
+    // Brings the figures down to the serif's cap height.
+    { prop: "size-adjust", value: "90%" },
+  ],
+  variable: "--font-numerals",
+  display: "swap",
+  adjustFontFallback: false,
 });
 
 /** Full previews wherever the page is listed. */
@@ -70,7 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang={siteConfig.language}
-      className={`${serif.variable} ${sans.variable}`}
+      className={`${numerals.variable} ${serif.variable} ${sans.variable}`}
       suppressHydrationWarning
     >
       <body>

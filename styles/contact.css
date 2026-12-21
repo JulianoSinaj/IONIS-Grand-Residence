@@ -10,7 +10,7 @@
 .contact-title {
   margin-top: 1.25rem;
   font-family: var(--face-display);
-  font-size: calc(var(--type-heading) * 0.7);
+  font-size: calc(var(--type-heading) * 0.85);
   font-weight: var(--weight-heading);
   line-height: 0.95;
   letter-spacing: -0.02em;
@@ -66,7 +66,7 @@
   min-width: 0;
   overflow-wrap: anywhere;
   font-family: var(--face-display);
-  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
   line-height: 1.2;
 }
 .channel[data-soon] .channel-value {

@@ -21,7 +21,7 @@ type HeroProps = {
 };
 
 const HOME_POSTER = {
-  src: "/images/pool-day.webp",
+  src: "/images/renders/pool-day.webp",
   alt: "The white terraces of The Ionis Grand above its pool deck, with Vlora Marina and the Ionian Sea beyond",
 };
 
@@ -119,7 +119,7 @@ export function Hero({
           preload
           fetchPriority="high"
           loading="eager"
-          quality={85}
+          quality={92}
           sizes="(max-width: 40rem) and (orientation: portrait) 165vw, 100vw"
           className="hero-poster"
           style={poster.position ? { objectPosition: poster.position } : undefined}

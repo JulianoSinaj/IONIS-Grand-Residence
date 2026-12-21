@@ -1,4 +1,4 @@
-import { LEVELS } from "@/lib/building";
+import { STORIES } from "@/lib/building";
 import { absoluteUrl, siteConfig, whatsappUrl } from "@/src/lib/site-config";
 
 type Json = string | number | boolean | undefined | Json[] | { [key: string]: Json };
@@ -76,7 +76,7 @@ function graph(): Json {
         name: brandName,
         alternateName: alternateNames,
         url: home,
-        description: `${LEVELS}-story waterfront residences and hotel next to Vlora Marina in ${location.city}, ${location.country}, facing the Ionian Sea.`,
+        description: `${STORIES}-story waterfront residences and hotel next to Vlora Marina in ${location.city}, ${location.country}, facing the Ionian Sea.`,
         image: absoluteUrl("/opengraph-image.jpg"),
         address: {
           "@type": "PostalAddress",
@@ -92,7 +92,7 @@ function graph(): Json {
           alternateName: location.cityLocal,
           sameAs: "https://www.wikidata.org/wiki/Q159610",
         },
-        additionalProperty: { "@type": "PropertyValue", name: "Number of floors", value: LEVELS },
+        additionalProperty: { "@type": "PropertyValue", name: "Number of floors", value: STORIES },
       },
     ],
   };

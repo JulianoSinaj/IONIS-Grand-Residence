@@ -1,0 +1,692 @@
+/* Lab only: three ways to choose a floor across three attached towers.
+   Stage, heading, readings, wheel and rail are the deck's own (styles/deck.css);
+   this adds the drawing and what is new. Every name starts with `alt-`. */
+
+/* ── Stage ─────────────────────────────────────────────────────── */
+/* The drawing's proportions arrive inline: --vb-w and --vb-h, the viewBox in
+   metres, and --ground, the ground line's share of the frame from its top. */
+.deck-stage.alt-stage {
+  --frame-h: min(
+    calc(var(--stage-h) - var(--head) - var(--controls)),
+    calc((100vw - var(--gutter) * 2) * var(--vb-h) / var(--vb-w))
+  );
+  --frame-top: calc(var(--stage-h) - var(--controls) - var(--frame-h));
+  --storey: calc(var(--frame-h) * 3.4 / var(--vb-h));
+  --ground-y: calc(var(--frame-top) + var(--frame-h) * var(--ground));
+}
+/* The deck's blueprint grid, one square per storey, laid from the ground line. */
+.deck-stage.alt-stage::before {
+  background-position: var(--axis) var(--ground-y);
+}
+
+.alt-frame {
+  position: absolute;
+  top: var(--frame-top);
+  left: var(--axis);
+  height: var(--frame-h);
+  aspect-ratio: var(--vb-w) / var(--vb-h);
+  translate: -50% 0;
+}
+.alt-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.alt-rider {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ── The towers ────────────────────────────────────────────────── */
+/* Tone tells them apart, as in the photograph: A pale, B grey, C dark. */
+[data-tower="A"] {
+  --tone-front: oklch(0.43 0.012 250);
+  --tone-side: oklch(0.35 0.015 252);
+  --tone-roof: oklch(0.5 0.01 250);
+}
+[data-tower="B"] {
+  --tone-front: oklch(0.305 0.022 255);
+  --tone-side: oklch(0.255 0.024 256);
+  --tone-roof: oklch(0.36 0.02 255);
+}
+[data-tower="C"] {
+  --tone-front: oklch(0.215 0.03 259);
+  --tone-side: oklch(0.18 0.03 260);
+  --tone-roof: oklch(0.26 0.028 259);
+}
+.alt-front {
+  fill: var(--tone-front);
+}
+.alt-side {
+  fill: var(--tone-side);
+}
+.alt-roof {
+  fill: var(--tone-roof);
+}
+.alt-floors {
+  fill: none;
+  stroke: oklch(0.955 0.012 75 / 0.1);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.alt-edges {
+  fill: none;
+  stroke: oklch(0.955 0.012 75 / 0.5);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+/* X-ray: a nearer tower clears to its lines when the floor chosen is behind it. */
+.alt-mass {
+  transition: opacity 420ms var(--ease-touch);
+}
+.alt-mass[data-faded="true"] {
+  opacity: 0.14;
+}
+
+.alt-tag {
+  position: absolute;
+  translate: -50% -50%;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  color: var(--ink-muted);
+  pointer-events: none;
+  transition: color var(--dur-hover) var(--ease-touch);
+}
+.alt-tag[data-on="true"] {
+  color: var(--champagne-200);
+}
+
+/* ── The chosen floor ──────────────────────────────────────────── */
+.alt-band {
+  opacity: 0;
+  transition: opacity 260ms var(--ease-touch);
+}
+.alt-band:is([data-state="on"], [data-state="peer"]) {
+  opacity: 1;
+}
+.alt-band-on,
+.alt-band-peer {
+  transition: opacity 260ms var(--ease-touch);
+}
+.alt-band[data-state="on"] .alt-band-peer,
+.alt-band:not([data-state="on"]) .alt-band-on {
+  opacity: 0;
+}
+.alt-band-peer path {
+  fill: none;
+  stroke: oklch(0.905 0.046 84 / 0.62);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+}
+.alt-band-halo {
+  fill: none;
+  stroke: oklch(0.845 0.078 80 / 0.2);
+  stroke-width: 8;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.alt-band-fill {
+  fill: oklch(0.845 0.078 80 / 0.34);
+}
+.alt-band-edge {
+  fill: none;
+  stroke: var(--champagne-200);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ── Hover preview and picking ─────────────────────────────────── */
+.alt-picker {
+  position: absolute;
+  inset: 0;
+}
+.alt-picker[data-hit="true"] {
+  cursor: pointer;
+}
+.alt-surface {
+  cursor: grab;
+  touch-action: pan-y;
+}
+.alt-surface[data-held="true"] {
+  cursor: grabbing;
+}
+.alt-ghost {
+  opacity: 0;
+  transition:
+    transform 180ms var(--ease-touch),
+    opacity 160ms var(--ease-touch);
+}
+.alt-ghost[data-shown="true"] {
+  opacity: 1;
+}
+.alt-ghost-line {
+  fill: oklch(0.905 0.046 84 / 0.07);
+  stroke: var(--champagne-300);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+  vector-effect: non-scaling-stroke;
+}
+.ghost-flag.alt-ghost-flag {
+  translate: -100% -50%;
+}
+
+/* ── Version 3: floor plates at the cut ────────────────────────── */
+.alt-plate-roof {
+  fill: var(--tone-roof);
+  stroke: oklch(0.955 0.012 75 / 0.5);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.alt-plate-peer,
+.alt-plate-on {
+  opacity: 0;
+  transition: opacity 260ms var(--ease-touch);
+}
+.alt-plate[data-state="peer"] .alt-plate-peer,
+.alt-plate[data-state="on"] .alt-plate-on {
+  opacity: 1;
+}
+.alt-plate-peer path {
+  fill: oklch(0.955 0.012 75 / 0.1);
+  stroke: oklch(0.905 0.046 84 / 0.72);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  transition: fill var(--dur-hover) var(--ease-touch);
+}
+.alt-plate[data-hover="true"] .alt-plate-peer path {
+  fill: oklch(0.905 0.046 84 / 0.24);
+}
+.alt-plate-fill {
+  fill: oklch(0.845 0.078 80 / 0.3);
+}
+.alt-plate-walls {
+  fill: none;
+  stroke: oklch(0.905 0.046 84 / 0.5);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  vector-effect: non-scaling-stroke;
+}
+.alt-plate-unit {
+  fill: none;
+  stroke: var(--champagne-200);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+.alt-plate-unit[data-status="available"] {
+  fill: var(--champagne-200);
+}
+.alt-plate-unit[data-status="reserved"] {
+  fill: oklch(0.905 0.046 84 / 0.32);
+}
+.alt-plate-unit[data-status="sold"] {
+  stroke: oklch(0.955 0.012 75 / 0.42);
+}
+
+/* ── Version 2: water and rail ─────────────────────────────────── */
+.alt-water {
+  position: absolute;
+  inset: var(--ground-y) 0 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(to bottom, oklch(0.2 0.036 255), var(--obsidian-950) 70%);
+  border-top: 1px solid oklch(0.845 0.078 80 / 0.34);
+}
+.alt-water::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 5px,
+    oklch(0.128 0.026 262 / 0.6) 5px 6px
+  );
+}
+/* The elevation flipped about the waterline. */
+.alt-mirror {
+  position: absolute;
+  left: var(--axis);
+  top: calc(var(--frame-h) * (var(--ground) - 1));
+  height: var(--frame-h);
+  aspect-ratio: var(--vb-w) / var(--vb-h);
+  translate: -50% 0;
+  transform: scaleY(-1);
+  opacity: 0.36;
+  filter: blur(1.5px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 62%, black 98%);
+  mask-image: linear-gradient(to bottom, transparent 62%, black 98%);
+}
+
+.alt-rail {
+  display: none;
+}
+.alt-rail-cap {
+  position: absolute;
+  right: 4.4rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--champagne-300);
+}
+
+/* ── Choosing a tower ──────────────────────────────────────────── */
+.alt-switch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+}
+.alt-switch-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  border-radius: var(--radius-pill);
+  color: var(--ink-muted);
+  transition:
+    color var(--dur-hover) var(--ease-touch),
+    transform var(--dur-press) var(--ease-touch);
+}
+.alt-switch-option:active {
+  transform: scale(0.97);
+}
+.alt-switch-option[aria-checked="true"] {
+  color: var(--obsidian-950);
+}
+.alt-switch-option:focus-visible {
+  outline-offset: 2px;
+}
+.alt-switch-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--champagne-300);
+}
+.alt-switch-name {
+  position: relative;
+  font-family: var(--face-display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.alt-switch-range {
+  position: relative;
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+}
+
+/* ── Phone ─────────────────────────────────────────────────────── */
+.alt-wheel .wheel-notch b {
+  position: relative;
+}
+/* A tower's last level: its letter rides on the number, counter-scaled to one size. */
+.alt-cap {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: var(--champagne-300);
+}
+.alt-bar-tower {
+  font-weight: 600;
+  color: var(--champagne-300);
+}
+/* The lab's bar also carries the tower. Below this width (the bar's content box)
+   the marks would not fit beside the longest reading, and the count already says
+   what they show. */
+@container (max-width: 23.5rem) {
+  .alt-bar .bar-marks {
+    display: none;
+  }
+}
+/* The narrowest phones: the letter and the number read as a floor on their own. */
+@container (max-width: 16rem) {
+  .alt-bar-fl {
+    display: none;
+  }
+}
+.alt-toast {
+  position: absolute;
+  z-index: 6;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: calc(var(--controls) + 0.25rem);
+  padding: 0.875rem 1.125rem;
+  border-radius: var(--radius-stone);
+  font-size: var(--type-label);
+  line-height: 1.5;
+  text-align: center;
+  color: var(--ink);
+}
+.alt-toast b {
+  font-weight: 600;
+  color: var(--champagne-200);
+}
+
+/* ── Desktop ───────────────────────────────────────────────────── */
+.alt-ladder,
+.alt-sample {
+  display: none;
+}
+
+@media (min-width: 72rem) {
+  .deck-stage.alt-stage {
+    --frame-h: min(calc(var(--stage-h) * 0.84), calc(40vw * var(--vb-h) / var(--vb-w)));
+    --frame-top: calc(var(--stage-h) * 0.93 - var(--frame-h));
+    --axis: 50%;
+  }
+  .alt-switch-phone {
+    display: none;
+  }
+  .alt-hud-switch {
+    margin: 0.125rem 0 1rem;
+  }
+  .alt-hud-tower {
+    display: grid;
+    overflow: hidden;
+    height: 1em;
+    margin-bottom: 0.95rem;
+    font-family: var(--face-display);
+    font-size: 3.5rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--champagne-300);
+  }
+  .alt-hud-tower > span {
+    grid-area: 1 / 1;
+    justify-self: end;
+  }
+  .alt-unit-marks {
+    gap: 0.5rem;
+  }
+  .alt-sample {
+    display: block;
+    margin: -0.375rem 0 0.75rem;
+    font-size: 0.625rem;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .alt-toast {
+    left: 50%;
+    right: auto;
+    bottom: clamp(1.75rem, 5vh, 3.25rem);
+    translate: -50% 0;
+    width: max-content;
+    max-width: 30rem;
+  }
+
+  /* The rail stands just left of the elevation. */
+  .alt-rail {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: calc(100% + 0.5rem);
+    width: 5.5rem;
+    cursor: ns-resize;
+    touch-action: none;
+  }
+  .alt-rail .ghost-flag {
+    left: auto;
+    right: 4.5rem;
+  }
+  .alt-rail .ghost-line {
+    left: auto;
+    right: 0;
+    width: 4rem;
+  }
+  .alt-rail:focus-visible {
+    outline-offset: 0;
+    border-radius: var(--radius-stone);
+  }
+
+  /* Version 1: the stacking plan. */
+  .alt-aside:has(.alt-ladder) {
+    width: auto;
+  }
+  .alt-ladder {
+    display: block;
+    width: max-content;
+    padding: 0.5rem 0.75rem 0 0.25rem;
+    border-radius: var(--radius-stone);
+    cursor: ns-resize;
+    touch-action: none;
+  }
+  .alt-ladder:focus-visible {
+    outline-offset: 4px;
+  }
+  .alt-ladder-rows,
+  .alt-ladder-names {
+    display: grid;
+    grid-template-columns: 1.75rem repeat(3, 2.25rem);
+    column-gap: 0.625rem;
+  }
+  .alt-ladder-rows {
+    position: relative;
+    height: min(44vh, 24rem);
+  }
+  .alt-ladder-scale {
+    position: relative;
+  }
+  .alt-ladder-scale span {
+    position: absolute;
+    right: 0;
+    translate: 0 50%;
+    font-size: 0.625rem;
+    line-height: 1;
+    color: var(--ink-muted);
+    transition: color var(--dur-hover) var(--ease-touch);
+  }
+  .alt-ladder-scale span[data-on="true"] {
+    color: var(--champagne-200);
+  }
+  .alt-ladder-column {
+    position: relative;
+  }
+  .alt-cell {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: calc(100% / 30 - 3px);
+    margin-bottom: 1.5px;
+    border-radius: 1px;
+    background: oklch(0.955 0.012 75 / 0.09);
+    transition: background-color var(--dur-hover) var(--ease-touch);
+  }
+  /* A gold edge where the sample shows a residence for sale. */
+  .alt-cell[data-free="true"] {
+    box-shadow: inset 2px 0 0 oklch(0.845 0.078 80 / 0.85);
+  }
+  .alt-cell[data-hover="true"] {
+    background: oklch(0.955 0.012 75 / 0.26);
+  }
+  .alt-ladder-pick {
+    position: absolute;
+    left: -3px;
+    right: -3px;
+    bottom: 0;
+    height: calc(100% / 30);
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 260ms var(--ease-touch);
+  }
+  .alt-ladder-pick[data-state="on"] {
+    opacity: 1;
+    background: var(--champagne-300);
+    box-shadow:
+      0 0 0 4px oklch(0.845 0.078 80 / 0.16),
+      0 0 18px 2px oklch(0.845 0.078 80 / 0.42);
+  }
+  .alt-ladder-pick[data-state="peer"] {
+    opacity: 1;
+    box-shadow: inset 0 0 0 1px oklch(0.905 0.046 84 / 0.72);
+  }
+  .alt-ladder-line {
+    position: absolute;
+    left: 2.125rem;
+    right: -0.75rem;
+    bottom: calc(100% / 60);
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      oklch(0.845 0.078 80 / 0.7),
+      oklch(0.845 0.078 80 / 0.25)
+    );
+  }
+  .alt-ladder-names span {
+    padding-top: 0.75rem;
+    text-align: center;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--ink-muted);
+    transition: color var(--dur-hover) var(--ease-touch);
+  }
+  .alt-ladder-names span[data-on="true"] {
+    color: var(--champagne-200);
+  }
+}
+
+/* ── Lab chrome (not part of the design) ───────────────────────── */
+/* In use, the site's bar steps away for this section (`data-nav="away"`). The lab
+   opens on the section itself, so the bar stays away from the first frame. */
+body:has(.alt-page) .site-nav {
+  display: none;
+}
+.alt-lab {
+  display: none;
+}
+@media (min-width: 72rem) {
+  .alt-lab {
+    position: fixed;
+    z-index: calc(var(--z-nav) + 1);
+    top: 0.875rem;
+    left: 50%;
+    translate: -50% 0;
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+    padding: 0.25rem;
+    border-radius: var(--radius-pill);
+  }
+}
+.alt-lab-tag {
+  padding-inline: 0.75rem 0.5rem;
+  text-transform: uppercase;
+  color: var(--champagne-300);
+}
+.alt-lab-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding-inline: 0.875rem;
+  border-radius: var(--radius-pill);
+  font-size: var(--type-label);
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition:
+    color var(--dur-hover) var(--ease-touch),
+    background-color var(--dur-hover) var(--ease-touch);
+}
+.alt-lab-link[aria-current="page"] {
+  background: oklch(0.955 0.012 75 / 0.12);
+  color: var(--ink);
+}
+
+.alt-foot {
+  padding: clamp(3rem, 8vw, 6rem) var(--gutter) calc(3.5rem + env(safe-area-inset-bottom, 0px));
+  background: var(--obsidian-950);
+  border-top: 1px solid var(--line);
+}
+.alt-page > .alt-foot:only-child {
+  min-height: 100svh;
+}
+.alt-foot-title {
+  max-width: 40rem;
+  font-size: var(--type-heading);
+  font-weight: var(--weight-heading);
+  line-height: 1.05;
+  letter-spacing: -0.018em;
+}
+.alt-foot-list {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 46rem;
+  margin-top: 2rem;
+}
+.alt-foot-link {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: 1rem;
+  row-gap: 0.375rem;
+  padding: 1.125rem 1rem;
+  border-radius: var(--radius-stone);
+  border: 1px solid transparent;
+  transition:
+    border-color var(--dur-hover) var(--ease-touch),
+    background-color var(--dur-hover) var(--ease-touch);
+}
+.alt-foot-link[aria-current="page"] {
+  border-color: var(--line);
+  background: oklch(0.955 0.012 75 / 0.04);
+}
+.alt-foot-n {
+  grid-row: span 2;
+  font-size: 0.875rem;
+  color: var(--champagne-300);
+}
+.alt-foot-name {
+  font-family: var(--face-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.alt-foot-about {
+  max-width: 34rem;
+  color: var(--ink-muted);
+}
+.alt-foot-note {
+  max-width: 40rem;
+  margin-top: 2rem;
+  font-size: var(--type-label);
+  color: var(--ink-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .alt-switch-option[aria-checked="false"]:hover,
+  .alt-lab-link:hover {
+    color: var(--ink);
+  }
+  .alt-foot-link:hover {
+    border-color: var(--line-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alt-ghost {
+    transition-duration: 0ms;
+  }
+}

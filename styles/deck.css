@@ -2,7 +2,7 @@
    frame, `--frame-h`, which is the raster's own height. */
 .deck {
   position: relative;
-  height: calc(max(100svh, 36rem) + 36svh);
+  height: max(100svh, 36rem);
   background: var(--obsidian-950);
 }
 .deck-stage {
@@ -348,6 +348,9 @@
 }
 .reel-strip > span::before {
   content: attr(data-face);
+}
+.reel-point {
+  font-family: var(--face-data);
 }
 .reel-point::before {
   content: ".";

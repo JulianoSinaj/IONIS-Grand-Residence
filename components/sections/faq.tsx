@@ -4,6 +4,7 @@ import { Accordion } from "@base-ui/react/accordion";
 import { Tabs } from "@base-ui/react/tabs";
 import { ArrowUpRight, Plus } from "lucide-react";
 import * as m from "motion/react-m";
+import Image from "next/image";
 import { type ReactNode, useState } from "react";
 import { useRequest } from "@/components/providers/request";
 import { MaskedHeading } from "@/components/ui/masked-heading";
@@ -40,7 +41,7 @@ export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?:
           a: "On the Vlora waterfront, directly beside Vlora Marina, with the Ionian Sea in front of it and the bay opening to the south-west.",
         },
         {
-          q: `What is on each of the ${LEVELS} levels?`,
+          q: "What is on each level?",
           a: (
             <ul className="faq-zones">
               {ZONES.map((zone) => (
@@ -49,6 +50,14 @@ export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?:
                   <span>{zone.name}</span>
                 </li>
               ))}
+              <li>
+                <span className="faq-data">−1 to −3</span>
+                <span>Parking</span>
+              </li>
+              <li>
+                <span className="faq-data">−4</span>
+                <span>Spa</span>
+              </li>
             </ul>
           ),
         },
@@ -64,6 +73,14 @@ export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?:
             </>
           ),
         },
+        {
+          q: "What do residents share?",
+          a: "An infinity pool terrace with cabanas over the sea, a roof lounge, a restaurant above the marina, a fitness room facing the water and a spa with an indoor pool on level −4.",
+        },
+        {
+          q: "Is there parking?",
+          a: "Yes. Three levels below ground, −1 to −3, reached directly from the lifts.",
+        },
       ],
     },
     {
@@ -73,6 +90,18 @@ export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?:
         {
           q: "Which residences are there?",
           a: "Hotel suites on the lower levels, one-bedroom residences with a study and three-bedroom corner residences above them, and four-bedroom sky penthouses on the top two levels.",
+        },
+        {
+          q: "How is a hotel suite different from a residence?",
+          a: "Hotel suites sit on levels 3 to 8 and belong to The Ionis Hotel. The residences, from level 9 upward, are private homes, with the penthouses at the top.",
+        },
+        {
+          q: "Are the residences finished when handed over?",
+          a: "The interiors on this site are the studio's renders of the intended finish. The specification and what is included are listed in each residence's dossier.",
+        },
+        {
+          q: "Can I see a residence in person?",
+          a: "Yes, by appointment. Ask for a private viewing and the residence team will set a time at the sales gallery on the Vlora waterfront.",
         },
         {
           q: "Are the plans and availability final?",
@@ -89,6 +118,18 @@ export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?:
           a: "They are not published. They are sent privately, with the dossier for the residence you ask about.",
         },
         {
+          q: "Can I buy from abroad?",
+          a: "Yes. Buyers from abroad are welcome, and the residence team explains each step and the documents needed, in writing, by phone or on WhatsApp, as you prefer.",
+        },
+        {
+          q: "When is the building complete?",
+          a: "The timeline is sent with the dossier, and the residence team keeps you informed at each stage.",
+        },
+        {
+          q: "How do I reserve a residence?",
+          a: "Write to the residence team with the residence you want. They confirm whether it is open and explain how a reservation is made.",
+        },
+        {
           q: "How do I ask for a dossier?",
           a: "Choose a residence in the deck and request its dossier, or ask for private access with one email address. Nothing is confirmed on screen until the request has actually reached the team.",
         },
@@ -103,6 +144,17 @@ export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?:
         value={topic}
         onValueChange={(value) => setTopic(String(value))}
       >
+        <figure className="faq-photo">
+          <Image
+            src="/images/renders/roof-lounge.webp"
+            alt="The roof lounge of The Ionis Grand: sofas on a planted terrace in full sun, the bay and the hills beyond"
+            width={1086}
+            height={1448}
+            quality={92}
+            sizes="(min-width: 64rem) 30vw, 100vw"
+          />
+        </figure>
+
         <div className="faq-head">
           {heading ? (
             <MaskedHeading id="faq-title" className="faq-title" as={as}>
@@ -130,7 +182,7 @@ export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?:
         <div className="faq-body">
           {topics.map((t) => (
             <Tabs.Panel key={t.id} value={t.id} className="faq-topic-panel">
-              <Accordion.Root className="faq-list" multiple defaultValue={[t.entries[0].q]}>
+              <Accordion.Root className="faq-list" multiple={false} defaultValue={[t.entries[0].q]}>
                 {t.entries.map((entry) => (
                   <Accordion.Item key={entry.q} value={entry.q} className="faq-entry">
                     <Accordion.Header className="faq-q">

@@ -21,6 +21,21 @@
   gap: 1.75rem;
   justify-items: start;
 }
+/* One picture beside the questions, so the left column is never empty. */
+.faq-photo {
+  justify-self: stretch;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-stone);
+  background: var(--frost-300);
+}
+.faq-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
 .faq-title {
   font-family: var(--face-display);
   font-size: var(--type-heading);
@@ -108,7 +123,7 @@
   padding: 1.125rem 0;
   text-align: left;
   font-family: var(--face-display);
-  font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.75rem);
+  font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.375rem);
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.005em;
@@ -242,32 +257,41 @@
 
 /* ── Desktop: title and topics left, questions right ────────────── */
 @media (min-width: 64rem) {
+  /* The picture alone on the left; topics, questions and the link on the right. */
   .faq-grid {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
     gap: 0 6vw;
     align-content: start;
     padding-block: clamp(5.5rem, 13vh, 8rem);
   }
   .faq-head {
-    grid-area: 1 / 1;
+    grid-area: 1 / 2;
     gap: 2.5rem;
+    margin-bottom: 2rem;
+  }
+  .faq-photo {
+    grid-area: 1 / 1 / 4 / 2;
+    align-self: start;
+    max-width: 30rem;
+    aspect-ratio: 4 / 5;
   }
   .faq-body {
-    grid-area: 1 / 2 / 3 / 3;
+    grid-area: 2 / 2;
     /* Holds the tallest topic, so switching topics never moves the page below. */
     min-height: 24rem;
     padding-top: 0.5rem;
   }
   .faq-more {
-    grid-area: 2 / 1;
-    align-self: end;
+    grid-area: 3 / 2;
+    align-self: start;
+    margin-top: 2rem;
   }
 }
 
 /* ── /faq: the section slides up over the film ── */
 .faq-page .faq-more {
-  align-self: end;
+  align-self: start;
 }
 
 /* ── Home: the pointer to /faq ──────────────────────────────────── */
@@ -298,7 +322,7 @@
   font-family: var(--face-display);
   /* A quiet aside, not a chapter: 70% of the section heading size. */
   /* One line at every width: 10.7 em across, so the cap follows the viewport. */
-  font-size: min(calc(var(--type-heading) * 0.7), calc((100vw - 2 * var(--gutter)) / 11.2));
+  font-size: min(calc(var(--type-heading) * 0.85), calc((100vw - 2 * var(--gutter)) / 11.2));
   white-space: nowrap;
   font-weight: var(--weight-heading);
   line-height: 1;

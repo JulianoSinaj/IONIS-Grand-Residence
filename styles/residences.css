@@ -19,9 +19,9 @@
 }
 .residences-teaser-media img {
   display: block;
-  width: auto;
-  height: min(58svh, 30rem);
-  filter: drop-shadow(0 1.75rem 2.25rem oklch(0.14 0.05 258 / 0.6));
+  width: min(100%, 26rem);
+  height: auto;
+  box-shadow: 0 1.75rem 2.25rem oklch(0.14 0.05 258 / 0.6);
 }
 .residences-teaser-copy {
   position: relative;
@@ -79,7 +79,7 @@
 .residences-teaser-facts dd {
   order: 1;
   font-family: var(--face-display);
-  font-size: var(--type-title);
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -99,7 +99,7 @@
     padding-block: clamp(5rem, 12vh, 7rem);
   }
   .residences-teaser-media img {
-    height: min(78svh, 44rem);
+    width: min(100%, 33rem, 58.5svh);
   }
 }
 

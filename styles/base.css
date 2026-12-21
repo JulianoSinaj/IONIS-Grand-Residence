@@ -40,6 +40,12 @@
     font-variant-numeric: lining-nums;
     text-wrap: balance;
   }
+  h1,
+  h2,
+  h3,
+  .enquiry-sent-title {
+    text-transform: uppercase;
+  }
   p {
     text-wrap: pretty;
   }
@@ -246,7 +252,7 @@
     position: absolute;
     max-width: none;
     height: auto;
-    width: calc(1170 / var(--w) * 100%);
+    width: calc(1086 / var(--w) * 100%);
     left: calc(var(--x) / var(--w) * -100%);
     top: calc(var(--y) / var(--h) * -100%);
   }
