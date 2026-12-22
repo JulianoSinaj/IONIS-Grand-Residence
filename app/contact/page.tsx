@@ -23,9 +23,10 @@ export default function ContactPage() {
             <em>private viewing</em>
           </>
         }
-        poster={{
-          src: "/images/renders/shore-dusk.webp",
-          alt: "The Ionis Grand at sunset, seen from the water with its windows lit",
+        photo={{
+          src: "/images/renders/arrival.webp",
+          alt: "A guest arriving at the entrance of The Ionis Grand, its name above the glass doors",
+          position: "85% 8%",
         }}
       />
 

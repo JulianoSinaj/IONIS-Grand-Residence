@@ -3,6 +3,7 @@ import { Curtain } from "@/components/sections/curtain";
 import { Deck } from "@/components/sections/deck/deck";
 import { Gallery } from "@/components/sections/gallery";
 import { Hero } from "@/components/sections/hero";
+import { Inclusions } from "@/components/sections/inclusions";
 import { ResidencesIntro } from "@/components/sections/residences-intro";
 import { INTERIORS } from "@/lib/gallery";
 
@@ -25,18 +26,21 @@ export default function ResidencesPage() {
             <em>Pick yours.</em>
           </>
         }
-        poster={{
-          src: "/images/renders/facade-day.webp",
-          alt: "The white terraces of The Ionis Grand, floor above floor, with the homes behind the glass",
+        photo={{
+          src: "/images/renders/penthouse-evening.webp",
+          alt: "A lit living room of The Ionis Grand at dusk, its glass wall over the yachts in the marina",
+          position: "50% 62%",
         }}
       />
       <ResidencesIntro />
       <Deck />
+      <Inclusions />
       <Gallery
         id="interiors"
         eyebrow="Inside the residences"
         tone="dark"
         shots={INTERIORS}
+        lead="Pale stone, walnut and glass from floor to ceiling. Each room is arranged around the view, from the first light to the lamps of the marina."
         title={
           <>
             {"Rooms that "}

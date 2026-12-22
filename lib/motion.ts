@@ -30,6 +30,8 @@ export const duration = {
   /** Day ⇄ night: nine louvres, each a beat behind the last. */
   light: 1.7,
   reveal: 1.1,
+  /** How long the gallery card rests on one render, dissolve included. */
+  shot: 2.5,
 };
 
 export const spring = {

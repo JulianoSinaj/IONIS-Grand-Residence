@@ -7,11 +7,13 @@ import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { query } from "@/lib/motion";
 import { opening } from "@/lib/opening";
 
+type HeroPhoto = { src: string; alt: string; position?: string };
+
 type HeroProps = {
   /** Anchor id; the home page's is `top`. */
   id?: string;
-  /** The poster under the film, until the film plays. */
-  poster?: { src: string; alt: string; position?: string };
+  /** A landing page's own photograph. Without one, the hero plays the home film. */
+  photo?: HeroPhoto;
   /** Small caption over the title. Landing pages use it, the home page does not. */
   eyebrow?: string;
   /** The page's h1 text; set an `em` for the italic half. */
@@ -20,18 +22,18 @@ type HeroProps = {
   titlePrefix?: string;
 };
 
-const HOME_POSTER = {
+const HOME_POSTER: HeroPhoto = {
   src: "/images/renders/pool-day.webp",
   alt: "The white terraces of The Ionis Grand above its pool deck, with Vlora Marina and the Ionian Sea beyond",
 };
 
 /**
- * The film opening every page shares: poster, film, dusk wash and one line of
- * type. The home page and each landing page differ only in what they pass.
+ * The opening every page shares: picture, dusk wash and one line of type. The
+ * home page plays its film; each landing page rests on one photograph.
  */
 export function Hero({
   id = "top",
-  poster = HOME_POSTER,
+  photo,
   eyebrow,
   title = (
     <>
@@ -41,6 +43,7 @@ export function Hero({
   ),
   titlePrefix = "The Ionis Grand: ",
 }: HeroProps = {}) {
+  const picture = photo ?? HOME_POSTER;
   const ref = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLSpanElement>(null);
 
@@ -111,20 +114,25 @@ export function Hero({
       data-tone="dark"
       aria-labelledby={`${id}-title`}
     >
-      <HeroFilm>
-        <Image
-          src={poster.src}
-          alt={poster.alt}
-          fill
-          preload
-          fetchPriority="high"
-          loading="eager"
-          quality={92}
-          sizes="(max-width: 40rem) and (orientation: portrait) 165vw, 100vw"
-          className="hero-poster"
-          style={poster.position ? { objectPosition: poster.position } : undefined}
-        />
-      </HeroFilm>
+      <div className="hero-depth">
+        <div className="hero-intro">
+          <div className="hero-frame" data-still={photo ? "" : undefined}>
+            <Image
+              src={picture.src}
+              alt={picture.alt}
+              fill
+              preload
+              fetchPriority="high"
+              loading="eager"
+              quality={92}
+              sizes="(max-width: 40rem) and (orientation: portrait) 165vw, 100vw"
+              className="hero-poster"
+              style={picture.position ? { objectPosition: picture.position } : undefined}
+            />
+            {photo ? null : <HeroFilm />}
+          </div>
+        </div>
+      </div>
       <div className="hero-light" aria-hidden="true" />
       <div className="hero-dusk" aria-hidden="true" />
 

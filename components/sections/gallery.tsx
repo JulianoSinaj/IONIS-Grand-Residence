@@ -1,68 +1,100 @@
 "use client";
 
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import Image from "next/image";
-import { type ReactNode, useRef } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { MaskedHeading } from "@/components/ui/masked-heading";
+import { duration } from "@/lib/motion";
 
-export type GalleryShot = { name: string; place: string; alt: string };
+export type GalleryShot = {
+  file: string;
+  name: string;
+  place: string;
+  /** One line beside the card: what the room offers. */
+  note: string;
+  alt: string;
+};
 
 type GalleryProps = {
   id: string;
   eyebrow: string;
   title: ReactNode;
+  lead: string;
   tone: "light" | "dark";
-  shots: readonly (GalleryShot & { file: string })[];
+  shots: readonly GalleryShot[];
 };
 
-/** A row of renders the visitor pulls sideways: native scroll, snap, two arrows. */
-export function Gallery({ id, eyebrow, title, tone, shots }: GalleryProps) {
-  const rail = useRef<HTMLUListElement>(null);
+/** One frame that plays every render in a loop, beside a written list of what it shows. */
+export function Gallery({ id, eyebrow, title, lead, tone, shots }: GalleryProps) {
+  const [{ active, past }, setFrame] = useState({ active: 0, past: -1 });
+  const [mounted, setMounted] = useState(2);
+  const [loaded, setLoaded] = useState<ReadonlySet<string>>(new Set());
+  const [playing, setPlaying] = useState(true);
 
-  const step = (direction: 1 | -1) => {
-    const el = rail.current;
-    const card = el?.querySelector("li");
-    if (!el || !card) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollBy({ left: direction * (card.offsetWidth + 16), behavior: still ? "auto" : "smooth" });
-  };
+  const next = (active + 1) % shots.length;
+  const nextReady = loaded.has(shots[next].file);
+
+  // The next picture is fetched one turn ahead; the loop never opens onto an empty frame.
+  useEffect(() => {
+    if (!playing || !nextReady) return;
+    const timer = window.setTimeout(() => {
+      setFrame({ active: next, past: active });
+      setMounted((count) => Math.max(count, next + 2));
+    }, duration.shot * 1000);
+    return () => window.clearTimeout(timer);
+  }, [playing, nextReady, next, active]);
+
+  const shot = shots[active];
 
   return (
     <section id={id} className="gallery" data-chapter data-tone={tone} aria-labelledby={`${id}-title`}>
       <header className="gallery-head">
-        <div>
-          <p className="gallery-eyebrow">{eyebrow}</p>
-          <MaskedHeading id={`${id}-title`} className="gallery-title" start="top 85%">
-            {title}
-          </MaskedHeading>
-        </div>
-        <div className="gallery-arrows">
-          <button type="button" onClick={() => step(-1)} aria-label="Previous view">
-            <ArrowLeft size={18} strokeWidth={1.5} aria-hidden />
-          </button>
-          <button type="button" onClick={() => step(1)} aria-label="Next view">
-            <ArrowRight size={18} strokeWidth={1.5} aria-hidden />
-          </button>
-        </div>
+        <p className="gallery-eyebrow">{eyebrow}</p>
+        <MaskedHeading id={`${id}-title`} className="gallery-title" start="top 85%">
+          {title}
+        </MaskedHeading>
+        <p className="gallery-lead">{lead}</p>
       </header>
-      <ul ref={rail} className="gallery-rail" tabIndex={0} aria-label={eyebrow} data-lenis-prevent-horizontal>
-        {shots.map((shot) => (
-          <li key={shot.file}>
-            <figure>
-              <div className="gallery-frame">
-                <Image
-                  src={`/images/renders/${shot.file}.webp`}
-                  alt={shot.alt}
-                  fill
-                  sizes="(min-width: 64rem) 34vw, 80vw"
-                  quality={92}
-                />
-              </div>
-              <figcaption>
-                <span className="gallery-name">{shot.name}</span>
-                <span className="gallery-place">{shot.place}</span>
-              </figcaption>
-            </figure>
+
+      <figure className="gallery-card">
+        <div className="gallery-frame">
+          {shots.slice(0, mounted).map((item, index) => (
+            <Image
+              key={item.file}
+              src={`/images/renders/${item.file}.webp`}
+              alt={item.alt}
+              aria-hidden={index !== active || undefined}
+              data-state={index === active ? "active" : index === past ? "past" : undefined}
+              onLoad={() => setLoaded((files) => new Set(files).add(item.file))}
+              fill
+              sizes="(min-width: 64rem) 48vw, 92vw"
+              quality={92}
+            />
+          ))}
+        </div>
+        <figcaption>
+          <span className="gallery-name">{shot.name}</span>
+          <span className="gallery-place">{shot.place}</span>
+          <button
+            type="button"
+            className="gallery-toggle"
+            onClick={() => setPlaying((on) => !on)}
+            aria-label={playing ? "Pause the pictures" : "Play the pictures"}
+          >
+            {playing ? (
+              <Pause size={15} strokeWidth={1.5} aria-hidden />
+            ) : (
+              <Play size={15} strokeWidth={1.5} aria-hidden />
+            )}
+          </button>
+        </figcaption>
+      </figure>
+
+      <ul className="gallery-list">
+        {shots.map((item, index) => (
+          <li key={item.file} data-active={index === active || undefined}>
+            <h3>{item.name}</h3>
+            <p>{item.note}</p>
           </li>
         ))}
       </ul>

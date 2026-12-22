@@ -21,7 +21,7 @@ export default function FaqPage() {
             <em>you ask</em>
           </>
         }
-        poster={{
+        photo={{
           src: "/images/renders/vlora-night.webp",
           alt: "The bay of Vlora at nightfall, seen from the hills above the city",
         }}

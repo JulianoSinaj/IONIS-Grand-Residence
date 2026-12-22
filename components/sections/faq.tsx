@@ -151,7 +151,7 @@ export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?:
             width={1086}
             height={1448}
             quality={92}
-            sizes="(min-width: 64rem) 30vw, 100vw"
+            sizes="(min-width: 64rem) 46vw, 100vw"
           />
         </figure>
 

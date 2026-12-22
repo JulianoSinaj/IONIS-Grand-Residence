@@ -1,10 +1,10 @@
-import { Contact } from "@/components/sections/contact";
 import { Curtain } from "@/components/sections/curtain";
 import { FaqTeaser } from "@/components/sections/faq-teaser";
 import { Gallery } from "@/components/sections/gallery";
 import { Hero } from "@/components/sections/hero";
 import { ResidencesTeaser } from "@/components/sections/residences-teaser";
 import { Story } from "@/components/sections/story";
+import { Vista } from "@/components/sections/vista";
 import { World } from "@/components/sections/world/world";
 import { AMENITIES } from "@/lib/gallery";
 
@@ -16,11 +16,13 @@ export default function Page() {
         <Story />
         <ResidencesTeaser />
         <World />
+        <Vista />
         <Gallery
           id="amenities"
           eyebrow="Amenities"
           tone="light"
           shots={AMENITIES}
+          lead="Swim, train, dine and unwind without leaving the building. The shared spaces run from a spa below ground to a lounge in the open air of the roof."
           title={
             <>
               {"Everything, "}
@@ -28,7 +30,6 @@ export default function Page() {
             </>
           }
         />
-        <Contact />
         <FaqTeaser />
         <Curtain />
       </main>

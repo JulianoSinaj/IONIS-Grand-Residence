@@ -3,33 +3,18 @@
 import { Dialog } from "@base-ui/react/dialog";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type CSSProperties, type MouseEvent, useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 import { useRequest } from "@/components/providers/request";
-import { holdScroll, scrollToElement } from "@/lib/scroll";
+import { holdScroll } from "@/lib/scroll";
 
 type Entry = { label: string; note: string; href: string };
 
-/** Everything the site holds so far, in reading order. */
+/** The site's own pages only: chapters of the home page are not listed. */
 export const ENTRIES: Entry[] = [
   { label: "Residences", note: "29 stories, floor by floor", href: "/residences" },
-  { label: "The Story", note: "The tower and its site", href: "/#story" },
-  { label: "Marina", note: "The shore, day to night", href: "/#shore" },
   { label: "Contact", note: "A private viewing", href: "/contact" },
   { label: "Questions", note: "Answers, plainly", href: "/faq" },
 ];
-
-/** Hash entries glide on the home page; everything else is a plain link. */
-export function useEntryClick(beforeGo?: () => void) {
-  const pathname = usePathname();
-  return (event: MouseEvent<HTMLAnchorElement>, href: string) => {
-    beforeGo?.();
-    const hash = href.startsWith("/#") ? href.slice(1) : null;
-    if (!hash || pathname !== "/") return;
-    event.preventDefault();
-    const target = document.querySelector<HTMLElement>(hash);
-    if (target) window.setTimeout(() => scrollToElement(target), 120);
-  };
-}
 
 /** Opens the one-field request overlay for private access. */
 export function useRegister() {
@@ -44,7 +29,6 @@ export function useRegister() {
 
 /** The wide bar: the same entries as the index, in one line. */
 export function SiteLinks() {
-  const go = useEntryClick();
   const pathname = usePathname();
   return (
     <ul className="site-links">
@@ -54,7 +38,6 @@ export function SiteLinks() {
             href={entry.href}
             className="site-link"
             aria-current={pathname === entry.href ? "page" : undefined}
-            onClick={(e) => go(e, entry.href)}
           >
             {entry.label}
           </Link>
@@ -84,7 +67,6 @@ export function SiteIndex() {
   // A new page means the sheet has done its job.
   useEffect(() => setOpen(false), [pathname]);
 
-  const go = useEntryClick(() => setOpen(false));
   const openRegister = useRegister();
 
   function register() {
@@ -116,7 +98,7 @@ export function SiteIndex() {
             <ol className="index-list">
               {ENTRIES.map((entry, i) => (
                 <li key={entry.href} className="index-item" style={{ "--i": i } as CSSProperties}>
-                  <Link href={entry.href} className="index-link" onClick={(e) => go(e, entry.href)}>
+                  <Link href={entry.href} className="index-link" onClick={() => setOpen(false)}>
                     <span className="index-num data" aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
                     </span>

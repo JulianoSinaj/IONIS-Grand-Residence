@@ -257,24 +257,33 @@
 
 /* ── Desktop: title and topics left, questions right ────────────── */
 @media (min-width: 64rem) {
-  /* The picture alone on the left; topics, questions and the link on the right. */
+  /* The picture alone on the left, from the top of the section to its foot and
+     out to the page edge; topics, questions and the link on the right. */
   .faq-grid {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: auto auto 1fr;
     gap: 0 6vw;
-    align-content: start;
-    padding-block: clamp(5.5rem, 13vh, 8rem);
+    /* A full screen, with room to spare: an answer opens into the space below
+       it, so the picture does not resize. */
+    min-height: max(100svh, 54rem);
+    padding: 0 var(--gutter) 0 0;
   }
   .faq-head {
     grid-area: 1 / 2;
     gap: 2.5rem;
     margin-bottom: 2rem;
+    padding-top: clamp(5.5rem, 13vh, 8rem);
   }
   .faq-photo {
     grid-area: 1 / 1 / 4 / 2;
-    align-self: start;
-    max-width: 30rem;
-    aspect-ratio: 4 / 5;
+    position: relative;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+  /* Out of the flow, so its own proportions never set the section's height. */
+  .faq-photo img {
+    position: absolute;
+    inset: 0;
   }
   .faq-body {
     grid-area: 2 / 2;
@@ -285,7 +294,7 @@
   .faq-more {
     grid-area: 3 / 2;
     align-self: start;
-    margin-top: 2rem;
+    margin-block: 2rem clamp(4rem, 10vh, 6rem);
   }
 }
 
@@ -302,9 +311,7 @@
   z-index: 2;
   display: grid;
   gap: 1.75rem;
-  margin-top: calc(var(--radius-sheet) * -1);
   padding: clamp(2.75rem, 8vw, 3.75rem) var(--gutter) clamp(2.25rem, 6vw, 3rem);
-  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   background: var(--frost-100);
   color: var(--ink);
 }

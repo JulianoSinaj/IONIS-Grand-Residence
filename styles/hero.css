@@ -72,6 +72,13 @@
   }
 }
 
+/* A photograph has no film to line up with: it fills the frame as it is. */
+.hero-frame[data-still] {
+  inset: 0;
+  width: auto;
+  aspect-ratio: auto;
+}
+
 .hero-light {
   background:
     linear-gradient(to bottom, oklch(0.128 0.026 262 / 0.78), oklch(0.128 0.026 262 / 0.5) 9%, transparent 26%),

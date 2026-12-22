@@ -1,10 +1,8 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
-import { Magnetic } from "@/components/ui/magnetic";
 import { Monogram } from "@/components/ui/monogram";
 import { RegisterButton, SiteIndex, SiteLinks } from "@/components/ui/site-index";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
@@ -21,7 +19,6 @@ export function SiteNav() {
   const ref = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const home = pathname === "/";
-  const residences = pathname === "/residences";
 
   useGSAP(
     () => {
@@ -117,14 +114,6 @@ export function SiteNav() {
         <div className="site-actions">
           <SiteLinks />
           <RegisterButton className="site-register" />
-          {residences ? (
-            <Magnetic>
-              <Link href="/" className="pill pill-glass glass backdrop-blur-xl">
-                <ArrowLeft className="pill-arrow-back" size={15} strokeWidth={1.75} aria-hidden />
-                Home
-              </Link>
-            </Magnetic>
-          ) : null}
           <SiteIndex />
         </div>
       </nav>

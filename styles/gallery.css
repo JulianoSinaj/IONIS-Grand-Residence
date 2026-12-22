@@ -1,20 +1,13 @@
+/* One frame that plays its renders in a loop; the written list stands beside it. */
 .gallery {
   position: relative;
   z-index: 1;
   display: grid;
-  gap: clamp(2rem, 4vw, 3.5rem);
-  padding-block: clamp(4rem, 10vw, 8rem);
+  gap: clamp(2rem, 4vw, 3rem);
+  padding: clamp(4rem, 10vw, 8rem) var(--gutter);
   background: var(--surface);
   color: var(--ink);
   overflow: clip;
-}
-.gallery-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  justify-content: space-between;
-  gap: 1.5rem;
-  padding-inline: var(--gutter);
 }
 .gallery-eyebrow {
   margin-bottom: 1rem;
@@ -35,75 +28,198 @@
 .gallery-title em {
   color: var(--accent);
 }
-.gallery-arrows {
-  display: flex;
-  gap: 0.5rem;
+.gallery-lead {
+  max-width: 46ch;
+  margin-top: 1.5rem;
+  font-size: var(--type-lead);
+  line-height: 1.6;
+  color: var(--ink-muted);
+  text-wrap: pretty;
 }
-.gallery-arrows button {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  transition: transform var(--dur-hover) var(--ease-touch);
-}
-.gallery-arrows button:active {
-  transform: scale(0.94);
-}
-.gallery-rail {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  padding-inline: var(--gutter);
-  scroll-padding-inline: var(--gutter);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.gallery-rail > li {
-  flex: none;
-  width: min(78vw, 24rem);
-  scroll-snap-align: start;
-}
-/* A second, shorter size keeps the row from reading as a card grid. */
-.gallery-rail > li:nth-child(even) {
-  width: min(66vw, 19rem);
-  margin-top: clamp(1.5rem, 6vw, 5rem);
-}
+
+/* ── The card ─────────────────────────────────────────────────── */
 .gallery-frame {
   position: relative;
+  isolation: isolate;
   aspect-ratio: 3 / 4;
   overflow: clip;
+  background: var(--line);
 }
+/* The new picture dissolves in over the old one, which stays opaque
+   underneath, so the frame never dips to its background. */
 .gallery-frame img {
   object-fit: cover;
+  opacity: 0;
+  transform: scale(1.05);
+}
+.gallery-frame img[data-state="past"] {
+  opacity: 1;
+  transform: none;
+}
+.gallery-frame img[data-state="active"] {
+  z-index: 1;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-dissolve) var(--ease-dusk),
+    transform var(--dur-settle) var(--ease-reveal);
 }
 .gallery figcaption {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   gap: 1rem;
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--line);
+  margin-top: 0.5rem;
 }
 .gallery-name {
   font-family: var(--face-display);
   font-size: 1.375rem;
   line-height: 1.1;
+  text-transform: uppercase;
 }
 .gallery-place {
+  margin-left: auto;
   font-size: var(--type-data);
   color: var(--ink-muted);
 }
-@media (min-width: 64rem) {
-  .gallery-rail > li {
-    width: 30vw;
-    max-width: 30rem;
+.gallery-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.875rem;
+  color: var(--ink-muted);
+  transition: transform var(--dur-press) var(--ease-touch);
+}
+.gallery-toggle:active {
+  transform: scale(0.94);
+}
+
+/* ── The list ─────────────────────────────────────────────────── */
+.gallery-list {
+  align-self: end;
+}
+.gallery-list li {
+  position: relative;
+  display: grid;
+  gap: 0.25rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--line);
+}
+/* Marks the room on screen. */
+.gallery-list li::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-dissolve) var(--ease-reveal);
+}
+.gallery-list li[data-active]::before {
+  transform: none;
+}
+.gallery-list h3 {
+  font-family: var(--face-display);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.1;
+  transition: color var(--dur-panel) var(--ease-touch);
+}
+.gallery-list li[data-active] h3 {
+  color: var(--accent);
+}
+.gallery-list p {
+  font-size: var(--type-body);
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+@media (min-width: 40rem) {
+  .gallery-list li {
+    grid-template-columns: 12rem 1fr;
+    align-items: baseline;
+    gap: 1.5rem;
   }
-  .gallery-rail > li:nth-child(even) {
-    width: 23vw;
-    max-width: 23rem;
+}
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .gallery-card {
+    width: min(100%, 34rem);
+  }
+}
+/* The section is exactly as tall as its picture, which runs out to the page
+   edge. The words keep their own air inside, and the caption sits on the picture. */
+@media (min-width: 64rem) {
+  .gallery {
+    --frame-w: clamp(28rem, 72svh, 46vw);
+    grid-template-columns: minmax(0, 1fr) var(--frame-w);
+    grid-template-rows: auto 1fr;
+    gap: 3rem clamp(3rem, 6vw, 7rem);
+    padding: 0 0 0 var(--gutter);
+  }
+  .gallery-head {
+    padding-top: clamp(5rem, 12svh, 8rem);
+  }
+  .gallery-list {
+    margin-bottom: 1.5rem;
+  }
+  .gallery-card {
+    position: relative;
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .gallery-frame {
+    height: 100%;
+    min-height: calc(var(--frame-w) * 4 / 3);
+    aspect-ratio: auto;
+  }
+  .gallery figcaption {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 0;
+    margin: 0;
+    padding: 5rem var(--gutter) 1.25rem 2rem;
+    background: linear-gradient(to top, oklch(0.128 0.026 262 / 0.82), transparent);
+    color: var(--ivory);
+  }
+  .gallery-place,
+  .gallery-toggle {
+    color: var(--ivory);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-frame img {
+    transform: none;
+  }
+  .gallery-list li::before {
+    transition: none;
+  }
+}
+
+/* ── Vista: one picture across the whole page ─────────────────── */
+/* The section is a window onto a picture fixed to the screen: the chapter
+   before lifts off it, the next one slides over it, and it never moves. */
+.vista {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  height: 100svh;
+  clip-path: inset(0);
+  background: var(--obsidian-950);
+}
+/* The large viewport height, so a phone's bars cannot resize the picture. */
+.vista-still {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+}
+/* The source is portrait: the crop keeps the tower, the beach and its reflection. */
+.vista img {
+  object-fit: cover;
+  object-position: 50% 64%;
+}
+@media (max-width: 40rem) and (orientation: portrait) {
+  .vista img {
+    object-position: 92% 50%;
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { query } from "@/lib/motion";
 import { opening } from "@/lib/opening";
 
@@ -16,7 +16,7 @@ type Film = {
 
 const PHONE = "(max-width: 40rem) and (orientation: portrait)";
 
-export const FILMS: Record<"phone" | "wide", Film> = {
+const FILMS: Record<"phone" | "wide", Film> = {
   // The studio's phone film runs 60s with title cards; these are its clean
   // chapters: door plate, lobby, lift, then the tower over the marina.
   phone: {
@@ -37,18 +37,11 @@ export const FILMS: Record<"phone" | "wide", Film> = {
 const DISSOLVE_MS = 1400;
 
 /**
- * The hero's picture plane: a poster (children) with the film over it.
+ * The home page's film, laid over the poster in the hero's frame.
  * The film loops with a dissolve instead of a hard cut: the last frame is held
  * on a canvas while the video rewinds underneath it.
  */
-export function HeroFilm({
-  children,
-  films = FILMS,
-}: {
-  children: ReactNode;
-  /** Per-page cuts; every page uses the home film until its own arrives. */
-  films?: Record<"phone" | "wide", Film>;
-}) {
+export function HeroFilm() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const paused = useRef(false);
@@ -70,7 +63,7 @@ export function HeroFilm({
       .connection;
     if (!window.matchMedia(query.motion).matches || connection?.saveData) return;
 
-    const film = films[window.matchMedia(PHONE).matches ? "phone" : "wide"];
+    const film = FILMS[window.matchMedia(PHONE).matches ? "phone" : "wide"];
     let cut = film.first;
     let frame = 0;
     let timer = 0;
@@ -149,29 +142,22 @@ export function HeroFilm({
       video.removeAttribute("src");
       video.load();
     };
-  }, [play, films]);
+  }, [play]);
 
   return (
     <>
-      <div className="hero-depth">
-        <div className="hero-intro">
-          <div className="hero-frame">
-            {children}
-            <video
-              ref={videoRef}
-              className="hero-video"
-              muted
-              playsInline
-              preload="metadata"
-              aria-hidden="true"
-              tabIndex={-1}
-              disablePictureInPicture
-              disableRemotePlayback
-            />
-            <canvas ref={canvasRef} className="hero-video hero-last-frame" aria-hidden="true" />
-          </div>
-        </div>
-      </div>
+      <video
+        ref={videoRef}
+        className="hero-video"
+        muted
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+        tabIndex={-1}
+        disablePictureInPicture
+        disableRemotePlayback
+      />
+      <canvas ref={canvasRef} className="hero-video hero-last-frame" aria-hidden="true" />
     </>
   );
 }

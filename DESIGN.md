@@ -42,7 +42,7 @@ Sampled from the building's own materials, then tuned for contrast. All tokens a
 | `brass-600` | `0.50 0.094 68` | shaded side of the brass plate |
 | `champagne-200…400` | `0.905 0.046 84` → `0.775 0.098 76` | lit side of the brass plate |
 | `obsidian-700…950` | `0.275 0.05 258` → `0.128 0.026 262` | zenith of the sky, `promenade-night.webp` |
-| `navy-700/900` | `0.305 0.08 257` / `0.245 0.07 257` | marine navy, the bay an hour after sunset: ground of the home page's residences and contact chapters and the wave (2026-12-18) |
+| `navy-700/900` | `0.305 0.08 257` / `0.245 0.07 257` | marine navy, the bay an hour after sunset: ground of the home page's residences chapter (2026-12-18) |
 | `sea-600/700` | `0.33 0.062 244` / `0.255 0.05 247` | harbour water, `pool-night.webp` |
 | `ivory`, `-muted`, `-faint` | `0.955 0.012 75`, `0.775 0.018 75`, `0.715 0.02 245` | type on obsidian, three strengths |
 | `plan-*` | paper, slab, wall, line, fine, glass, sea, pool, lamp | the blueprint's inks, used nowhere else |
@@ -55,7 +55,7 @@ Text over film and photographs is measured against the painted pixels behind it,
 
 Rhythm: film → **travertine** → **obsidian** deck → **travertine ⇄ obsidian** (visitor decides) → **travertine** pointer to `/faq` → **obsidian** curtain. `/faq`: **travertine** questions → **obsidian** curtain.
 
-Home rhythm (2026-12-18): film → **cold white** story → **navy** residences → shore → **navy** contact → **cold white** questions → curtain. The navy is a lighter step of the opening veil's night, so the blue reads as blue. Seams are never flat: the residences chapter rises into the story as a page-wide arch with the tower standing across it, contact opens with one small breaking wave at the left (`components/ui/wave-crest.tsx`, fixed 5:1): navy body, champagne foam line and barrel spiral, white showing inside the curl; the horizon carries on to the right as a fading champagne hairline, and the questions chapter comes back with one rounded corner cut into the night.
+Home rhythm (2026-12-18): film → **cold white** story → **navy** residences → shore → amenities → **cold white** questions → curtain. (The home contact chapter and its wave were removed 2026-12-22; contact lives on `/contact`.) The navy is a lighter step of the opening veil's night, so the blue reads as blue. Seams are never flat: the residences chapter rises into the story as a page-wide arch with the tower standing across it, and the amenities picture runs down to the questions chapter, which shares its light ground.
 
 ## 4. Type
 
@@ -99,11 +99,11 @@ Fluid scale with `clamp()`: `hero` 3.45→10.75rem (18.4vw on a phone), `display
 
 - **Deck, stage A.** The rail is the tower's own left edge. Zones are stacked bottom left. The level numeral lives in the HUD, next to the button it leads to. This layout starts at 72rem; below it the phone layout holds, with more air.
 - **Deck, stage B.** The sheet is nearly full-bleed. Readings left, compass rose top right, dossier right, residence pills and zoom bottom center.
-- **Day ⇄ night.** (Redrawn 2026-12-18.) Editorial head: eyebrow and heading left, copy and switch right. Below, the pool plate (8 columns) and the promenade plate (4 columns, shorter) share a bottom line; each has a hairline caption with an italic index (01, 02). The switch is a small sky on a rail: an orb that turns from sun to moon while the sky deepens and its stars come out, riding the same value as the change. Night closes over the whole chapter in nine horizontal louvres, top to bottom, each a beat behind the last (1.7s, `duskfall`), with the night photograph settling from 106% scale. Text on both grounds (`[data-ink]`) turns only once its louvre reaches it. A glass clock on the pool plate counts 12:00 → 00:00 with the louvres. Reduced motion: a plain crossfade. The circle from the pill was dropped (disliked). The band above the contact wave is the shore chapter's own ground running on under it (`--seam-wave`), so night reaches the wave too; at night the wave gets a champagne crest line that fades out toward the horizon.
+- **Day ⇄ night.** (Redrawn 2026-12-18.) Editorial head: eyebrow and heading left, copy and switch right. Below, the pool plate (8 columns) and the promenade plate (4 columns, shorter) share a bottom line; each has a hairline caption with an italic index (01, 02). The switch is a small sky on a rail: an orb that turns from sun to moon while the sky deepens and its stars come out, riding the same value as the change. Night closes over the whole chapter in nine horizontal louvres, top to bottom, each a beat behind the last (1.7s, `duskfall`), with the night photograph settling from 106% scale. Text on both grounds (`[data-ink]`) turns only once its louvre reaches it. A glass clock on the pool plate counts 12:00 → 00:00 with the louvres. Reduced motion: a plain crossfade. The circle from the pill was dropped (disliked).
 - **Questions pointer (home).** One travertine band before the curtain: "More questions *about the tower?*" left, one line and a solid "Read the answers" pill to `/faq` right; stacked on phones.
 - **Questions page (`/faq`).** Its own route, so the home page stays about the tower. Title is the page's h1; the curtain closes it as on home. The nav re-reads chapters on every route change and ignores pages Next keeps hidden in the DOM; on `/faq` the mark leads home and Explore Tower to `/#tower`.
 - **Questions.** About one screen tall. Three topics (The building, Residences, Buying) in a segmented control whose fill slides by `layoutId` (`tactile`); only the active topic's two or three questions show, the first one open. Desktop: title, topics and a "Not answered here?" link to the access form on the left (5fr), questions on the right (7fr) with a fixed minimum height so switching topics never moves the page. Phone: stacked in that order. Base UI Tabs + Accordion. The answer panel animates `height` from `--accordion-panel-height` (420ms, `silkExit`): a deliberate exception to the transform/opacity rule, requested by the client. Reduced motion: instant. Every number is read from `lib/building.ts`; prices, dates and legal terms are not stated.
-- **Nav.** Hides going down, returns going up. On light chapters it carries a blurred travertine ground so it never sits raw on a photograph. The coordinate tag also shows the time in Vlora.
+- **Nav.** Lists pages only (Residences, Contact, Questions), never chapters of the home page; the mark leads home. Hides going down, returns going up. On light chapters it carries a blurred travertine ground so it never sits raw on a photograph. The coordinate tag also shows the time in Vlora.
 
 Alignment: copy is left-aligned on the gutter; the curtain is the only centered composition.
 
@@ -111,7 +111,7 @@ Alignment: copy is left-aligned on the gutter; the curtain is the only centered 
 
 ## 7. The deck
 
-The deck lives on its own page, `/residences` (intro screen, deck, curtain). The home page keeps only a pointer to it: `ResidencesTeaser`, the lit facade beside "Choose a floor, then the view." and one button. The nav button reads "Residences" everywhere and "Home" on `/residences`.
+The deck lives on its own page, `/residences` (intro screen, deck, curtain). The home page keeps only a pointer to it: `ResidencesTeaser`, the lit facade beside "Choose a floor, then the view." and one button. The bar has no Home button on any page (removed 2026-12-22): the wordmark leads home.
 
 ### Numbers that are computed, not typed
 - Altitude = level × 3.4 m (Level 22 = 74.8 m).
@@ -232,14 +232,17 @@ No Lenis, no film, no scrub, no veil. Level changes apply at once, day/night cro
 
 Every page opens with `<Hero />` (`components/sections/hero.tsx`) as the first child of `main`. No page invents its own opening.
 
-- **Pass:** `id` (`<page>-top`), `eyebrow`, `title` (an `em` for the italic half) and `poster` (`src`, `alt`, optional `position`). The `h1` lives in the hero and nowhere else on the page; the chapters below use an `h2` or an `aria-label`.
+- **Pass:** `id` (`<page>-top`), `eyebrow`, `title` (an `em` for the italic half) and `photo` (`src`, `alt`, optional `position`). The `h1` lives in the hero and nowhere else on the page; the chapters below use an `h2` or an `aria-label`.
 - **Same type and light:** the hero's title weight, size, centring and dusk wash are not overridden per page.
-- **Chapters slide up:** everything after the hero is a sibling, so `.hero ~ *` lifts it over the sticky film. Each chapter sets its own `data-tone`.
-- **Film:** until a page has its own, it plays the home film. When it arrives, give `HeroFilm` a `films` prop (`phone` and `wide` cuts, as `FILMS` in `hero-film.tsx`). Files go in `public/video`, and the clean stretches are noted here.
-- **Posters today:** `/residences` pool-night, `/faq` lobby, `/contact` promenade-night.
+- **Chapters slide up:** everything after the hero is a sibling, so `.hero ~ *` lifts it over the sticky picture. Each chapter sets its own `data-tone`.
+- **Film on the home page only (client, 2026-12-22):** a hero given a `photo` never mounts or downloads the film. One photograph per page, chosen for what the page is about.
+- **Photographs today:** `/residences` penthouse-evening (inside a home), `/faq` vlora-night (where it stands), `/contact` arrival (a guest at the door). Sources are portrait: set `position` so the subject survives the desktop crop and the title stays clear of faces.
+
+### What comes with a home (2026-12-22)
+`Inclusions` follows the deck on `/residences`, before the interiors (client, 2026-12-22): dark deck, light list, dark gallery, light curtain. Ten items in two columns (one on phones), on cold white. Marks are drawn for the project in `components/ui/inclusion-mark.tsx`: hairline elevations standing on the row's own line, with one brass detail each. No stock icons. They are uncovered from the ground up, once (`architecturalReveal`); reduced motion shows them at once. Copy lives in `lib/inclusions.ts` and lists only what the renders, the FAQ or the client confirm.
 
 ### Renders (2026-12-21)
-The studio's renders arrive in `renderat/` (not committed). Web copies live in `public/images/renders/`, upscaled 2× (lanczos, light sharpen, WebP 95) from 1086 × 1448 portrait sources and served at quality 92; `.crop` and `.plate` still count in source pixels. `Gallery` (`lib/gallery.ts`) is a native sideways rail: amenities on `/`, interiors on `/residences`. Posters: home pool-day, `/residences` facade-day, `/faq` vlora-night, `/contact` shore-dusk.
+The studio's renders arrive in `renderat/` (not committed). Web copies live in `public/images/renders/`, upscaled 2× (lanczos, light sharpen, WebP 95) from 1086 × 1448 portrait sources and served at quality 92; `.crop` and `.plate` still count in source pixels. `Gallery` (`lib/gallery.ts`) is one card that plays its renders in an endless loop beside a written list; there is no manual browsing (client, 2026-12-22). From 64rem up the picture runs the full height of the section and out to the page edge, with the caption on it; the `/faq` photo does the same on the left (client, 2026-12-22). The contact wave sits at the left there, clear of the picture. Each render rests 2.5s, dissolve 0.9s included, and the list marks the one on screen. A small pause button stays for WCAG 2.2.2; reduced motion keeps the dissolve and drops the scale. Amenities on `/`, interiors on `/residences`. Home poster: pool-day. Between the shore and the amenities on `/`, `Vista` is a single edge-to-edge picture (shore-dusk) with no words, one screen tall and fixed to the viewport like the hero: the chapters slide off and over it (client, 2026-12-22).
 
 **Confirmed by the client (2026-12-21):** 29 floors above ground, 4 below (parking −1 to −3, spa −4). Copy says 29 (`STORIES`). **Open:** the deck still draws a 28-level wavy tower (`LEVELS`); the real massing is being explored in `app/lab/altitude`.
 

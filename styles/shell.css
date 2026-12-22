@@ -207,12 +207,6 @@
     font-size: clamp(0.75rem, 3.6vw, 0.9375rem);
     letter-spacing: 0.055em;
   }
-  .site-bar .pill {
-    padding-inline: 1rem;
-  }
-  .site-bar .pill svg {
-    display: none;
-  }
 }
 @media (min-width: 64rem) {
   .site-bar {
@@ -282,12 +276,6 @@
   }
   .index-trigger:hover .index-bars i:nth-child(2) {
     width: 100%;
-  }
-}
-@media (max-width: 47.99rem) {
-  /* The wordmark already leads home; the bar keeps room for the menu. */
-  .site-actions .pill {
-    display: none;
   }
 }
 .site-links,

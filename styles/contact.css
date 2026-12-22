@@ -1,23 +1,10 @@
-/* Contact: a travertine chapter on the homepage, and the /contact page,
-   where the night promenade holds still beside the form. */
+/* The /contact page, where the night promenade holds still beside the form. */
 
 /* ── Shared ────────────────────────────────────────────────────── */
 .contact-eyebrow {
   color: var(--accent);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-.contact-title {
-  margin-top: 1.25rem;
-  font-family: var(--face-display);
-  font-size: calc(var(--type-heading) * 0.85);
-  font-weight: var(--weight-heading);
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-.contact-title em {
-  font-weight: var(--weight-heading);
 }
 .contact-lead {
   max-width: 30rem;
@@ -98,87 +85,6 @@
 }
 a.channel:focus-visible {
   outline-offset: 2px;
-}
-
-/* ── Homepage chapter ──────────────────────────────────────────── */
-.contact {
-  position: relative;
-  overflow: clip;
-  isolation: isolate;
-  --wave: var(--seam-wave);
-  color: var(--ink);
-  z-index: 1;
-  /* Above the water the band is the shore chapter's own ground, which runs on
-     under it (atmosphere.css), so day and night reach the wave too. One pixel
-     of overlap, so no sub-pixel gap opens. */
-  margin-top: calc(1px - var(--wave));
-  padding-top: calc(var(--wave) - 1px);
-  /* Room for the FAQ's rounded corner below. */
-  padding-bottom: clamp(3rem, 10vw, 9rem);
-}
-/* The night starts where the wave's own solid bottom row ends. */
-.contact::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: calc(var(--wave) - 1px) 0 0;
-  background:
-    radial-gradient(60vw 70vh at 78% 30%, color-mix(in oklab, var(--navy-700) 85%, transparent), transparent 70%),
-    var(--navy-900);
-}
-.contact-wave {
-  position: absolute;
-  top: 0;
-  right: 0;
-  height: var(--wave);
-  aspect-ratio: 5;
-  overflow: visible;
-  /* On the right, curling in toward the page. */
-  transform: scaleX(-1);
-}
-/* By day the wave is a plain silhouette. At night it would sink into the dark
-   ground, so the moon catches its crest: a champagne line along the surface. */
-.contact-wave .wave-line {
-  fill: none;
-  stroke: url(#wave-crest);
-  stroke-width: 1.25;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  opacity: 0;
-  transition: opacity 600ms var(--ease-touch) 900ms;
-}
-:root:has(#shore[data-tone="dark"]) .contact-wave .wave-line {
-  opacity: 0.7;
-}
-.contact-grid {
-  display: grid;
-  gap: 3.5rem;
-  padding: clamp(5rem, 16vw, 9rem) var(--gutter) clamp(5rem, 14vw, 8rem);
-}
-.contact-pull {
-  margin-top: 2.25rem;
-  justify-self: start;
-}
-.contact-head {
-  display: grid;
-  justify-items: start;
-  align-content: start;
-}
-.contact-cta {
-  min-height: 3.25rem;
-  padding-inline: 1.75rem;
-  font-size: 0.9375rem;
-}
-@media (min-width: 64rem) {
-  .contact-grid {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    column-gap: clamp(3rem, 8vw, 9rem);
-    align-items: end;
-  }
-  /* The list sits low, so the heading and the channels read as two weights. */
-  .contact-side {
-    padding-bottom: 0.5rem;
-  }
 }
 
 /* ── /contact page ─────────────────────────────────────────────── */
@@ -374,22 +280,4 @@ a.channel:focus-visible {
   .channel-fill {
     transition: none;
   }
-}
-
-/* Kept close: heading and channels read as one group. */
-@media (min-width: 64rem) {
-  .contact-grid {
-    max-width: 76rem;
-    margin-inline: auto;
-    column-gap: clamp(2.5rem, 5vw, 5rem);
-  }
-}
-
-/* Tighter vertical rhythm. */
-.contact {
-  padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
-}
-.contact-grid {
-  gap: 2.5rem;
-  padding-block: clamp(3rem, 9vw, 5rem);
 }
