@@ -284,21 +284,16 @@
   }
 }
 
-/* The white facade fills this hero, so the title sits low, in the dusk,
-   and the bands above it stay bright. */
-.residences-page .hero-copy {
-  align-content: end;
-  gap: clamp(0.75rem, 1.4vw, 1.25rem);
-  padding-bottom: clamp(3rem, 8svh, 5.5rem);
-}
+/* The white facade fills this hero: the title sits in the middle like every
+   page's, over a soft pool of dusk that keeps it readable. */
 .residences-page .hero-light {
   background:
-    linear-gradient(to bottom, oklch(0.128 0.026 262 / 0.82), oklch(0.128 0.026 262 / 0.62) 9%, transparent 26%),
-    linear-gradient(
-      to top,
-      oklch(0.128 0.026 262 / 0.94),
-      oklch(0.128 0.026 262 / 0.84) 22%,
-      oklch(0.128 0.026 262 / 0.3) 38%,
-      transparent 50%
-    );
+    linear-gradient(to bottom, oklch(0.128 0.026 262 / 0.82), oklch(0.128 0.026 262 / 0.5) 9%, transparent 26%),
+    radial-gradient(
+      72% 34% at 50% 50%,
+      oklch(0.128 0.026 262 / 0.45),
+      oklch(0.128 0.026 262 / 0.35) 46%,
+      transparent 100%
+    ),
+    linear-gradient(to top, oklch(0.128 0.026 262 / 0.6), transparent 40%);
 }
