@@ -10,7 +10,7 @@ type Bezier = [number, number, number, number];
 export const ease = {
   /** Entrances, line reveals, image masks. */
   architecturalReveal: [0.16, 1, 0.3, 1] as Bezier,
-  /** Moves between two on-screen states, such as the veil. */
+  /** Moves between two on-screen states. */
   curtainLift: [0.77, 0, 0.175, 1] as Bezier,
   /** Day ⇄ night. A circle's area grows with the square of its radius, so it
       needs a softer middle than a straight edge does. */

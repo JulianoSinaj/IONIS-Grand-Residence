@@ -20,7 +20,6 @@ import { Announcer } from "@/components/ui/announcer";
 import { Magnetic } from "@/components/ui/magnetic";
 import { MaskedHeading } from "@/components/ui/masked-heading";
 import { duration, ease, query } from "@/lib/motion";
-import { opening } from "@/lib/opening";
 import { availabilityText, describe, type Frame, OPENING, share } from "./complex";
 import { Ladder } from "./ladder";
 import { LevelWheel } from "./level-wheel";
@@ -56,11 +55,11 @@ export function Altitude({ version }: { version: Version }) {
   const [told, setTold] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-  /* The building completes itself as the curtain parts: a climb from the ground. */
+  /* The building completes itself on arrival: a climb from the ground. */
   const open = useEffectEvent(() => {
     if (window.matchMedia(query.reduced).matches) return;
     altitude.place(0);
-    return opening.onPart(() => altitude.ascend(OPENING.level));
+    altitude.ascend(OPENING.level);
   });
   useLayoutEffect(() => open(), []);
   useEffect(() => () => clearTimeout(timer.current), []);

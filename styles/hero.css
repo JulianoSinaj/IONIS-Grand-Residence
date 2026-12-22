@@ -38,10 +38,9 @@
   object-fit: cover;
   opacity: 0;
 }
+/* Dissolves in over the poster once it plays. */
 .hero-video[data-ready] {
   opacity: 1;
-}
-.hero-video[data-ready="late"] {
   transition: opacity 900ms var(--ease-touch);
 }
 .hero-last-frame {

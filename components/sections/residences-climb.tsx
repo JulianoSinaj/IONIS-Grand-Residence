@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { query } from "@/lib/motion";
-import { opening } from "@/lib/opening";
 
 /** The wide cut is 3:2, so it only serves windows at least that wide. */
 const WIDE = "(min-aspect-ratio: 3/2)";
@@ -36,7 +35,7 @@ export function ResidencesClimb({ position }: { position: string }) {
     let resumeAt = 0;
 
     const play = () => {
-      if (signal.aborted || covered || !opening.parted) return;
+      if (signal.aborted || covered) return;
       // Low-power mode refuses to start a film by itself. The photograph
       // stays, and the first tap or key anywhere starts it.
       video.play().catch((reason: unknown) => {
@@ -63,16 +62,7 @@ export function ResidencesClimb({ position }: { position: string }) {
       },
       { signal },
     );
-    // Loaded behind the closed curtain: be there already when it opens. Later
-    // than that, dissolve in over the photograph.
-    video.addEventListener(
-      "loadeddata",
-      () => {
-        if (!opening.parted) video.dataset.ready = "early";
-      },
-      { signal },
-    );
-    video.addEventListener("playing", () => (video.dataset.ready ??= "late"), { signal });
+    video.addEventListener("playing", () => (video.dataset.ready = ""), { signal });
     // A phone rotated, or a window dragged from upright to wide.
     landscape.addEventListener("change", load, { signal });
     // Phones pause a film when the tab or the app is left.
@@ -101,11 +91,9 @@ export function ResidencesClimb({ position }: { position: string }) {
     });
 
     load();
-    const offPart = opening.onPart(play);
 
     return () => {
       life.abort();
-      offPart();
       delete video.dataset.ready;
       video.pause();
       video.removeAttribute("src");

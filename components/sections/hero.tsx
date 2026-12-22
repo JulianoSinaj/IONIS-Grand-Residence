@@ -1,11 +1,6 @@
-"use client";
-
 import Image from "next/image";
-import { type ReactNode, useRef } from "react";
+import type { ReactNode } from "react";
 import { HeroFilm } from "@/components/sections/hero-film";
-import { gsap, SplitText, useGSAP } from "@/lib/gsap";
-import { query } from "@/lib/motion";
-import { opening } from "@/lib/opening";
 
 type HeroPhoto = { src: string; alt: string; position?: string };
 
@@ -48,70 +43,8 @@ export function Hero({
   titlePrefix = "The Ionis Grand: ",
 }: HeroProps = {}) {
   const picture = photo ?? HOME_POSTER;
-  const ref = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLSpanElement>(null);
-
-  useGSAP(
-    () => {
-      const hero = ref.current;
-      const title = titleRef.current;
-      if (!hero || !title) return;
-      const at = gsap.utils.selector(hero);
-      const mm = gsap.matchMedia();
-
-      mm.add(query.motion, () => {
-        /* Entrance, held until the curtain parts. Nothing replays once seen. */
-        const seen = opening.parted || opening.late();
-        gsap.set(at(".hero-intro"), { scale: seen ? 1 : 1.12 });
-        let split: SplitText | null = null;
-        let offPart = () => {};
-        let alive = true;
-
-        /* Painted under the closed curtain from the start. If that is already
-           open, the words are being read and stay where they are. */
-        document.fonts.ready.then(() => {
-          if (!alive || opening.parted || opening.late()) return;
-          split = SplitText.create(title, {
-            type: "lines",
-            mask: "lines",
-            linesClass: "split-line",
-            autoSplit: true,
-            aria: "none", // whole lines read as they are
-            onSplit: (self) => {
-              const rise = gsap.from(self.lines, {
-                yPercent: 122,
-                duration: 1.15,
-                stagger: 0.12,
-                delay: 0.3,
-                paused: true,
-                onComplete: () => self.revert(),
-              });
-              offPart();
-              offPart = opening.onPart(() => rise.play());
-              return rise;
-            },
-          });
-        });
-
-        const offFilm = opening.onPart(() => {
-          if (seen) return;
-          gsap.to(at(".hero-intro"), { scale: 1, duration: 1.6, ease: "architecturalReveal" });
-        });
-
-        return () => {
-          alive = false;
-          offPart();
-          offFilm();
-          split?.revert();
-        };
-      });
-    },
-    { scope: ref },
-  );
-
   return (
     <section
-      ref={ref}
       id={id}
       className="hero"
       data-chapter
@@ -144,7 +77,7 @@ export function Hero({
         {eyebrow ? <p className="hero-eyebrow data">{eyebrow}</p> : null}
         <h1 id={`${id}-title`} className="hero-title">
           <span className="sr-only">{titlePrefix}</span>
-          <span ref={titleRef} className="block">
+          <span className="block">
             {title}
           </span>
         </h1>

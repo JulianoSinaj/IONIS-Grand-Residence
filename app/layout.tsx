@@ -4,7 +4,6 @@ import localFont from "next/font/local";
 import { MotionRoot } from "@/components/providers/motion-root";
 import { TopOnNavigate } from "@/components/providers/top-on-navigate";
 import { SiteNav } from "@/components/ui/site-nav";
-import { Veil } from "@/components/ui/veil";
 import { JsonLd } from "@/src/components/seo/JsonLd";
 import { siteConfig } from "@/src/lib/site-config";
 import "./globals.css";
@@ -114,7 +113,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <MotionRoot>
           <TopOnNavigate />
-          <Veil />
           <SiteNav />
           {children}
         </MotionRoot>

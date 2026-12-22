@@ -27,7 +27,7 @@ export function scrollToTop() {
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
-/** Holds the page still while a modal layer or the opening veil is up. */
+/** Holds the page still while a modal layer is up. */
 export function holdScroll(): () => void {
   locks += 1;
   engine?.stop();

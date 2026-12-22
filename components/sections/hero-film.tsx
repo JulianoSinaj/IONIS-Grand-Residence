@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { query } from "@/lib/motion";
-import { opening } from "@/lib/opening";
 
 type Cut = { from: number; to: number };
 type Film = {
@@ -102,20 +101,14 @@ export function HeroFilm() {
 
     const ready = () => {
       video.currentTime = film.first.from;
-      opening.onPart(play);
+      play();
       frame = requestAnimationFrame(watch);
     };
-    // Loaded behind the closed curtain: be there already when it opens. Later
-    // than that, dissolve in over the poster.
-    const arrive = () => {
-      if (!opening.parted) video.dataset.ready = "early";
-    };
     const reveal = () => {
-      video.dataset.ready ??= "late";
+      video.dataset.ready = "";
     };
 
     video.addEventListener("loadedmetadata", ready, { once: true });
-    video.addEventListener("seeked", arrive, { once: true });
     video.addEventListener("playing", reveal, { once: true });
     video.src = film.src;
     video.load();
@@ -123,7 +116,7 @@ export function HeroFilm() {
     const sight = new IntersectionObserver(([entry]) => {
       onScreen.current = entry.isIntersecting;
       if (entry.isIntersecting) {
-        if (opening.parted && !rewinding && video.dataset.ready) play();
+        if (!rewinding && video.dataset.ready) play();
       } else {
         video.pause();
       }
@@ -135,7 +128,6 @@ export function HeroFilm() {
       cancelAnimationFrame(frame);
       window.clearTimeout(timer);
       video.removeEventListener("loadedmetadata", ready);
-      video.removeEventListener("seeked", arrive);
       video.removeEventListener("playing", reveal);
       delete video.dataset.ready;
       video.pause();

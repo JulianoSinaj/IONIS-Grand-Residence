@@ -317,8 +317,6 @@
 }
 .residences-climb[data-ready] {
   opacity: 1;
-}
-.residences-climb[data-ready="late"] {
   transition: opacity 900ms var(--ease-touch);
 }
 

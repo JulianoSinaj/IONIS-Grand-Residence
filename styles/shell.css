@@ -1,90 +1,4 @@
-/* Shell: veil, navigation, scroll hairline, cursor, grain. */
-
-/* ── Opening veil ──────────────────────────────────────────────── */
-.veil {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: var(--z-veil);
-  contain: strict;
-}
-.js .veil {
-  display: block;
-  /* Failsafe: if the timeline never starts, get out of the way. */
-  animation: step-aside 400ms var(--ease-silk) 6s forwards;
-}
-@keyframes step-aside {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-.veil-half {
-  position: absolute;
-  inset: 0;
-  background:
-    var(--obsidian-950);
-}
-.veil-left {
-  clip-path: inset(0% 50% 0% 0%);
-}
-.veil-right {
-  clip-path: inset(0% 0% 0% 50%);
-}
-.veil-line {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 1px;
-  height: 100%;
-  background: linear-gradient(
-    to bottom,
-    oklch(0.845 0.078 80 / 0.2),
-    var(--champagne-200) 50%,
-    var(--champagne-300)
-  );
-  box-shadow: 0 0 22px 1px oklch(0.845 0.078 80 / 0.55);
-  animation: veil-rise 850ms var(--ease-curtain) 250ms both;
-}
-@keyframes veil-rise {
-  from {
-    transform: scaleY(0);
-  }
-}
-.veil-mark {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: clamp(5.5rem, 9vw, 8rem);
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  padding: 0.35rem;
-  border-radius: 50%;
-  color: var(--champagne-300);
-  /* Hides the light-line behind the mark; mixed to the glow it sits on. */
-  background: radial-gradient(
-    closest-side,
-    var(--obsidian-950) 82%,
-    transparent
-  );
-}
-.veil-mark svg {
-  animation: veil-settle 950ms var(--ease-curtain) both;
-}
-.veil-mark [data-mark="dot"] {
-  animation: veil-fill 300ms var(--ease-touch) 780ms both;
-}
-@keyframes veil-settle {
-  from {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-}
-@keyframes veil-fill {
-  from {
-    opacity: 0;
-  }
-}
+/* Shell: navigation, scroll hairline, cursor, grain. */
 
 /* Text that GSAP will split waits, with the same failsafe. */
 .js .masked,
@@ -556,9 +470,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .veil {
-    display: none;
-  }
   .js .masked,
   .js .enter {
     visibility: visible;

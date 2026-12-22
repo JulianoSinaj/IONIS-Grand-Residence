@@ -164,7 +164,7 @@ Also defined: `--type-hero`, `--type-display`, `--type-title` (Tailwind `text-he
 - **Phone section padding** about `clamp(3.5rem, 10vw, 5rem)` top and bottom.
 - **Radius** by role: `--radius-stone` 3px (panels, photos in a frame), `--radius-pill` (buttons, chips), `--radius-sheet` 28px (phone sheet top).
 - **Hairlines** 1px, `--line`.
-- **Layers:** media 0 · chapters after a hero 1 · copy 2–3 · `--z-nav` 50 · `--z-sheet` 60 · `--z-veil` 80 · `--z-cursor` 90 · `--z-grain` 95.
+- **Layers:** media 0 · chapters after a hero 1 · copy 2–3 · `--z-nav` 50 · `--z-sheet` 60 · `--z-cursor` 90 · `--z-grain` 95.
 - **Grain:** one fixed SVG noise tile at 2.6% (`.grain`), no blend mode.
 - **Seam:** `--seam-wave` adds room at the foot of the shore chapter.
 - There is no custom cursor. Hover feedback lives on the element.
@@ -396,7 +396,7 @@ One clock: GSAP's ticker drives Lenis (`lerp 0.095`, `wheelMultiplier 0.95`), Le
 | Name | Bezier | CSS | Job |
 | --- | --- | --- | --- |
 | `architecturalReveal` | `0.16, 1, 0.3, 1` | `--ease-reveal` | entrances, line reveals, image masks |
-| `curtainLift` | `0.77, 0, 0.175, 1` | `--ease-curtain` | on-screen moves, veil |
+| `curtainLift` | `0.77, 0, 0.175, 1` | `--ease-curtain` | on-screen moves |
 | `duskfall` | `0.45, 0.02, 0.3, 1` | `--ease-dusk` | day ⇄ night, picture dissolves |
 | `silkExit` | `0.32, 0.72, 0, 1` | `--ease-silk` | sheets, panels, exits |
 | `touch` | `0.23, 1, 0.32, 1` | `--ease-touch` | hover, press |
@@ -433,20 +433,8 @@ press 0.14 · hover 0.22 · panel 0.42 · panel exit 0.3 · day/night 1.7 · rev
 
 Body copy, list rows and form fields do not move.
 
-### Opening (about 2.2s, once)
-The entrance is CSS so it starts with first paint; scripts only part the curtain.
-
-| Element | Starts | Motion |
-| --- | --- | --- |
-| Monogram settles in, then its dots | 0ms | scale 0.9 → 1 and fade |
-| Gold light-line | 250ms | rises |
-| Curtain halves | 1180ms | `clip-path` opens from the line, 1.05s |
-| Mark fades | 1180ms | 200ms |
-| Line settles into the hero's beam | ~1260ms | |
-| Film | 1180ms | scale 1.12 → 1, 1.6s |
-| Headline lines | 0.3s after the parting | masked rise 1.15s, stagger 0.12 |
-
-Scroll unlocks 0.42s into the parting. If scripts are later than 5.5s, CSS has already cleared the veil and nothing replays (`lib/opening.ts`).
+### Opening
+None (client, 2026-12-22: the first visit must show content at once). No loading curtain and no hero entrance: the poster and headline are painted by the first paint, and the film dissolves in over the poster when it can play.
 
 ### Hard rules
 - Animate only `transform`, `opacity`, `filter`, `clip-path`. One exception, asked by the client: the FAQ answer animates `height` (420ms).
@@ -456,7 +444,7 @@ Scroll unlocks 0.42s into the parting. If scripts are later than 5.5s, CSS has a
 - Page changes start at the hero, Back and Forward too (boot script + `TopOnNavigate`). No restored scroll, no jump to a `#anchor` from the address.
 
 ### Reduced motion
-No Lenis, no films (not even downloaded), no scrub, no veil, no line reveals. Pictures stand open. Day/night crossfades in 0.3s. Everything stays reachable.
+No Lenis, no films (not even downloaded), no scrub, no line reveals. Pictures stand open. Day/night crossfades in 0.3s. Everything stays reachable.
 
 ---
 
@@ -526,7 +514,7 @@ Next.js 16 (App Router, `cacheComponents`, `partialPrefetching`) · React 19 · 
 app/            pages: /, /residences, /amenities, /contact, /faq; api/contact; lab (not for production)
 components/     sections/ (chapters), ui/ (small pieces), providers/
 hooks/          use-altimeter, use-camera, use-floor-drag, use-light, use-media
-lib/            motion, gsap, scroll, opening, building, plan/, elevation, gallery, inclusions, contact, deck
+lib/            motion, gsap, scroll, building, plan/, elevation, gallery, inclusions, contact, deck
 styles/         tokens, base, shell, hero, story, deck, blueprint, atmosphere, faq, residences, contact, gallery, amenities
 src/            lib/site-config.ts, components/seo/JsonLd.tsx
 public/         images/, images/renders/, video/, brand/, icons/
