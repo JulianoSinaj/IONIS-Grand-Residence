@@ -46,7 +46,7 @@ export function Elevation({ altimeter, onEnter }: ElevationProps) {
         transition={{ duration: duration.panel * 1.4, ease: ease.silkExit }}
         style={{ originY: `calc(var(--frame-top) + var(--frame-h) * ${sliceAt(active)})`, originX: "var(--axis)" }}
       >
-        <Water level={level} />
+        <Water />
         <Tower altimeter={altimeter}>
           <Rail altimeter={altimeter} />
         </Tower>
@@ -54,7 +54,10 @@ export function Elevation({ altimeter, onEnter }: ElevationProps) {
       </m.div>
 
       <div className="deck-aside">
-        <p className="deck-hint">Drag the rail, or pick any floor on the tower.</p>
+        <p className="deck-hint">
+          Slide the gold marker, or click any floor of the tower. You can also start from a part of
+          the building:
+        </p>
         <ZonePills altimeter={altimeter} />
       </div>
       <Telemetry altimeter={altimeter} action={enter} />

@@ -2,7 +2,7 @@
 
 import * as m from "motion/react-m";
 import type { Altimeter } from "@/hooks/use-altimeter";
-import { twoDigits, ZONES, zoneOf } from "@/lib/building";
+import { ZONES, zoneOf } from "@/lib/building";
 import { spring } from "@/lib/motion";
 
 /** Quick jumps, stacked in the order the building is. */
@@ -24,8 +24,9 @@ export function ZonePills({ altimeter }: { altimeter: Altimeter }) {
               <m.span className="zone-fill" layoutId="zone-fill" transition={spring.tactile} />
             ) : null}
             <span className="zone-name">{zone.pill}</span>{" "}
+            <span className="zone-about">{zone.about}</span>{" "}
             <span className="zone-range data" aria-hidden="true">
-              {twoDigits(zone.from)}–{twoDigits(zone.to)}
+              {zone.from}–{zone.to}
             </span>
           </button>
         );

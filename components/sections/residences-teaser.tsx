@@ -26,8 +26,8 @@ export function ResidencesTeaser() {
     >
       <figure className="residences-teaser-media">
         <Image
-          src="/images/renders/tower-pines.webp"
-          alt="The Ionis Grand seen through the pines against a clear sky"
+          src="/images/renders/tower-garden.webp"
+          alt="The three towers of The Ionis Grand above a garden of pines, agaves and flowers beside the promenade"
           width={1086}
           height={1448}
           quality={92}

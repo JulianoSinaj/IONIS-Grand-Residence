@@ -21,6 +21,12 @@ export function scrollToElement(target: HTMLElement, onComplete?: () => void) {
   onComplete?.();
 }
 
+/** Puts the page back at its hero at once, with no travel to watch. */
+export function scrollToTop() {
+  engine?.scrollTo(0, { immediate: true, force: true });
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
 /** Holds the page still while a modal layer or the opening veil is up. */
 export function holdScroll(): () => void {
   locks += 1;

@@ -14,6 +14,8 @@ type HeroProps = {
   id?: string;
   /** A landing page's own photograph. Without one, the hero plays the home film. */
   photo?: HeroPhoto;
+  /** Moves over the photograph, in the same frame. */
+  film?: ReactNode;
   /** Small caption over the title. Landing pages use it, the home page does not. */
   eyebrow?: string;
   /** The page's h1 text; set an `em` for the italic half. */
@@ -29,11 +31,13 @@ const HOME_POSTER: HeroPhoto = {
 
 /**
  * The opening every page shares: picture, dusk wash and one line of type. The
- * home page plays its film; each landing page rests on one photograph.
+ * home page plays its film; each landing page rests on one photograph, which
+ * may move.
  */
 export function Hero({
   id = "top",
   photo,
+  film,
   eyebrow,
   title = (
     <>
@@ -129,7 +133,7 @@ export function Hero({
               className="hero-poster"
               style={picture.position ? { objectPosition: picture.position } : undefined}
             />
-            {photo ? null : <HeroFilm />}
+            {photo ? film : <HeroFilm />}
           </div>
         </div>
       </div>

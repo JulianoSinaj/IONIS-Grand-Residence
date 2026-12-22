@@ -39,6 +39,7 @@ function profile(): string {
     "## Pages",
     "",
     `- [${brandName}](${absoluteUrl("/")}): an interactive elevation of all ${STORIES} floors, a floorplate for each level, and the shore by day and by night`,
+    `- [Amenities and services](${absoluteUrl("/amenities")}): covered parking, lobby, fitness room, restaurant, roof lounge, bar, yachting, spa with massages, infinity pool and housekeeping, told as one day`,
     ...(contact.length > 0 ? ["", "## Contact", "", ...contact] : []),
     "",
   ].join("\n");

@@ -41,11 +41,11 @@ export function Story() {
               );
           }
 
-          /* The lobby drifts a little slower than the page. */
-          gsap.to(at(".story-lobby .crop-drift"), {
+          /* The picture drifts a little slower than the page. */
+          gsap.to(at(".story-photo .crop-drift"), {
             yPercent: -7,
             ease: "none",
-            scrollTrigger: { trigger: at(".story-lobby"), start: "top bottom", end: "bottom top", scrub },
+            scrollTrigger: { trigger: at(".story-photo"), start: "top bottom", end: "bottom top", scrub },
           });
         },
       );
@@ -62,13 +62,13 @@ export function Story() {
           <em>is a horizon</em>
         </MaskedHeading>
 
-        <figure className="story-lobby">
+        <figure className="story-photo">
           <div className="crop" data-opens="0">
             <div className="crop-drift">
               <div className="crop-plane">
                 <Image
-                  src="/images/renders/lobby.webp"
-                  alt="The lobby of The Ionis Grand: a walnut wall with the house mark, grey marble columns and guests arriving at the desk"
+                  src="/images/renders/tower-family.webp"
+                  alt="A family walking hand in hand along the promenade toward the three towers of The Ionis Grand"
                   width={1086}
                   height={1448}
                   quality={92}

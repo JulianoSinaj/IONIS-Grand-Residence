@@ -1,9 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { useRequest } from "@/components/providers/request";
 import { InclusionMark } from "@/components/ui/inclusion-mark";
-import { Magnetic } from "@/components/ui/magnetic";
 import { MaskedHeading } from "@/components/ui/masked-heading";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { INCLUSIONS } from "@/lib/inclusions";
@@ -12,7 +10,6 @@ import { query } from "@/lib/motion";
 /** What comes with a home, each item a small elevation beside one sentence. */
 export function Inclusions() {
   const ref = useRef<HTMLElement>(null);
-  const request = useRequest();
 
   useGSAP(
     () => {
@@ -59,21 +56,6 @@ export function Inclusions() {
       </ul>
 
       <div className="inclusions-foot">
-        <Magnetic pull={0.25}>
-          <button
-            type="button"
-            className="pill pill-solid"
-            onClick={() =>
-              request({
-                id: "access",
-                title: "Full specification",
-                lead: "Leave one address and the residence team will write to you with the details.",
-              })
-            }
-          >
-            Ask for the specification
-          </button>
-        </Magnetic>
         <p>The dossier of each residence lists its finishes, areas and parking in full.</p>
       </div>
     </section>

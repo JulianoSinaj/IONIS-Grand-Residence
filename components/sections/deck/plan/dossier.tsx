@@ -1,8 +1,8 @@
 "use client";
 
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
+import Link from "next/link";
 import type { ReactNode } from "react";
-import { useRequest } from "@/components/providers/request";
 import { Magnetic } from "@/components/ui/magnetic";
 import { StatusMark } from "@/components/ui/status-mark";
 import {
@@ -117,24 +117,13 @@ function Dial({ bearing, spread }: { bearing: number; spread: number }) {
 }
 
 function Action({ unit, onSee }: { unit: Unit; onSee: (unit: Unit) => void }) {
-  const request = useRequest();
   if (unit.status === "available") {
     return (
       <Magnetic className="dossier-pull" pull={0.16}>
-        <button
-          type="button"
-          className="pill pill-solid dossier-pill"
-          onClick={() =>
-            request({
-              id: unit.code,
-              title: `Residence ${unit.code}`,
-              lead: "Leave one address and the residence team will send you its dossier.",
-            })
-          }
-        >
+        <Link href={`/contact?residence=${unit.code}`} className="pill pill-solid dossier-pill">
           Request Private Dossier
           <ArrowUpRight className="pill-arrow" size={16} strokeWidth={1.75} aria-hidden />
-        </button>
+        </Link>
       </Magnetic>
     );
   }

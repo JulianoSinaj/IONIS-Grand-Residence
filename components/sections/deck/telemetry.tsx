@@ -2,90 +2,53 @@
 
 import { useTransform } from "motion/react";
 import type { ReactNode } from "react";
-import { Compass } from "@/components/sections/deck/compass";
 import { Reel } from "@/components/ui/reel";
 import { StatusMark } from "@/components/ui/status-mark";
 import type { Altimeter } from "@/hooks/use-altimeter";
 import {
   altitudeOf,
   availabilityText,
-  horizonOf,
-  STATUS_LABEL,
+  availableOn,
   twoDigits,
   unitsOn,
   zoneOf,
 } from "@/lib/building";
 
-/** Desktop: the readings beside the tower, on glass the horizon passes behind. */
+/** Desktop: the floor in four facts, and the way in. */
 export function Telemetry({ altimeter, action }: { altimeter: Altimeter; action: ReactNode }) {
   const { level, active } = altimeter;
   const altitude = useTransform(level, altitudeOf);
-  const horizon = useTransform(level, horizonOf);
-  const zone = zoneOf(active);
+  const homes = unitsOn(active).length;
 
   return (
-    <div className="hud glass backdrop-blur-xl" role="group" aria-label="Level telemetry">
-      <div className="hud-level">
-        <span className="hud-label">Level</span>{" "}
-        <Reel value={level} digits={2} className="hud-numeral" />
+    <div className="hud glass backdrop-blur-xl" role="group" aria-label="Chosen level">
+      <p className="hud-level">
+        <span>Level </span>
+        <Reel value={level} digits={2} />
         <span className="sr-only">{active}</span>
-        <Compass bearing={225} className="hud-compass" />
-      </div>
+      </p>
+      <p className="hud-zone">{zoneOf(active).short}</p>
 
-      <dl className="hud-rows data">
-        <Row label="Altitude" reading={altitudeOf(active).toFixed(1)}>
-          <Reel value={altitude} digits={2} decimals={1} trim />
-          <span> m</span>
-        </Row>
-        <Row label="Zone">{zone.short}</Row>
-        <Row label="Orientation">
-          225° SW
-          <br />
-          Marina &amp; Ionian Sea
-        </Row>
-        <Row label="Horizon" reading={horizonOf(active).toFixed(1)}>
-          <Reel value={horizon} digits={2} decimals={1} trim />
-          <span> km</span>
-        </Row>
+      <dl className="hud-rows">
+        <div>
+          <dt>Height</dt>
+          <dd>
+            <span className="sr-only">{altitudeOf(active).toFixed(1)}</span>
+            <Reel value={altitude} digits={2} decimals={1} trim />
+            <span> m</span>
+          </dd>
+        </div>
+        <div>
+          <dt>View</dt>
+          <dd>Marina and Ionian Sea</dd>
+        </div>
+        <div>
+          <dt>Homes</dt>
+          <dd>{homes > 0 ? `${availableOn(active)} of ${homes} available` : "None, public level"}</dd>
+        </div>
       </dl>
-
-      <div className="hud-stock">
-        <UnitMarks level={active} />
-        <p className="hud-count">{availabilityText(active)}</p>
-      </div>
       {action}
     </div>
-  );
-}
-
-/** `reading` is the number a reel in `children` shows, as text. */
-type RowProps = { label: string; children: ReactNode; reading?: string };
-
-function Row({ label, children, reading }: RowProps) {
-  return (
-    <div>
-      <dt>{label}</dt>
-      <dd>
-        {reading ? <span className="sr-only">{reading}</span> : null}
-        {children}
-      </dd>
-    </div>
-  );
-}
-
-function UnitMarks({ level }: { level: number }) {
-  const units = unitsOn(level);
-  if (units.length === 0) return null;
-  return (
-    <ul className="unit-marks data">
-      {units.map((unit) => (
-        <li key={unit.position} title={`${unit.code}: ${STATUS_LABEL[unit.status]}`}>
-          <StatusMark status={unit.status} />
-          {unit.position}
-          <span className="sr-only"> {STATUS_LABEL[unit.status]}</span>
-        </li>
-      ))}
-    </ul>
   );
 }
 

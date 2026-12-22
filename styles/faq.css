@@ -263,16 +263,14 @@
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: auto auto 1fr;
     gap: 0 6vw;
-    /* A full screen, with room to spare: an answer opens into the space below
-       it, so the picture does not resize. */
-    min-height: max(100svh, 54rem);
+    /* The same height as every chapter; a long answer may still stretch it. */
+    min-height: var(--chapter-h);
     padding: 0 var(--gutter) 0 0;
   }
   .faq-head {
     grid-area: 1 / 2;
-    gap: 2.5rem;
-    margin-bottom: 2rem;
-    padding-top: clamp(5.5rem, 13vh, 8rem);
+    margin-bottom: 1rem;
+    padding-top: clamp(3rem, 7svh, 5rem);
   }
   .faq-photo {
     grid-area: 1 / 1 / 4 / 2;
@@ -288,13 +286,31 @@
   .faq-body {
     grid-area: 2 / 2;
     /* Holds the tallest topic, so switching topics never moves the page below. */
-    min-height: 24rem;
-    padding-top: 0.5rem;
+    min-height: 21rem;
+  }
+  .faq-trigger {
+    padding-block: 0.875rem;
+  }
+  .faq-zones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
   }
   .faq-more {
     grid-area: 3 / 2;
     align-self: start;
-    margin-block: 2rem clamp(4rem, 10vh, 6rem);
+    margin-block: 1rem 2rem;
+  }
+}
+
+@media (min-width: 64rem) and (max-height: 50rem) {
+  .faq-head {
+    padding-top: 2.5rem;
+  }
+  .faq-trigger {
+    padding-block: 0.75rem;
+  }
+  .faq-body {
+    min-height: 0;
   }
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, useId, useRef, useState } from "react";
+import { type FormEvent, useId, useRef, useState, useEffect } from "react";
 import { Magnetic } from "@/components/ui/magnetic";
 import { INTERESTS, PREFERENCES } from "@/lib/contact";
 
@@ -27,6 +27,15 @@ export function ContactForm() {
   const form = useRef<HTMLFormElement>(null);
   const id = useId();
   const problem = phase.name === "writing" ? phase : undefined;
+
+  /* Arriving from a residence's dossier, the message already names the home. */
+  useEffect(() => {
+    const code = new URLSearchParams(window.location.search).get("residence");
+    const message = form.current?.querySelector<HTMLTextAreaElement>("[name=message]");
+    if (code && /^\d{2}[A-D]$/.test(code) && message && !message.value) {
+      message.value = `I would like the dossier for Residence ${code}.`;
+    }
+  }, []);
 
   const stop = (field: Field) => {
     setPhase({ name: "writing", problem: PROBLEM[field], field });
@@ -176,7 +185,7 @@ export function ContactForm() {
       </label>
 
       {/* Left empty by people, filled in by scripts. */}
-      <input name="website" tabIndex={-1} autoComplete="off" className="request-trap" aria-hidden="true" />
+      <input name="website" tabIndex={-1} autoComplete="off" className="enquiry-trap" aria-hidden="true" />
 
       <p id={`${id}-problem`} className="enquiry-problem" role="alert">
         {problem?.problem}

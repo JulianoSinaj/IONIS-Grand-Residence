@@ -19,4 +19,8 @@ gsap.defaults({ ease: "architecturalReveal", duration: duration.reveal });
 // would make every scrubbed layer jump.
 ScrollTrigger.config({ ignoreMobileResize: true });
 
+// A refresh() puts the browser's scroll restoration back to the mode it last
+// saw; this keeps that mode "manual", so a reload opens at the hero.
+if (typeof window !== "undefined") ScrollTrigger.clearScrollMemory("manual");
+
 export { gsap, ScrollTrigger, SplitText, useGSAP };

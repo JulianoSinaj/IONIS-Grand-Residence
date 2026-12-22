@@ -20,20 +20,12 @@
   --champagne-300: oklch(0.845 0.078 80);
   --champagne-200: oklch(0.905 0.046 84);
 
-  /* Zenith of the night sky */
-  --obsidian-950: oklch(0.128 0.026 262);
-  --obsidian-900: oklch(0.165 0.034 261);
-  --obsidian-800: oklch(0.212 0.042 260);
-  --obsidian-700: oklch(0.275 0.05 258);
-
-  /* Marine navy: the bay an hour after sunset */
-  --navy-700: oklch(0.305 0.08 257);
-  --navy-900: oklch(0.245 0.07 257);
-
-  /* Harbour water */
-  --sea-700: oklch(0.255 0.05 247);
-  --sea-600: oklch(0.33 0.062 244);
-
+  /* Ionian: the one blue. 950 and 900 are the same ground on purpose;
+     800 and 700 only lift raised controls off it. */
+  --obsidian-950: oklch(0.172 0.045 259);
+  --obsidian-900: oklch(0.172 0.045 259);
+  --obsidian-800: oklch(0.212 0.045 259);
+  --obsidian-700: oklch(0.275 0.05 259);
 
   --ivory: oklch(0.955 0.012 75);
   --ivory-muted: oklch(0.775 0.018 75);
@@ -58,6 +50,11 @@
   /* Extra room at the foot of the shore chapter. */
   --seam-wave: clamp(3.25rem, 5.6vw, 5.25rem);
   --gutter: clamp(1.25rem, 3.2vw, 3.5rem);
+
+  /* One height for every chapter from 64rem up. Heroes stay one screen. */
+  --chapter-h: clamp(34rem, 72svh, 48rem);
+  /* Below 64rem: a chapter that is a still picture (client, 2026-12-22). */
+  --still-h: 60svh;
 
   /* ── Shape ────────────────────────────────────────────────────── */
   --radius-stone: 3px;
@@ -110,7 +107,7 @@
   --action-hover: var(--champagne-200);
 
   /* Component: blueprint */
-  --plan-paper: oklch(0.158 0.036 261);
+  --plan-paper: var(--obsidian-950);
   --plan-slab: oklch(0.216 0.045 259);
   --plan-wall: oklch(0.47 0.045 256);
   --plan-line: oklch(0.93 0.018 84);

@@ -5,8 +5,8 @@ import { Tabs } from "@base-ui/react/tabs";
 import { ArrowUpRight, Plus } from "lucide-react";
 import * as m from "motion/react-m";
 import Image from "next/image";
+import Link from "next/link";
 import { type ReactNode, useState } from "react";
-import { useRequest } from "@/components/providers/request";
 import { MaskedHeading } from "@/components/ui/masked-heading";
 import { altitudeOf, horizonOf, LEVELS, OPENING_LEVEL, ZONES } from "@/lib/building";
 import { spring } from "@/lib/motion";
@@ -22,15 +22,7 @@ const span = (from: number, to: number) => (from === to ? `Level ${from}` : `Lev
  * page cannot show.
  */
 export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?: boolean }) {
-  const request = useRequest();
   const [topic, setTopic] = useState("building");
-  const access = () =>
-    request({
-      id: "access",
-      title: "Private access",
-      lead: "Leave one address and the residence team will write to you.",
-    });
-
   const topics: Topic[] = [
     {
       id: "building",
@@ -131,7 +123,7 @@ export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?:
         },
         {
           q: "How do I ask for a dossier?",
-          a: "Choose a residence in the deck and request its dossier, or ask for private access with one email address. Nothing is confirmed on screen until the request has actually reached the team.",
+          a: "Choose a residence in the deck and request its dossier, or write to the residence team from the contact page. Nothing is confirmed on screen until your message has actually reached the team.",
         },
       ],
     },
@@ -203,10 +195,10 @@ export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?:
 
         <p className="faq-more">
           <span>Not answered here?</span>
-          <button type="button" className="faq-link" onClick={access}>
+          <Link href="/contact" className="faq-link">
             Write to the residence team
             <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden />
-          </button>
+          </Link>
         </p>
       </Tabs.Root>
     </section>

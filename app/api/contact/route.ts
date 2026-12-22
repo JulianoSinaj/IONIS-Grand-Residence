@@ -8,8 +8,8 @@ const text = (value: unknown, max: number) =>
   typeof value === "string" ? value.trim().slice(0, max) : "";
 
 /**
- * The contact page's enquiry, handed to the same sales webhook as dossier
- * requests. Answers "ok" only once that webhook has accepted it.
+ * The contact page's enquiry, handed to the sales team's webhook. Answers "ok"
+ * only once that webhook has accepted it; with none configured it says so.
  */
 export async function POST(request: Request) {
   const raw = await request.text();

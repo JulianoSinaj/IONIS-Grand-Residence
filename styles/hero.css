@@ -3,9 +3,9 @@
   position: sticky;
   top: 0;
   z-index: 0;
+  /* Always exactly one screen: no floor, no desktop cut (client, 2026-12-22). */
   height: 100vh;
   height: 100svh;
-  min-height: 34rem;
   overflow: clip;
   background: var(--obsidian-950);
   color: var(--ink);
@@ -81,18 +81,18 @@
 
 .hero-light {
   background:
-    linear-gradient(to bottom, oklch(0.128 0.026 262 / 0.78), oklch(0.128 0.026 262 / 0.5) 9%, transparent 26%),
+    linear-gradient(to bottom, oklch(0.172 0.045 259 / 0.78), oklch(0.172 0.045 259 / 0.5) 9%, transparent 26%),
     radial-gradient(
       120% 78% at 12% 104%,
-      oklch(0.128 0.026 262 / 0.9),
-      oklch(0.128 0.026 262 / 0.42) 46%,
+      oklch(0.172 0.045 259 / 0.9),
+      oklch(0.172 0.045 259 / 0.42) 46%,
       transparent 72%
     ),
-    linear-gradient(to top, oklch(0.128 0.026 262 / 0.72), transparent 46%);
+    linear-gradient(to top, oklch(0.172 0.045 259 / 0.72), transparent 46%);
 }
 .hero-dusk {
   opacity: 0;
-  background: linear-gradient(to top, var(--obsidian-950) 4%, oklch(0.128 0.026 262 / 0.3));
+  background: linear-gradient(to top, var(--obsidian-950) 4%, oklch(0.172 0.045 259 / 0.3));
 }
 
 .hero-copy {
@@ -129,12 +129,12 @@
   /* White balconies run behind the first line here, so dusk climbs higher. */
   .hero-light {
     background:
-      linear-gradient(to bottom, oklch(0.128 0.026 262 / 0.8), oklch(0.128 0.026 262 / 0.5) 9%, transparent 24%),
+      linear-gradient(to bottom, oklch(0.172 0.045 259 / 0.8), oklch(0.172 0.045 259 / 0.5) 9%, transparent 24%),
       linear-gradient(
         to top,
-        oklch(0.128 0.026 262 / 0.86),
-        oklch(0.128 0.026 262 / 0.68) 30%,
-        oklch(0.128 0.026 262 / 0.46) 44%,
+        oklch(0.172 0.045 259 / 0.86),
+        oklch(0.172 0.045 259 / 0.68) 30%,
+        oklch(0.172 0.045 259 / 0.46) 44%,
         transparent 66%
       );
   }

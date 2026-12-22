@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
 import { Monogram } from "@/components/ui/monogram";
-import { RegisterButton, SiteIndex, SiteLinks } from "@/components/ui/site-index";
+import { SiteIndex, SiteLinks } from "@/components/ui/site-index";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 /** Fired by a chapter that changes its own tone while it is on screen. */
@@ -107,13 +107,12 @@ export function SiteNav() {
           className="site-mark"
           aria-label={home ? "The Ionis Grand, back to top" : "The Ionis Grand, home"}
         >
-          <Monogram weight={12} className="shrink-0" />
+          <Monogram weight={5} className="shrink-0" />
           <span className="wordmark" translate="no">The Ionis Grand</span>
         </Link>
 
         <div className="site-actions">
           <SiteLinks />
-          <RegisterButton className="site-register" />
           <SiteIndex />
         </div>
       </nav>

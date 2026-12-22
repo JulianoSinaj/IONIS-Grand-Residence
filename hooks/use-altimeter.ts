@@ -17,17 +17,13 @@ export type Altimeter = {
   level: MotionValue<number>;
   /** The floor the slice is on. */
   active: number;
-  /** Glide to a floor. Keyboard steps settle sooner than pointer moves. */
-  goTo: (target: number, how?: "glide" | "step") => void;
+  /** Glide to a floor. Keyboard steps settle sooner, and a drag stays under the pointer. */
+  goTo: (target: number, how?: keyof typeof GAIT) => void;
   /** The floor it is gliding to, or is on. Steps count from here, so quick
       presses add up instead of being lost mid-glide. */
   heading: () => number;
   /** One slow climb, used for the entrance. */
   ascend: (target: number) => void;
-  /** Pointer is down: close any gap quickly, then track it 1:1. */
-  follow: (target: number) => void;
-  /** Pointer is up: settle on a floor, carrying the pointer's speed. */
-  settle: () => void;
   /** The phone's wheel is turning: its scroll position is the level. */
   scrub: (target: number) => void;
   /** True while the wheel drives the slice, rather than the other way round. */
@@ -36,19 +32,13 @@ export type Altimeter = {
   place: (target: number) => void;
 };
 
-/** Past either end the slice gives a little, then holds. */
-function resist(target: number) {
-  const inside = clampLevel(target);
-  const past = target - inside;
-  return inside + Math.sign(past) * 0.9 * (1 - 1 / (Math.abs(past) * 0.4 + 1));
-}
+const GAIT = { glide: spring.glide, step: spring.step, drag: spring.catch };
 
 export function useAltimeter(initial: number): Altimeter {
   const level = useMotionValue(initial);
   const [active, setActive] = useState(initial);
   const still = useReducedMotion();
   const playing = useRef<AnimationPlaybackControls | null>(null);
-  const caught = useRef(false);
   const wheel = useRef(false);
   const target = useRef<number | null>(null);
 
@@ -76,13 +66,12 @@ export function useAltimeter(initial: number): Altimeter {
   const byWheel = useCallback(() => wheel.current, []);
 
   const goTo = useCallback(
-    (to: number, how: "glide" | "step" = "glide") => {
+    (to: number, how: keyof typeof GAIT = "glide") => {
       wheel.current = false;
       const floor = Math.round(clampLevel(to));
-      caught.current = false;
       if (still) return place(floor);
       target.current = floor;
-      playing.current = animate(level, floor, spring[how]);
+      playing.current = animate(level, floor, GAIT[how]);
     },
     [level, place, still],
   );
@@ -100,33 +89,9 @@ export function useAltimeter(initial: number): Altimeter {
     [level, place, still],
   );
 
-  const follow = useCallback(
-    (to: number) => {
-      wheel.current = false;
-      const value = resist(to);
-      if (still || caught.current || Math.abs(level.get() - value) < 0.25) {
-        caught.current = true;
-        place(value);
-        return;
-      }
-      target.current = null;
-      playing.current = animate(level, value, spring.catch);
-    },
-    [level, place, still],
-  );
-
-  const settle = useCallback(() => {
-    const speed = level.getVelocity();
-    caught.current = false;
-    const floor = Math.round(clampLevel(level.get() + speed * 0.1));
-    if (still) return place(floor);
-    target.current = floor;
-    playing.current = animate(level, floor, { ...spring.glide, velocity: speed });
-  }, [level, place, still]);
-
   return useMemo(
-    () => ({ level, active, goTo, heading, ascend, follow, settle, scrub, byWheel, place }),
-    [level, active, goTo, heading, ascend, follow, settle, scrub, byWheel, place],
+    () => ({ level, active, goTo, heading, ascend, scrub, byWheel, place }),
+    [level, active, goTo, heading, ascend, scrub, byWheel, place],
   );
 }
 

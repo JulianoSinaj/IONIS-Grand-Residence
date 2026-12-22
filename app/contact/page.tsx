@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { Fresh } from "@/components/providers/fresh";
+import { Curtain } from "@/components/sections/curtain";
 import { Hero } from "@/components/sections/hero";
+import { Vista } from "@/components/sections/vista";
 import { ContactForm } from "@/components/sections/contact-form";
 import { ContactChannels } from "@/components/ui/contact-channels";
+import { LocalTime } from "@/components/ui/local-time";
+import { MaskedHeading } from "@/components/ui/masked-heading";
 import { contactChannels, siteConfig } from "@/src/lib/site-config";
 
 export const metadata: Metadata = {
@@ -13,42 +19,92 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main id="content" className="contact-page">
-      <Hero
-        id="contact-top"
-        eyebrow="Contact · Vlora Waterfront"
-        title={
-          <>
-            {"Request a "}
-            <em>private viewing</em>
-          </>
-        }
-        photo={{
-          src: "/images/renders/arrival.webp",
-          alt: "A guest arriving at the entrance of The Ionis Grand, its name above the glass doors",
-          position: "85% 8%",
-        }}
-      />
+    <Fresh>
+      <main id="content" className="contact-page">
+        <Hero
+          id="contact-top"
+          eyebrow="Contact · Vlora Waterfront"
+          title={
+            <>
+              {"Request a "}
+              <em>private viewing</em>
+            </>
+          }
+          photo={{
+            src: "/images/renders/arrival.webp",
+            alt: "A guest arriving at the entrance of The Ionis Grand, its name above the glass doors",
+            position: "85% 8%",
+          }}
+        />
 
-      <section className="contact-sheet" data-chapter data-tone="dark" aria-label="Request a private viewing">
-        <div className="contact-intro">
-          <p className="contact-lead">
-            Leave your details and what you are looking for. The residence team replies personally, the
-            way you prefer.
-          </p>
+        <section
+          className="contact-sheet"
+          data-chapter
+          data-tone="light"
+          aria-labelledby="contact-form-title"
+        >
+          <figure className="contact-photo">
+            <Image
+              src="/images/renders/lobby.webp"
+              alt="The reception of The Ionis Grand: a guest at the marble desk, the house name on a walnut wall behind it"
+              fill
+              quality={92}
+              sizes="(min-width: 64rem) 60vw, 100vw"
+            />
+          </figure>
 
-          <div className="contact-direct">
-            <p className="contact-eyebrow data">Or reach us directly</p>
-            <ContactChannels channels={contactChannels()} />
-            <address className="contact-place">
-              <span className="data">Sales gallery</span>
-              {siteConfig.location.streetAddress}, {siteConfig.location.country}
-            </address>
+          <div className="contact-sheet-body">
+            <MaskedHeading id="contact-form-title" className="contact-title">
+              {"Tell us what you "}
+              <em>have in mind.</em>
+            </MaskedHeading>
+            <p className="contact-lead">
+              A floor, a view, a size, or the dates you could visit. Name, email and one choice are
+              enough to start.
+            </p>
+            <ContactForm />
           </div>
-        </div>
+        </section>
 
-        <ContactForm />
-      </section>
-    </main>
+        <Vista
+          className="vista-band"
+          src="/images/renders/bar-host.webp"
+          position="67% 20%"
+          sizes="max(100vw, 134vh)"
+          alt="Two guests at a marble bar in the evening with a host from The Ionis Grand, the bay and the lights of the city behind them"
+        />
+
+        <section
+          className="contact-info"
+          data-chapter
+          data-tone="dark"
+          aria-labelledby="contact-info-title"
+        >
+          <div>
+            <MaskedHeading id="contact-info-title" className="contact-title">
+              {"Talk to the "}
+              <em>residence team.</em>
+            </MaskedHeading>
+            <p className="contact-lead">They reply personally, the way you prefer.</p>
+          </div>
+
+          <div className="contact-directory">
+            <ContactChannels channels={contactChannels()} />
+
+            <div className="contact-visit">
+              <address>
+                <span>Sales gallery</span>
+                {siteConfig.location.streetAddress}, {siteConfig.location.country}
+              </address>
+              <p>
+                <span>Time in Vlora</span>
+                <LocalTime className="contact-time" />
+              </p>
+            </div>
+          </div>
+        </section>
+        <Curtain />
+      </main>
+    </Fresh>
   );
 }

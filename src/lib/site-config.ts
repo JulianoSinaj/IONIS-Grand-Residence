@@ -41,6 +41,10 @@ type SiteConfig = {
   email: string;
   phone: string;
   whatsapp: string;
+  /** Typed into the visitor's WhatsApp, ready to send. */
+  whatsappMessage: string;
+  /** Where the Instagram row leads: a profile or a single reel. */
+  instagram: string;
   sameAs: string[];
   verification: { google: string; bing: string };
   /** Pages for the sitemap: "/", "/residences". No trailing slash. */
@@ -65,7 +69,7 @@ export const siteConfig: SiteConfig = {
   language: "en",
   locale: "en_US",
   // --obsidian-950 in styles/tokens.css, for browser bars and the installed app.
-  themeColor: "#030711",
+  themeColor: "#040f23",
 
   location: {
     name: "Vlora Waterfront",
@@ -82,9 +86,12 @@ export const siteConfig: SiteConfig = {
   },
 
   // TODO: swap on launch. Phone numbers in international form: "+355 69 000 0000".
-  email: "",
-  phone: "",
-  whatsapp: "",
+  email: "julianosinaj@gmail.com",
+  phone: "+355 69 340 5080",
+  whatsapp: "+355 69 340 5080",
+  whatsappMessage:
+    "Përshëndetje, asistenca e Ionis Grand! Jam i interesuar për rezidencat dhe do të doja më shumë informacion.",
+  instagram: "https://www.instagram.com/reel/Df44o9cuUYX/",
   // Full profile addresses: "https://www.instagram.com/…", "https://www.linkedin.com/company/…".
   sameAs: [],
 
@@ -94,7 +101,7 @@ export const siteConfig: SiteConfig = {
     bing: process.env.BING_SITE_VERIFICATION || "",
   },
 
-  routes: ["/", "/residences", "/faq"],
+  routes: ["/", "/residences", "/amenities", "/contact", "/faq"],
   locales: [{ language: "en", prefix: "" }],
 };
 
@@ -103,9 +110,11 @@ export const absoluteUrl = (path: string) =>
   path === "/" ? siteConfig.siteUrl : `${siteConfig.siteUrl}${path}`;
 
 /** "+355 69 000 0000" → "https://wa.me/355690000000", or "" while there is no number. */
-export const whatsappUrl = (number: string) => {
+export const whatsappUrl = (number: string, message = "") => {
   const digits = number.replace(/\D/g, "");
-  return digits ? `https://wa.me/${digits}` : "";
+  if (!digits) return "";
+  const text = message ? `?text=${encodeURIComponent(message)}` : "";
+  return `https://wa.me/${digits}${text}`;
 };
 
 export type ContactChannel = {
@@ -118,16 +127,19 @@ export type ContactChannel = {
 
 /** Email, phone, WhatsApp and Instagram, in that order, for the contact chapter and page. */
 export function contactChannels(): ContactChannel[] {
-  const { email, phone, whatsapp, sameAs } = siteConfig;
-  const instagram = sameAs.find((url) => url.includes("instagram.com")) ?? "";
+  const { email, phone, whatsapp, whatsappMessage, instagram } = siteConfig;
+  // A reel's address ends in a code, not a handle.
+  const handle = instagram.includes("/reel/")
+    ? "Watch the reel"
+    : `@${instagram.replace(/\/+$/, "").split("/").pop()}`;
   const soon = (value: string) => value || "Available soon";
   return [
     { label: "Email", value: soon(email), href: email ? `mailto:${email}` : "" },
     { label: "Phone", value: soon(phone), href: phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : "" },
-    { label: "WhatsApp", value: soon(whatsapp), href: whatsappUrl(whatsapp) },
+    { label: "WhatsApp", value: soon(whatsapp), href: whatsappUrl(whatsapp, whatsappMessage) },
     {
       label: "Instagram",
-      value: instagram ? `@${instagram.replace(/\/+$/, "").split("/").pop()}` : "Available soon",
+      value: instagram ? handle : "Available soon",
       href: instagram,
     },
   ];

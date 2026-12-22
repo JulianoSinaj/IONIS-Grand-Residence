@@ -36,6 +36,24 @@
   color: var(--ink-muted);
   text-wrap: pretty;
 }
+.gallery-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.gallery-more svg {
+  transition: transform var(--dur-hover) var(--ease-touch);
+}
+@media (hover: hover) and (pointer: fine) {
+  .gallery-more:hover svg {
+    transform: translateX(3px);
+  }
+}
 
 /* ── The card ─────────────────────────────────────────────────── */
 .gallery-frame {
@@ -147,18 +165,18 @@
     width: min(100%, 34rem);
   }
 }
-/* The section is exactly as tall as its picture, which runs out to the page
+/* The picture is as tall as the section and runs out to the page
    edge. The words keep their own air inside, and the caption sits on the picture. */
 @media (min-width: 64rem) {
   .gallery {
-    --frame-w: clamp(28rem, 72svh, 46vw);
+    --frame-w: clamp(26rem, 62svh, 44vw);
     grid-template-columns: minmax(0, 1fr) var(--frame-w);
     grid-template-rows: auto 1fr;
-    gap: 3rem clamp(3rem, 6vw, 7rem);
+    gap: 2rem clamp(3rem, 6vw, 7rem);
     padding: 0 0 0 var(--gutter);
   }
   .gallery-head {
-    padding-top: clamp(5rem, 12svh, 8rem);
+    padding-top: clamp(3rem, 7svh, 5rem);
   }
   .gallery-list {
     margin-bottom: 1.5rem;
@@ -169,7 +187,7 @@
   }
   .gallery-frame {
     height: 100%;
-    min-height: calc(var(--frame-w) * 4 / 3);
+    min-height: var(--chapter-h);
     aspect-ratio: auto;
   }
   .gallery figcaption {
@@ -178,7 +196,7 @@
     inset: auto 0 0;
     margin: 0;
     padding: 5rem var(--gutter) 1.25rem 2rem;
-    background: linear-gradient(to top, oklch(0.128 0.026 262 / 0.82), transparent);
+    background: linear-gradient(to top, oklch(0.172 0.045 259 / 0.82), transparent);
     color: var(--ivory);
   }
   .gallery-place,
@@ -199,6 +217,38 @@
     padding-inline: var(--gutter) 2rem;
   }
 }
+/* Small laptops: the words tighten, so the section keeps the shared height. */
+@media (min-width: 64rem) and (max-width: 79.99rem), (min-width: 64rem) and (max-height: 50rem) {
+  .gallery {
+    row-gap: 1rem;
+  }
+  .gallery-head {
+    padding-top: 2rem;
+  }
+  .gallery-eyebrow {
+    margin-bottom: 0.5rem;
+  }
+  .gallery-lead {
+    margin-top: 0.75rem;
+    font-size: var(--type-body);
+    line-height: 1.5;
+  }
+  .gallery-list {
+    margin-bottom: 0.75rem;
+  }
+  .gallery-list li {
+    grid-template-columns: 9.5rem 1fr;
+    gap: 1rem;
+    padding-block: 0.5rem;
+  }
+  .gallery-list h3 {
+    font-size: 1.0625rem;
+  }
+  .gallery-list p {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .gallery-frame img {
     transform: none;
@@ -214,8 +264,7 @@
 .vista {
   position: relative;
   z-index: 1;
-  height: 100vh;
-  height: 100svh;
+  height: var(--still-h);
   clip-path: inset(0);
   background: var(--obsidian-950);
 }
@@ -226,20 +275,20 @@
   height: 100vh;
   height: 100lvh;
 }
-/* The source is portrait: the crop keeps the tower, the beach and its reflection. */
+/* Both crops are cut with the towers on their centre line (see DESIGN.md). */
 .vista img {
   object-fit: cover;
-  object-position: 50% 64%;
+  object-position: 50% 50%;
 }
-/* Wide frames close in on the right, so the red neighbour stays out of view. */
-@media (min-width: 40.01rem) {
-  .vista img {
-    transform: scale(1.38);
-    transform-origin: 100% 70%;
+@media (min-width: 64rem) {
+  .vista {
+    height: var(--chapter-h);
   }
 }
-@media (max-width: 40rem) and (orientation: portrait) {
-  .vista img {
-    object-position: 92% 50%;
+
+/* The contact page's landscape picture: a low band on wide screens. */
+@media (min-width: 64rem) {
+  .vista.vista-band {
+    height: clamp(28rem, 60svh, 40rem);
   }
 }

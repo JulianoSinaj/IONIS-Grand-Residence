@@ -8,15 +8,15 @@ import { opening } from "@/lib/opening";
 import { holdScroll } from "@/lib/scroll";
 
 /**
- * The opening: the mark draws, a gold light-line rises, the curtain parts from
+ * The opening: the mark settles into place, a gold light-line rises, the curtain parts from
  * it, and the line settles into the hero's scroll beam.
- * Drawing is CSS, so it starts with the first paint and not with the scripts;
+ * The entrance is CSS, so it starts with the first paint and not with the scripts;
  * whatever time they take to arrive is time the curtain does not add.
  * CSS removes it after 6s if scripts never run, and never shows it under
  * reduced motion.
  */
 
-/** Seconds of drawing before the curtain parts. */
+/** Seconds of the entrance before the curtain parts. */
 const DRAWN = 1.18;
 
 /** Type arrives with the curtain still closed, unless it takes too long. */
@@ -84,7 +84,7 @@ export function Veil() {
       <div className="veil-half veil-right" />
       <div className="veil-line" />
       <div className="veil-mark">
-        <Monogram weight={4.4} className="h-full w-full" />
+        <Monogram className="h-full w-full" />
       </div>
     </div>
   );

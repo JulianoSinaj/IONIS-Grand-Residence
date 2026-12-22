@@ -1,276 +1,563 @@
 # The Ionis Grand: design system and motion spec
 
-## 1. Concept
+State of the site on **2026-12-22**. This file says how the site is built today and how to build the next page. Read it with `CLAUDE.md`. Where a number here and the code disagree, the code wins: fix this file.
 
-**Every floor is a horizon.** When you stand at height *h*, the sea horizon sits exactly at your eye level. So the gold slice a visitor drags up the tower *is* the horizon: the sea rises with it, and the sky is what is left above.
+**Contents**
+1. Concept and voice
+2. Rules that are settled
+3. Colour
+4. Type
+5. Space, shape, depth
+6. Layout and section sizes
+7. Components to reuse
+8. Adding a new page
+9. Pages as built
+10. The deck
+11. Motion
+12. Media
+13. Building facts and honesty
+14. Contact and data
+15. Search, previews and AI crawlers
+16. Accessibility and performance
+17. Stack, files, commands
+18. Rejected: do not propose again
+19. Open items
 
-That one idea drives the page.
+---
 
-- Chapter 2 says it in words.
-- Chapter 3 lets you operate it. Below the slice the tower is **built** (photographed façade, sea behind it). Above the slice it is still **drawn** (hairline elevation, night sky behind it). Drag up and the building completes itself.
-- The slice then opens into that floor's blueprint. One element, one continuous move: the line on the building becomes the plan.
+## 1. Concept and voice
 
-Boldness is spent on the tower. The other chapters stay quiet around it.
+**Every floor is a horizon.** At height *h* the sea horizon sits at eye level. The gold slice a visitor drags up the tower *is* that horizon.
 
-### Audience and job
-International buyers and design-literate investors, often on a phone. The page has one job: make them want the private dossier for one specific residence.
+- The home page says it in words (`Story`).
+- `/residences` lets you operate it. Below the slice the tower is **built** (photographed façade), above it still **drawn** (hairline elevation). The slice then opens into that floor's blueprint: one element, one move.
 
-### Voice
-Plain, exact, unhurried. Physical nouns (walnut, brass, travertine), real numbers with units, no virtue words about ourselves. Buttons are a verb and an object.
+Boldness is spent on the tower. Everything around it stays quiet.
 
-## 2. Anti-slop baseline (what this build refuses)
+**Audience.** International buyers and design-literate investors, often on a phone. The job: make them ask for the private dossier of one residence, or a viewing.
 
-| Refused | Instead |
+**Voice.** Plain, exact, unhurried. Short words a buyer understands at once. Physical nouns (walnut, brass, travertine), real numbers with units, no virtue words about ourselves. Buttons are a verb and an object ("Explore the residences", "Arrange a viewing"). Site copy is English.
+
+**Client wording that must stay as written:** "The home you want, we have it." (`/residences`).
+
+---
+
+## 2. Rules that are settled
+
+| Never | Instead |
 | --- | --- |
-| Tracked eyebrow above every heading | Headings stand alone |
-| Mono type as decoration | Mono only for telemetry: altitude, bearing, level, area, dimensions |
-| Pulsing "live" dots | Static availability marks with shape + text; labelled illustrative |
-| Perpetual marquee | Strip moves only while the page is being scrolled |
-| Approximated logo | Monogram traced from the real mark (film, 0:01): four open G arcs, exact 90° pinwheel |
-| Invented proof, awards, quotes | None on the page |
-| Success messages that lie | The request form confirms only after a real delivery |
-| Glass everywhere | Glass only where something moves behind it: HUD over the horizon, light switch over the photographs, sheets |
+| Eyebrow above every heading by reflex | Most headings stand alone. Eyebrows: landing heroes, residences teaser, amenities/interiors galleries, shore, questions pointer, day moments |
+| Mono type | Montserrat with tabular numerals for telemetry |
+| Pulsing "live" dots | Static availability marks, shape + text, labelled illustrative |
+| Approximated logo | Logo v3 vectors (`public/brand`, `Monogram`) |
+| Invented proof, awards, quotes, services, prices, dates | Only confirmed facts (§13) |
+| Success messages that lie | The form says "sent" only after real delivery |
+| Glass everywhere | Glass only where something moves behind it: deck HUD, scrolled nav, sheets, the clock on the pool plate |
+| A second blue, blue glows, blue-to-blue gradients, a new accent | §3 |
+| Default card grids, centred hero + 3 features, stock icons for features | Editorial composition, pictures that bleed, drawn marks |
+| Two chapters in a row with the same composition | Change tone, side of the picture, or bleed |
 
-## 3. Color
+---
 
-Sampled from the building's own materials, then tuned for contrast. All tokens are `oklch` in `styles/tokens.css`: primitive → semantic → component.
+## 3. Colour
 
-| Primitive | Value | Source |
+**Only these five.** (`CLAUDE.md` §4.2, client, 2026-12-22.) All tokens are `oklch` in `styles/tokens.css`: primitive → semantic → component.
+
+| Colour | Value | Token | Use |
+| --- | --- | --- | --- |
+| **Blue** (Ionian) | `oklch(0.172 0.045 259)` | `--obsidian-950` = `-900` | every dark ground; ink on white |
+| **White** (cold) | `oklch(0.982 0.002 250)` | `--frost-100` | every light ground |
+| **Ivory** | `oklch(0.955 0.012 75)` | `--ivory` | type on blue |
+| **Gold** on blue | `oklch(0.845 0.078 80)` | `--champagne-300` | accent and the solid action |
+| **Gold** on white | `oklch(0.5 0.094 68)` | `--brass-600` | accent on light (contrast) |
+
+Allowed lighter steps, nothing else:
+
+| Token | Value | Use |
 | --- | --- | --- |
-| `frost-50…300` | `0.993 0.001 250` → `0.915 0.004 250` | cold white of the terraces in north light (replaced travertine, 2026-12-18) |
-| `walnut-500…900` | `0.455 0.042 47` → `0.235 0.028 45` | lobby wall, `lobby.webp` |
-| `brass-600` | `0.50 0.094 68` | shaded side of the brass plate |
-| `champagne-200…400` | `0.905 0.046 84` → `0.775 0.098 76` | lit side of the brass plate |
-| `obsidian-700…950` | `0.275 0.05 258` → `0.128 0.026 262` | zenith of the sky, `promenade-night.webp` |
-| `navy-700/900` | `0.305 0.08 257` / `0.245 0.07 257` | marine navy, the bay an hour after sunset: ground of the home page's residences chapter (2026-12-18) |
-| `sea-600/700` | `0.33 0.062 244` / `0.255 0.05 247` | harbour water, `pool-night.webp` |
-| `ivory`, `-muted`, `-faint` | `0.955 0.012 75`, `0.775 0.018 75`, `0.715 0.02 245` | type on obsidian, three strengths |
-| `plan-*` | paper, slab, wall, line, fine, glass, sea, pool, lamp | the blueprint's inks, used nowhere else |
+| `--frost-50` | `0.993 0.001 250` | soft highlight in a light ground, text on a blue button |
+| `--frost-200` | `0.966 0.003 250` | foot of a light ground |
+| `--frost-300` | `0.915 0.004 250` | picture placeholder |
+| `--champagne-200` | `0.905 0.046 84` | hover on the gold action, highlights |
+| `--champagne-400` | `0.775 0.098 76` | glow of the gold slice |
+| `--obsidian-800` / `-700` | `0.212 0.045 259` / `0.275 0.05 259` | raised controls on blue only |
+| `--ivory-muted` / `-faint` | `0.775 0.018 75` / `0.715 0.02 245` | secondary type on blue |
+| `--walnut-900/700/500` | `0.235 0.028 45` / `0.36 0.04 45` / `0.455 0.042 47` | legacy: only the placeholder behind `.crop` |
 
-Dominant: cold white and obsidian, alternating. Ink on white is obsidian, not walnut. One sharp accent: champagne on dark, brass on light. Never pure black or white.
+The word "travertine" in older comments means today's cold white.
 
-Tested contrast (WCAG 2), measured on frost-200, the darkest white: ink 17.3, muted 6.7, brass 5.5; ivory on navy-900 14.3, muted ivory on navy-900 8.0, champagne on navy-900 10.1, ivory on obsidian 16.9, muted ivory on obsidian 9.5, muted ivory on sea 7.7, champagne on obsidian 11.9, obsidian on champagne 12.5.
+### Semantic tokens: use these in components
+A section sets `data-tone="light"` or `data-tone="dark"` and everything follows. Never write a literal colour in a component.
 
-Text over film and photographs is measured against the painted pixels behind it, not a token. Transparent tints use `color-mix(in oklab, …)`: relative `oklch(from …)` loses the hue of near-neutral colors in Chrome.
+| Token | On dark | On light |
+| --- | --- | --- |
+| `--surface` | blue | `frost-100` |
+| `--ink` | ivory | blue |
+| `--ink-muted` | ivory-muted | `oklch(0.45 0.035 255)` |
+| `--accent` | champagne-300 | brass-600 |
+| `--line` / `--line-strong` | ivory 14% / 32% | blue 14% / 32% |
+| `--focus` | champagne-300 | brass-600 |
+| `--action` / `-ink` / `-hover` | champagne-300 / blue / champagne-200 | blue / frost-50 / obsidian-700 |
+| `--glass`, `-dense`, `-line`, `-sheen`, `-shadow` | blue glass | white glass |
 
-Rhythm: film → **travertine** → **obsidian** deck → **travertine ⇄ obsidian** (visitor decides) → **travertine** pointer to `/faq` → **obsidian** curtain. `/faq`: **travertine** questions → **obsidian** curtain.
+So the solid button is **gold on blue** and **blue on white**.
 
-Home rhythm (2026-12-22): film → **cold white** story → **navy** residences → **cold white** amenities → dusk picture (`Vista`) → shore, day ⇄ night → **cold white** questions → curtain. First what is for sale, then where it stands. The last two chapters (questions, curtain) are still open: the client wants to look at them again. (The home contact chapter and its wave were removed 2026-12-22; contact lives on `/contact`.) The navy is a lighter step of the opening veil's night, so the blue reads as blue. Seams are never flat: the residences chapter rises into the story as a page-wide arch with the tower standing across it. The story and the residences teaser are exactly as tall as their pictures, which bleed to the page edge on desktop, as in the galleries. Pictures change sides down the page: story left, residences right, amenities left (`side` on `Gallery`).
+### Exceptions, on purpose
+- `--plan-*` (paper, slab, wall, line, fine, glass, sea, pool, lamp): the blueprint's inks, nowhere else.
+- Form error: `oklch(0.52 0.16 38)` border, `oklch(0.48 0.15 38)` text (`contact.css`). No token yet.
+- The day/night switch draws a small sky with its own gradient, and the night ground has a warm lamp glow.
+- Scrims over photographs: the blue with alpha, `oklch(0.172 0.045 259 / 0.x)`.
+- Browser bar and manifest: `themeColor` `#040f23` (the blue in hex).
+
+### Contrast (WCAG 2)
+On `frost-200`: ink 17.3, muted 6.7, brass 5.5. On blue: ivory 16.7, muted 9.4, faint 7.6, champagne 11.8. Text over film or photographs is measured against the painted pixels, not a token. Transparent tints use `color-mix(in oklab, …)`: relative `oklch(from …)` loses the hue of near-neutrals in Chrome.
+
+---
 
 ## 4. Type
 
-| Role | Face | Use |
+| Role | Face | Notes |
 | --- | --- | --- |
-| Display | Cormorant Garamond, 300–500, roman + italic. Kept thin on purpose: Source Serif 4 was tried and dropped as too heavy (2026-12-18) | Headlines, level numeral, residence codes |
-| Text / UI | Montserrat, 400–600 | Body, buttons, labels |
-| Telemetry | Montserrat, tabular numerals | Altitude, bearing, area, dimensions, coordinates |
-| Figures | Montserrat everywhere (digits, %, °), via a ranged face at 90% ahead of the serif in `app/layout.tsx` | Every number, including those inside serif headings |
+| Display | **Cormorant Garamond**, roman + italic | Kept thin. All `h1`–`h3` are **uppercase** by default (`base.css`) |
+| Text / UI | **Montserrat** | Body, buttons, labels, telemetry |
+| Figures | **Montserrat** everywhere | `app/fonts/montserrat-latin.woff2`, ranged to `%`, `0–9`, `°`, `size-adjust: 90%`, first in the display stack, so numbers inside serif headings match |
 
-Fluid scale with `clamp()`: `hero` 3.45→10.75rem (18.4vw on a phone), `display` 2.95→8rem, `title` 2.15→3.9rem, `lead` 0.9375→1.0625rem, `body` 0.875rem, `label` and `data` 0.75rem (descriptions and info kept small on purpose, 2026-12-21; form inputs stay at 16px or more). Display leading 0.88–0.95, tracking −0.02em. Lining numerals on the display face. `text-wrap: balance` on headings. The hero's second line is indented 0.74em so the tail of the *p* clears the *h* below it.
+Loaded with `next/font` in `app/layout.tsx`. Variables: `--face-display`, `--face-text`, `--face-data` (Tailwind: `font-display`, `font-sans`, `font-mono`).
+
+### The section heading (one for every chapter)
+Copy this exactly for a new chapter title:
+
+```css
+.x-title {
+  font-family: var(--face-display);
+  font-size: var(--type-heading);      /* clamp(1.5rem, 6.4vw, 2.25rem); ≥64rem: min(3.1vw, 3.25rem) */
+  font-weight: var(--weight-heading);  /* 300 */
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.x-title em { font-weight: var(--weight-heading); color: var(--accent); }
+```
+
+A heading is **two short halves**: roman, then `<em>` italic. "Choose a floor, *then the view.*" · "Everything, *under one roof.*" · "Drive in, *ride up.*" The accent colour on the `em` is used on teaser, gallery, inclusions, homes, shore and day headings; contact and FAQ headings leave it in ink.
+
+### Other sizes
+
+| Use | Value |
+| --- | --- |
+| Hero title (`.hero-title`) | `clamp(1.75rem, 0.9rem + 2.7vw, 3.5rem)`, 400, line 1.08, tracking 0.01em, centred, one line; upright phones `clamp(1.125rem, 5.4vw, 2.25rem)` |
+| Story title | `clamp(2.5rem, 1.6rem + 2.9vw, 4.75rem)`, 300, line 0.9 |
+| Lead | `--type-lead` `clamp(0.9375rem, 0.9rem + 0.18vw, 1.0625rem)`, line 1.55 |
+| Body | `--type-body` 0.875rem, line 1.6–1.65. Small on purpose |
+| Label / data | 0.75rem. Data tracking 0.08em, tabular |
+| Eyebrow | 0.75rem, uppercase, tracking 0.18em, `--accent` |
+| Nav links | 0.6875rem uppercase, tracking 0.22em |
+| Form inputs | display face 1.25–1.625rem, never under 16px |
+
+Also defined: `--type-hero`, `--type-display`, `--type-title` (Tailwind `text-hero/display/title`), for large moments.
+
+---
 
 ## 5. Space, shape, depth
 
-- Gutter `clamp(1.25rem, 3.2vw, 3.5rem)`. Section spacing varies by chapter; no shared vertical rhythm.
-- Radius by role: panels 3px (cut stone), pills full, phone sheet 28px top corners. Hairlines 1px.
-- Layers: canvas 0 · watermark 1 · media 2 · copy 3 · stage 10 · nav 40 · sheet 60 · veil 80 · cursor 90 · grain 95.
-- Grain: one fixed 2–3% alpha noise tile, no blend mode (cheap to scroll).
+- **Gutter** `--gutter: clamp(1.25rem, 3.2vw, 3.5rem)`. All copy aligns on it.
+- **Phone section padding** about `clamp(3.5rem, 10vw, 5rem)` top and bottom.
+- **Radius** by role: `--radius-stone` 3px (panels, photos in a frame), `--radius-pill` (buttons, chips), `--radius-sheet` 28px (phone sheet top).
+- **Hairlines** 1px, `--line`.
+- **Layers:** media 0 · chapters after a hero 1 · copy 2–3 · `--z-nav` 50 · `--z-sheet` 60 · `--z-veil` 80 · `--z-cursor` 90 · `--z-grain` 95.
+- **Grain:** one fixed SVG noise tile at 2.6% (`.grain`), no blend mode.
+- **Seam:** `--seam-wave` adds room at the foot of the shore chapter.
+- There is no custom cursor. Hover feedback lives on the element.
 
-## 6. Layout
+---
 
+## 6. Layout and section sizes
+
+| Section | From 64rem up | Phone |
+| --- | --- | --- |
+| Hero (every page) | exactly `100svh`, no `min-height`, at any window size or zoom | exactly `100svh` |
+| Every other chapter | `--chapter-h: clamp(34rem, 72svh, 48rem)` (648px at 1440×900) | follows its content |
+| Still pictures (`Vista`, afternoon spa) | as the row above | `--still-h`: `60svh`, the picture itself still fixed to the whole screen |
+| Altitude deck `#tower` | `max(100svh, 36rem)` | same |
+| Contact form, contact info, home sizes, questions pointer | follows its content (form: at least `--chapter-h`) | follows its content |
+
+New chapters use `var(--chapter-h)`, never their own height. On the home page the story's picture and frieze make one `--chapter-h` together.
+
+**Breakpoints:** 40rem (phone), 48rem (lists gain columns), **64rem** (desktop composition), 72rem (deck gains rail and side panel), 75rem (nav links replace the menu button). Shapes matter too: `orientation: portrait`, `min-aspect-ratio: 5/4` and `3/2` pick film crops.
+
+**Composition patterns in use**
+- **Bleed gallery:** picture full height to the page edge, words beside it. Width `clamp(26rem, 62svh, 44vw)`. The picture changes sides down the page: story left, residences right, amenities left.
+- **Overlap:** a large picture with a smaller near one lapping it (`/amenities`).
+- **Held picture:** fixed to the screen while chapters slide over it (`Vista`, afternoon spa).
+- **Two even columns** of small drawn marks + one sentence (`Inclusions`).
+- Alignment is left on the gutter; the curtain and hero titles are the only centred compositions.
+
+---
+
+## 7. Components to reuse
+
+| Need | Use | Notes |
+| --- | --- | --- |
+| Page opening | `Hero` | §8. Never invent another |
+| Page close | `Curtain` | "The Ionis Grand · Vlora Waterfront · Ionian Sea", light tone, last child of `main` |
+| First-visit reset | `Fresh` | Wrap every page. Next (`cacheComponents`) keeps left pages alive; this remounts them |
+| Heading with line reveal | `MaskedHeading` (`id`, `start`, `as`) | Default `start="top 80%"`; chapters use `85–90%` |
+| Wordless full-bleed picture | `Vista` | `src`, `alt`, `sizes`, `position`, `wide`, `original`, `className="vista-band"` (low band on wide screens). Always fixed to the screen, phones included: it never moves with the scroll (client, 2026-12-22) |
+| Picture loop + written list | `Gallery` | `id`, `eyebrow`, `title`, `lead`, `tone`, `side`, `shots` (`lib/gallery.ts`), `more` |
+| Primary button | `.pill .pill-solid` inside `Magnetic pull={0.25}` | min height 44px, press scale 0.97, arrow `ArrowRight size={15} strokeWidth={1.75}` |
+| Secondary button | `.pill .pill-glass .glass` | |
+| Round icon button | `.icon-button` | 44 × 44px |
+| Text link | accent, 0.8125rem, 600, arrow slides 3px on hover (`.gallery-more`, `.home-link`) | |
+| Panel over moving content | `.glass` (+ `.glass-dense`) with `backdrop-blur-xl` | |
+| Telemetry text | `.data` | |
+| Rolling numbers | `Reel` | |
+| Availability | `StatusMark` | |
+| Logo | `Monogram` (`weight={5}` at small sizes) | |
+| Floor link into the deck | `LevelLink` / `visitLevel()` (`lib/deck.ts`) | |
+| Contact rows | `ContactChannels` with `contactChannels()`; `LocalTime` | |
+| Dialogs, tabs, accordion, drawer | **Base UI** (`@base-ui/react`) | |
+| Icons | Lucide, thin (1.25–1.75) | No emoji. Feature lists use `InclusionMark` drawings |
+
+`Strip` (home frieze: 29 Stories · Vlora Marina · Private Waterfront · Branded Residences) loops on its own clock (9s per copy), not on scroll.
+
+---
+
+## 8. Adding a new page
+
+**Skeleton** (`app/<name>/page.tsx`):
+
+```tsx
+export const metadata: Metadata = {
+  title: "Short name",            // suffix "| The Ionis Grand" is added
+  description: "One plain sentence with real facts.",
+  alternates: { canonical: "/name" },
+};
+
+export default function Page() {
+  return (
+    <Fresh>
+      <main id="content">
+        <Hero
+          id="name-top"
+          eyebrow="What the page is"
+          title={<>{"First half "}<em>second half</em></>}
+          photo={{ src: "/images/renders/….webp", alt: "What is really in it", position: "50% 50%" }}
+        />
+        {/* chapters */}
+        <Curtain />
+      </main>
+    </Fresh>
+  );
+}
 ```
-1  HERO          2  STORY                    3A ELEVATION
-┌────────────┐   ┌──────────────────────┐   ┌────────────────────────────┐
-│ ◎ IONIS  ⬭ │   │ ████████  Every floor│   │ Choose    28┆drawn┆ ┌─────┐ │
-│            │   │ ████████  is a       │   │ altitude  25┆     ┆ │  22 │ │
-│   (film)   │   │ ██lobby█  horizon    │   │ ━━━━━━━━━22●██████━━│74.8m│ │
-│            │   │ ██████┌──────┐  text │   │           15│█built█ │ HUD │ │
-│ Sculpted by│   │ ██████│entry │       │   │ zones     05│███████ │enter│ │
-│ Light & Sea│   │       └──────┘       │   │ zones     01│████████└─────┘ │
-└────────────┘   └──────────────────────┘   └────────────────────────────┘
-3B FLOORPLATE                 4  DAY ⇄ NIGHT            5  CURTAIN
-┌──────────────────────────┐  ┌──────────┬─────────┐   ┌──────────────┐
-│←     ┌──┬──┬──┬──┐ ┌────┐│  │ pool ████│ heading │   │  THE IONIS   │
-│ 22   │A │B │C │D │ │ 22A││  │ █████████├─────────┤   │    GRAND     │
-│ up   └╮╭┴╮╭┴╮╭┴╮╭┘ │    ││  │ ███████( dial )████│   │  ──────────  │
-│ down  A  B  C  D   └────┘│  │ █████████│promenade│   │   ⬭ access   │
-│      [A][B][C][D] [+ − ⛶]│  └──────────┤ ████████│   │              │
-└──────────────────────────┘             └─────────┘   └──────────────┘
+
+**Every chapter:**
+
+```tsx
+<section id="…" data-chapter data-tone="light" aria-labelledby="…-title">
 ```
 
-- **Deck, stage A.** The rail is the tower's own left edge. Zones are stacked bottom left. The level numeral lives in the HUD, next to the button it leads to. This layout starts at 72rem; below it the phone layout holds, with more air.
-- **Deck, stage B.** The sheet is nearly full-bleed. Readings left, compass rose top right, dossier right, residence pills and zoom bottom center.
-- **Day ⇄ night.** (Redrawn 2026-12-18.) Editorial head: eyebrow and heading left, copy and switch right. Below, the pool plate (8 columns) and the promenade plate (4 columns) stand close together, the promenade a step lower (client, 2026-12-22); each has a hairline caption with an italic index (01, 02). The switch is a small sky on a rail: an orb that turns from sun to moon while the sky deepens and its stars come out, riding the same value as the change. Night closes over the whole chapter in nine horizontal louvres, top to bottom, each a beat behind the last (1.7s, `duskfall`), with the night photograph settling from 106% scale. Text on both grounds (`[data-ink]`) turns only once its louvre reaches it. A glass clock on the pool plate counts 12:00 → 00:00 with the louvres. Reduced motion: a plain crossfade. The circle from the pill was dropped (disliked).
-- **Questions pointer (home).** One travertine band before the curtain: "More questions *about the tower?*" left, one line and a solid "Read the answers" pill to `/faq` right; stacked on phones.
-- **Questions page (`/faq`).** Its own route, so the home page stays about the tower. Title is the page's h1; the curtain closes it as on home. The nav re-reads chapters on every route change and ignores pages Next keeps hidden in the DOM; on `/faq` the mark leads home and Explore Tower to `/#tower`.
-- **Questions.** About one screen tall. Three topics (The building, Residences, Buying) in a segmented control whose fill slides by `layoutId` (`tactile`); only the active topic's two or three questions show, the first one open. Desktop: title, topics and a "Not answered here?" link to the access form on the left (5fr), questions on the right (7fr) with a fixed minimum height so switching topics never moves the page. Phone: stacked in that order. Base UI Tabs + Accordion. The answer panel animates `height` from `--accordion-panel-height` (420ms, `silkExit`): a deliberate exception to the transform/opacity rule, requested by the client. Reduced motion: instant. Every number is read from `lib/building.ts`; prices, dates and legal terms are not stated.
-- **Nav.** Lists pages only (Residences, Contact, Questions), never chapters of the home page; the mark leads home. Hides going down, returns going up. On light chapters it carries a blurred travertine ground so it never sits raw on a photograph. The coordinate tag also shows the time in Vlora.
+`data-chapter` and `data-tone` are how the nav takes its colour. Without them the bar is painted wrong. `data-nav="away"` hides the bar over a full-screen instrument.
 
-Alignment: copy is left-aligned on the gutter; the curtain is the only centered composition.
+**Hero rules**
+- The only `h1` of the page lives in the hero; chapters use `h2`.
+- One photograph per page, chosen for what the page is about. Passing `photo` means the home film is never downloaded.
+- Do not change the title's weight, size or centring per page. If the title is unreadable, deepen only that page's `.hero-light` (see `/residences`, `/contact`, `/amenities`).
+- Portrait sources: set `position` so the subject survives the desktop crop.
+- A loop of its own may lie over the photograph through `film`.
+- Everything after the hero slides up over it (`.hero ~ *`).
 
-**Phone (390):** recomposed, not shrunk. Deck fits `100svh`: title + zone pills, tower, HUD bar, altimeter scrubber, CTA, with every control in the lower third. The blueprint uses the tall canvas for the view cone, and choosing a residence flies the camera to it. The dossier is a bottom sheet. Floor up/down sits in the HUD bar. Day/night is a full-height swipe track. Checked down to 320px and with the browser's text size doubled.
+**Styles:** one file `styles/<name>.css`, imported in `app/globals.css`. Semantic tokens only.
 
-## 7. The deck
+**Wire it up**
+1. `ENTRIES` in `components/ui/site-index.tsx` (label only) for the nav. Pages only, never home chapters.
+2. `routes` in `src/lib/site-config.ts` for the sitemap.
+3. `app/llms.txt/route.ts` if AI search should know it.
+4. Copy data in `lib/<name>.ts` when it is a list.
 
-The deck lives on its own page, `/residences` (intro screen, deck, curtain). The home page keeps only a pointer to it: `ResidencesTeaser`, the lit facade beside "Choose a floor, then the view." and one button. The bar has no Home button on any page (removed 2026-12-22): the wordmark leads home.
+**Before "done":** check 1440×900 and 390×844, console clean, no horizontal scroll, reduced motion usable, keyboard path (`CLAUDE.md` §5). `npm run typecheck` and `npm run lint`.
 
-The intro (2026-12-22; the list of zones repeated the deck) says "The home you want, we have it." (client wording, 2026-12-22) over three sizes of home: area, name, levels. Areas are measured from `lib/plan/`. Choosing one sends the tower to a floor that has it (`visitLevel` in `lib/deck.ts`). Floor plans were tried here and dropped as too busy (client): keep it to words and figures.
+---
 
-### Numbers that are computed, not typed
-- Altitude = level × 3.4 m (Level 22 = 74.8 m).
-- Horizon distance = 3.57 × √altitude km (Level 22 = 30.9 km).
-- Interior and terrace areas are measured from the drawn plan geometry.
+## 9. Pages as built
+
+**Nav (all pages):** Residences · Amenities · Contact · Questions. Wordmark leads home (on home: back to top). No Home button. Below 75rem a "Menu" button opens a full-screen centered menu: monogram (link home), Home and the pages in the display face, Call and WhatsApp, then the closing signature of the home page (THE IONIS GRAND, gold horizon, place). No numbers, notes or eyebrow labels (client, 2026-12-22). The bar is clear at the top, turns to frosted glass in the chapter's tone after 50px, hides going down, returns going up. A 1px gold scroll line sits on the right.
+
+### `/` Home
+| # | Chapter | Component | Tone | What it is |
+| --- | --- | --- | --- | --- |
+| 1 | Hero | `Hero` + `HeroFilm` | dark | Film over `pool-day`. "Sculpted by *Light & Sea*" |
+| 2 | Story | `Story` + `Strip` | light | `tower-family` left, "Every floor *is a horizon*", gold frieze below |
+| 3 | Residences pointer | `ResidencesTeaser` | dark | "Choose a floor, *then the view.*", three facts, `tower-garden` right |
+| 4 | Amenities | `Gallery` | light | Five renders looping, picture left, link "Spend a day here" |
+| 5 | Vista | `Vista` | — | `shore-dusk`, two crops, fixed |
+| 6 | Shore | `World` | light ⇄ dark | "The same shore, *twelve hours apart.*", day/night switch |
+| 7 | Questions pointer | `FaqTeaser` | light | "Read the answers" |
+| 8 | Curtain | `Curtain` | light | |
+
+Order of thought: first what is for sale, then where it stands. The client still wants another look at the last two chapters.
+
+**Shore (day ⇄ night).** Pool plate (8 columns) and promenade plate (4, a step lower). The switch is a small sky: a sun orb that turns into a moon as the sky deepens. Night closes over the chapter in **nine horizontal louvres**, top to bottom (1.7s, `duskfall`), the night photograph settling from 106%. Text (`[data-ink]`) turns only once its louvre reaches it. A clock on the pool plate counts 12:00 → 00:00. Reduced motion: a plain crossfade.
+
+### `/residences`
+| # | Chapter | Component | Tone |
+| --- | --- | --- | --- |
+| 1 | Hero "29 stories. *Pick yours.*" + climbing film | `Hero`, `ResidencesClimb` | dark |
+| 2 | "The home you want, *we have it.*" three sizes with area and levels; each opens its floor | `ResidencesIntro` | light |
+| 3 | Elevation and blueprint deck (§10) | `Deck` | dark |
+| 4 | "What comes *with every residence.*" ten items | `Inclusions` | light |
+| 5 | Roof terrace (`terrace-day`, served `original`) | `Vista` | — |
+| 6 | "Rooms that *face the water.*" interiors | `Gallery` | dark |
+| 7 | Curtain | | light |
+
+Floor plans in the intro were tried and dropped as too busy: words and figures only.
+
+### `/amenities` — "One day at *The Ionis Grand*"
+Approved 2026-12-22. The building told as one day; white until noon, the spa as the hinge, blue for the evening, white again.
+
+| Chapter | Tone | Composition from 64rem |
+| --- | --- | --- |
+| Hero, `pool-sunset` with moving water (`PoolWater`) | dark | own framing on wide and upright screens (§12) |
+| Arrival "Drive in, *ride up.*" | light | parking bleeds left, lifts overlap its corner |
+| Morning "Run beside *the water.*" | light | gym bleeds right, yacht view a low strip to the left edge |
+| Noon "Lunch, *then the roof.*" | light | restaurant hangs from the top, roof lounge stands on the bottom |
+| Afternoon "Four levels down, *still water.*" | dark | spa on the right two thirds, held still, sinking into the blue. Phone: `--still-h`, words at its head, clear of the guest |
+| Evening "The pool *after dark.*" | dark | champagne cabana bleeds right, lit water overlaps lower left |
+| Directory "Everything here, *and where.*" | light | lobby board of eleven lines + "Arrange a viewing". Phone: name and place only |
+| `Vista` `pool-deck-wide`, `Curtain` | | |
+
+`pool-deck-wide` is `4.png` + `4.1.png`, two halves of one render, joined 829px apart (3830 × 2896).
+
+### `/contact`
+1. Hero "Request a *private viewing*", `arrival` (position `85% 8%`; lighter foot so the guest is seen).
+2. `contact-sheet` (light): reception `lobby` render left (5fr), "Tell us what you *have in mind.*" + form right (6fr).
+3. `Vista` `bar-host`, `vista-band`: a low band (60svh) on wide screens; `--still-h` on phones, on the two people at the bar.
+4. `contact-info` (dark): "Talk to the *residence team.*", Email, Phone, WhatsApp, Instagram rows with a gold hairline on hover; sales gallery address and Vlora time.
+5. Curtain.
+
+### `/faq`
+1. Hero "Before *you ask*", `vlora-night`.
+2. `Faq` (light): `roof-lounge` picture, three topics (The building, Residences, Buying) in a segmented control whose fill slides by `layoutId`, accordion with the first question open, "Not answered here?" → `/contact`. Numbers come from `lib/building.ts`; no prices, dates or legal terms.
+3. Curtain.
+
+---
+
+## 10. The deck
+
+**Stage A, elevation.** One flat blue, no grid, no ground line; the tower's reflection below its foot. Left: the heading "Choose your *altitude*", one sentence of help, four zone pills with what is there. The rail is a quiet scale; its marker is a gold plate with the floor number and a short lead to that floor, so no line crosses the stage. A glass card: level, zone, **Height, View, Homes**, then "Enter Floorplate". The full layout starts at 72rem.
+
+**Stage B, blueprint.** The slice opens into a nearly full-bleed plan. Level and facts top left, compass rose, dossier right, residence pills and zoom at the bottom.
+
+**Dossier.** Status, typology, floor, altitude, view dial, interior/terrace bar labelled "Illustrative Layout". Available: "Request Private Dossier" → `/contact?residence=22A`, which pre-fills the form message. Not available: "See 23A, available" (nearest floor, same position).
+
+**Phone.** Recomposed: tower, a **horizontal level wheel** (native scroll-snap, 48px per floor, a haptic tick where supported), a one-line glass HUD, the button. Controls stay in the lower third. The dossier is a bottom sheet (Base UI Drawer).
+
+**Controls.** Rail (drag, click, arrows, PageUp/Down, Home/End), tower (hover previews, click sets, drag; a finger only taps so it can scroll), zone pills, floor steppers, wheel. Blueprint: buttons, pinch, drag when zoomed, `+` `−` `0` and arrows.
+
+### Numbers computed, not typed
+- Altitude = level × 3.4 m (22 → 74.8 m).
+- Horizon = 3.57 × √altitude km (22 → 30.9 km).
+- Areas are measured from the plan geometry (`lib/plan/`).
 
 ### Zones
-| Levels | Zone | Massing in the elevation |
+| Levels | Zone | Pill lands on |
 | --- | --- | --- |
-| 01–02 | Grand Lobby & Podium | Double-height glass lobby |
-| 03–08 | The Ionis Hotel Suites | Curved balcony storeys |
-| 09–26 | Private Branded Residences | Curved balcony storeys |
-| 27–28 | Sky Penthouse Collection | Glazed penthouse under the wave-shaped crown |
+| 01–02 | Grand Lobby & Podium | 1 |
+| 03–08 | The Ionis Hotel Suites | 6 |
+| 09–26 | Private Branded Residences | 18 |
+| 27–28 | Sky Penthouse Collection | 28 |
 
-### Elevation asset
-Source: `public/images/elevation/tower-facade.png`, a frontal night render. Its balcony slabs repeat on a 58.4 px pitch; the lobby is levels 01–02 and the crown is level 28. `scripts/build-elevation.mjs` (`npm run media`) measures that pitch, keys out the background and places the tower at 60 units per floor in a 732 × 1800 frame, in three lightings: `facade-dim.webp` (lights off, above the slice), `facade-night.webp` (as rendered, the floors reached) and `facade-lit.webp` (every room lit, the floor at the slice). The gold slice, rail ticks, zone extents and hit areas share that coordinate system, so alignment holds at every size.
+The deck opens on level 22.
 
-### Plates
-Four drawings in `lib/plan/`: residences, hotel, penthouse, podium. Interior / terrace in m², measured from the geometry:
-
+### Plates: interior / terrace, m²
 | Plate | A | B | C | D |
 | --- | --- | --- | --- | --- |
 | Hotel 03–08 | 103 / 47 | 81 / 20 | 81 / 20 | 103 / 47 |
 | Residences 09–26 | 179 / 53 | 81 / 22 | 81 / 23 | 179 / 54 |
-| Penthouses 27–28 | 205 / 125 | 205 / 125 | none | none |
+| Penthouses 27–28 | 205 / 125 | 205 / 125 | — | — |
 
-The podium has no residences and says so.
-
-### Controls (every drag has a tap and a key equivalent)
-Rail slider (drag, click, arrows, PageUp/Down, Home/End), tower (hover to preview, click to set), zone pills, floor steppers, phone scrubber (native scroll-snap). Blueprint: buttons, pinch, drag when zoomed, `+` `−` `0` and arrows when focused.
-
-### Residence states (never color alone)
+### Availability (never colour alone)
 | State | Mark | Plan fill |
 | --- | --- | --- |
-| Available | ring with center dot | faint champagne |
+| Available | ring with centre dot | faint champagne |
 | Reserved | half disc | diagonal hatch |
 | Sold | crossed ring | dimmed, cross hatch |
 
-## 8. Motion spec
+### Elevation asset
+`public/images/elevation/tower-facade.png`, a frontal night render. `npm run media` (`scripts/build-elevation.mjs`) measures the 58.4px slab pitch, keys out the background and builds a 732 × 1800 frame at 60 units per floor, in `facade-dim`, `facade-night`, `facade-lit`. Slice, rail ticks and hit areas share that coordinate system.
 
-### Tokens (`lib/motion.ts`)
-| Name | Curve | Job |
+---
+
+## 11. Motion
+
+One clock: GSAP's ticker drives Lenis (`lerp 0.095`, `wheelMultiplier 0.95`), Lenis drives ScrollTrigger. GSAP and plugins are registered once in `lib/gsap.ts` (`useGSAP`, `ScrollTrigger`, `SplitText`, `CustomEase`); defaults: `architecturalReveal`, 1.1s. React side: `LazyMotion` (strict, use `m.*` from `motion/react-m`), `MotionConfig reducedMotion="user"`.
+
+### Eases (`lib/motion.ts`, mirrored as CSS `--ease-*`)
+| Name | Bezier | CSS | Job |
+| --- | --- | --- | --- |
+| `architecturalReveal` | `0.16, 1, 0.3, 1` | `--ease-reveal` | entrances, line reveals, image masks |
+| `curtainLift` | `0.77, 0, 0.175, 1` | `--ease-curtain` | on-screen moves, veil |
+| `duskfall` | `0.45, 0.02, 0.3, 1` | `--ease-dusk` | day ⇄ night, picture dissolves |
+| `silkExit` | `0.32, 0.72, 0, 1` | `--ease-silk` | sheets, panels, exits |
+| `touch` | `0.23, 1, 0.32, 1` | `--ease-touch` | hover, press |
+
+### Durations
+press 0.14 · hover 0.22 · panel 0.42 · panel exit 0.3 · day/night 1.7 · reveal 1.1 · gallery shot 2.5 (CSS: dissolve 0.9, settle 1.8). Exits about 70% of entrances. `scrub` 0.8.
+
+### Springs
+| Name | stiffness / damping / mass | Job |
 | --- | --- | --- |
-| `architecturalReveal` | `0.16, 1, 0.3, 1` | Entrances, line reveals, image masks |
-| `curtainLift` | `0.77, 0, 0.175, 1` | On-screen moves: the veil |
-| `duskfall` | `0.45, 0.02, 0.3, 1` | Day ⇄ night. A circle's area grows with the square of its radius, so it needs a softer middle |
-| `silkExit` | `0.32, 0.72, 0, 1` | Sheets, panels, exits |
-| `touch` | `0.23, 1, 0.32, 1` | Hover and press feedback |
+| `glide` | 170 / 26 / 0.9 | slice, numerals (default `MotionConfig`) |
+| `step` | 420 / 42 / 0.9 | keyboard steps |
+| `catch` | 900 / 60 / 0.9 | closing the gap to a grabbing pointer |
+| `morph` | 78 / 18 | slice → blueprint |
+| `fold` | 150 / 25 | blueprint → slice |
+| `camera` | 170 / 26 | blueprint pan and zoom |
+| `tactile` | 420 / 32 | pills, knobs, magnetic buttons |
 
-| Spring | Values | Job |
-| --- | --- | --- |
-| `glide` | 170 / 26 / 0.9 | Gold slice, sea, numerals. Critically damped: an instrument does not bounce |
-| `step` | 420 / 42 / 0.9 | Keyboard steps, settling sooner than pointer moves |
-| `catch` | 900 / 60 / 0.9 | Closing the gap to a pointer that has just grabbed the slice |
-| `morph` | 78 / 18 | Slice → blueprint. The one move allowed to take its time |
-| `fold` | 150 / 25 | Blueprint → slice. Leaving is quicker than arriving |
-| `camera` | 170 / 26 | Blueprint pan and zoom |
-| `tactile` | 420 / 32 | Pills, knobs, magnetic buttons |
+### The patterns, ready to reuse
+| Moment | Motion |
+| --- | --- |
+| Heading | `MaskedHeading`: lines rise from `yPercent 118`, stagger 0.11, once |
+| Picture opening | `clip-path: inset(100% 0 0 0) → inset(0)`, 1.45s, image settles 1.12–1.16 → 1 over 1.8s, `start: "top 72–78%"`, once |
+| Second picture | same, 0.18s behind |
+| Overlapping picture | drifts `y 36 → -36`, scrubbed |
+| Parallax in a frame | `yPercent` 3–7, `ease: "none"`, `scrub` |
+| Drawn marks | wipe up from the ground, once |
+| Gallery | new image dissolves over the old, scale 1.05 → 1; active list row gets a gold rule; pause button (WCAG 2.2.2) |
+| Curtain | gold horizon draws `scaleX 0 → 1`, 1.6s |
+| Button | `Magnetic` follows the mouse; press 0.97; arrow nudges 2–3px |
+| Text link / row | arrow slides 3px; a gold hairline draws under rows (520ms) |
+| Menu index | `clip-path` wipes down 620ms; monogram settles in, links rise 14px, staggered 55ms |
+| Nav | 300ms slide, `silkExit` |
 
-Durations: press 140ms, hover 220ms, panel 420ms, reveal 900–1200ms, light change 900ms. Exits run at about 70% of their entrance. Scroll-scrubbed tweens use no ease of their own because the visitor's scroll is the curve (`scrub: 0.8`).
+Body copy, list rows and form fields do not move.
 
 ### Opening (about 2.2s, once)
-Drawing is CSS, so it starts with the first paint. Scripts only part the curtain, and the time they take to arrive is taken off the wait, not added to it.
+The entrance is CSS so it starts with first paint; scripts only part the curtain.
 
-| Element | Role | Starts | Motion |
-| --- | --- | --- | --- |
-| Monogram arcs, then counters | Lead | 0ms | Stroke draws |
-| Gold light-line | Lead | 250ms | Rises both ways from the mark |
-| Curtain halves | Lead | 1180ms | `clip-path` opens from the line, 1050ms |
-| Mark | Support | 1180ms | Fades, 200ms |
-| Gold line | Support | 1260ms | Settles into the hero's scroll beam |
-| Film | Support | 1180ms | Scale 1.12 → 1, 1600ms |
-| Headline lines | Lead | 1480ms, +120 | Masked rise, 1150ms |
-| Support line | Decoration | 1930ms | Fade |
+| Element | Starts | Motion |
+| --- | --- | --- |
+| Monogram settles in, then its dots | 0ms | scale 0.9 → 1 and fade |
+| Gold light-line | 250ms | rises |
+| Curtain halves | 1180ms | `clip-path` opens from the line, 1.05s |
+| Mark fades | 1180ms | 200ms |
+| Line settles into the hero's beam | ~1260ms | |
+| Film | 1180ms | scale 1.12 → 1, 1.6s |
+| Headline lines | 0.3s after the parting | masked rise 1.15s, stagger 0.12 |
 
-Scroll unlocks 0.42s into the parting. The headline is already painted under the closed curtain, so the page's largest text does not wait for scripts. If they come later than 5.5s, CSS has cleared the veil and nothing replays.
+Scroll unlocks 0.42s into the parting. If scripts are later than 5.5s, CSS has already cleared the veil and nothing replays (`lib/opening.ts`).
 
-### Scroll beats
-| Beat | Motion |
-| --- | --- |
-| Hero leaves | Film scales to 1.08 and sinks 12%, headline rises faster |
-| Watermark | `IONIS` glides right to left |
-| Lobby | `clip-path` opens upward, image settles 1.12 → 1 |
-| Entrance frame | Travels faster than the lobby (foreground) |
-| Manifesto | Masked lines, 110ms apart |
-| Strip | Moves with scroll velocity, rests when the page rests |
-| Deck enters | Slice ascends 01 → 22 once. Touching any control takes over immediately |
-| Curtain | Wordmark rises out from under the previous chapter |
-
-### Deck
-| Event | Lead | Support | Static |
-| --- | --- | --- | --- |
-| Change level | Slice (`glide`) | Sea, built/drawn edge, lit windows, numerals: same motion value, so they cannot drift apart | HUD layout |
-| Enter floorplate | Slice opens into the sheet: one progress value clips the drawing and carries its four hairlines, so the frame stays 1px at every size | Tower falls away 300ms; cone opens last | Controls fade in place |
-| Change floor in plan | New level's labels and states, in the direction of travel | Horizon figure | The plate, if the typology is the same |
-| Select residence | Perimeter lights, cone swings (`camera`) | Compass needle, pill indicator (`layoutId`) | Other units dim |
-| Dossier | Panel 420ms; leaves the way it came | None: contents arrive with the panel | |
-
-### What does not move
-Body copy, HUD rows, menu-like lists, form fields. Keyboard steps on the rail settle faster than drags.
-
-### Interruption
-One motion value per physical quantity. Every spring retargets from its current position and speed. Drag is 1:1; physics starts on release. Quick repeated steps count from where the slice is heading, not from where it is. A second tap on the light switch turns the light back from its current edge. Escape closes exactly one layer at a time. A residence lights only for a mouse that moved, not for a sheet that slid under a resting one.
+### Hard rules
+- Animate only `transform`, `opacity`, `filter`, `clip-path`. One exception, asked by the client: the FAQ answer animates `height` (420ms).
+- No `linear` or default `ease` (only scrubbed tweens and the endless strip).
+- Hidden starting states depend on `.js`, with a 6s CSS failsafe.
+- One motion value per physical quantity; everything retargets from where it is. Escape closes one layer at a time.
+- Page changes start at the hero, Back and Forward too (boot script + `TopOnNavigate`). No restored scroll, no jump to a `#anchor` from the address.
 
 ### Reduced motion
-No Lenis, no film, no scrub, no veil. Level changes apply at once, day/night cross-fades in 200ms. Everything stays reachable.
+No Lenis, no films (not even downloaded), no scrub, no veil, no line reveals. Pictures stand open. Day/night crossfades in 0.3s. Everything stays reachable.
 
-## 9. Media
+---
 
-- Originals in `public/images` and `public/video` are never edited.
-- No cropped copies. `.crop` and `.plate` in CSS window the originals so the neighbouring tower's hotel sign, garbled background lettering and the studio watermark stay out of frame. The studio is credited in the closing line.
-- The films play their clean stretches only: desktop 0–7.8s, phone 35.3–47.6s. The last frame is held on a canvas and dissolves back to the start, so there is no hard loop cut.
-- The phone film arrives letterboxed (720×960 picture inside 720×1280). It is reframed so the bands never show.
-- `next/image` everywhere, AVIF/WebP, `preload` only on the hero poster. Night photographs load as their chapter nears, so the light never turns onto an empty frame.
-- `app/icon.svg` is the monogram. `npm run icons` draws the favicon, the Apple icon and the manifest icons from it. `app/opengraph-image.jpg` is the tower at night under its gold line.
+## 12. Media
 
-### Landing pages share the home opening
+- Originals in `public/images` and `public/video` are never edited. The studio's renders arrive in `renderat/` (not committed).
+- Web copies: `public/images/renders/*.webp`, mostly 1086 × 1448 portrait sources upscaled 2× (lanczos, light sharpen, WebP 95), served at **quality 92**. `.crop` and `.plate` still count in source pixels.
+- `next/image` everywhere, AVIF/WebP; `preload` only on the hero picture.
+- Crops keep the neighbouring hotel's sign, garbled background lettering and the studio watermark out of frame (one exception: wide `/amenities`).
+- **Films** are muted, never load under reduced motion or data saving, stop when chapters cover them, and in phone low-power mode start at the first tap.
 
-Every page opens with `<Hero />` (`components/sections/hero.tsx`) as the first child of `main`. No page invents its own opening.
+| Film | Files | Notes |
+| --- | --- | --- |
+| Home | `hero.mp4` (0–7.8s), `hero-mobile.mp4` (35.3–47.6s; first pass 44.6–47.6s) | no hard loop cut: last frame held on a canvas and dissolved (1.4s). Phone film is letterboxed and reframed |
+| `/residences` climb | `residences-climb-tall.mp4` (1080 × 1920), `-wide.mp4` (1920 × 1280, from 3:2) | 16s, 60fps, rises and returns; still = `facade-climb.webp`; both at `50% 5%` |
+| `/amenities` water | `pool-sunset.mp4` (1440 × 768), `-mobile.mp4` (1080 × 576, ≤40rem), `-wide.mp4` (1280 × 192, from 64rem and 5:4) | only the water moves, cut by `clip-path` in `amenities.css`. `PoolWater` and the CSS use the same media query: change both |
 
-- **Pass:** `id` (`<page>-top`), `eyebrow`, `title` (an `em` for the italic half) and `photo` (`src`, `alt`, optional `position`). The `h1` lives in the hero and nowhere else on the page; the chapters below use an `h2` or an `aria-label`.
-- **Same type and light:** the hero's title weight, size, centring and dusk wash are not overridden per page. One exception: `/residences` drops the title low and deepens the dusk under it, because its picture is white.
-- **Chapters slide up:** everything after the hero is a sibling, so `.hero ~ *` lifts it over the sticky picture. Each chapter sets its own `data-tone`.
-- **Film on the home page only (client, 2026-12-22):** a hero given a `photo` never mounts or downloads the film. One photograph per page, chosen for what the page is about.
-- **Photographs today:** `/residences` facade-day (white bands and windows, homes seen from outside; its title sits low so the white stays bright), `/faq` vlora-night (where it stands), `/contact` arrival (a guest at the door). Sources are portrait: set `position` so the subject survives the desktop crop and the title stays clear of faces.
+- **Vista crops:** `shore-dusk-centre` (landscape) and `shore-dusk-tall` (upright), towers on the centre line. `terrace-day.webp` (2880 × 3840) keeps full width; on phones it fills the screen like the others.
+- `app/icon.svg` is the monogram; `npm run icons` draws favicon, Apple and manifest icons. `app/opengraph-image.jpg` is the tower at night.
 
-### What comes with a home (2026-12-22)
-`Inclusions` follows the deck on `/residences`, before the interiors (client, 2026-12-22): dark deck, light list, dark gallery, light curtain. Ten items in two even columns (one on phones), each small mark beside one sentence, no item titles, no rules (client, 2026-12-22: the first two-column list, but smaller and tidier; five to a row was tried and rejected). Marks are drawn for the project in `components/ui/inclusion-mark.tsx`: hairline elevations, with one brass detail each. No stock icons. They are uncovered from the ground up, once (`architecturalReveal`); reduced motion shows them at once. Copy lives in `lib/inclusions.ts` and lists only what the renders, the FAQ or the client confirm.
+---
 
-### Renders (2026-12-21)
-The studio's renders arrive in `renderat/` (not committed). Web copies live in `public/images/renders/`, upscaled 2× (lanczos, light sharpen, WebP 95) from 1086 × 1448 portrait sources and served at quality 92; `.crop` and `.plate` still count in source pixels. `Gallery` (`lib/gallery.ts`) is one card that plays its renders in an endless loop beside a written list; there is no manual browsing (client, 2026-12-22). From 64rem up the picture runs the full height of the section and out to the page edge, with the caption on it; the `/faq` photo does the same on the left (client, 2026-12-22). The contact wave sits at the left there, clear of the picture. Each render rests 2.5s, dissolve 0.9s included, and the list marks the one on screen. A small pause button stays for WCAG 2.2.2; reduced motion keeps the dissolve and drops the scale. Amenities on `/` (five, from the spa below ground up to the roof; lifts and parking are not listed as amenities), interiors on `/residences`. Home poster: pool-day. Between the amenities and the shore on `/`, `Vista` is a single edge-to-edge picture (shore-dusk) with no words, one screen tall and fixed to the viewport like the hero: the chapters slide off and over it (client, 2026-12-22). Above 40rem it is closed in 1.38× on the right, so the red neighbouring tower stays out of frame.
+## 13. Building facts and honesty
 
-**Confirmed by the client (2026-12-21):** 29 floors above ground, 4 below (parking −1 to −3, spa −4). Copy says 29 (`STORIES`). **Open:** the deck still draws a 28-level wavy tower (`LEVELS`); the real massing is being explored in `app/lab/altitude`.
+**Confirmed (client):**
+- 29 floors above ground, 4 below: parking −1 to −3, spa −4.
+- On the Vlora waterfront beside Vlora Marina; viewings by appointment at the sales gallery there.
+- Lobby, fitness room, restaurant, roof lounge, infinity pool with cabanas, open-air evening bar, yachting from the marina, housekeeping and upkeep, spa with massages and treatments, security day and night, covered parking with lifts to the floors.
+- The real building is **three attached towers** sharing levels 0–6; one stops at 6, one at 14, one continues to 29.
 
-## 10. Accessibility and performance floor
+**Not confirmed, so never named or shown:** tennis (in the promenade render), 24h concierge, valet, EV charging, rental management, children's area, meeting room, private storage. Which yachting service (trips or berths) is open.
 
-WCAG 2.2 AA. Landmarks (`header`, `nav`, `main`, `footer`, named sections) and one `h1`. 2px visible focus. Touch targets ≥ 44px. Rail exposes `role="slider"` with a spoken value ("Level 22, 74.8 meters, Sky Residences"). Film has a pause control. `100svh` / `100dvh`, no horizontal overflow, LCP < 2.5s, CLS ≈ 0, animation limited to `transform`, `opacity`, `filter`, `clip-path`.
+**Illustrative:** layouts, areas, availability. Labelled so in the deck, the homes intro and the FAQ. Prices and the completion date are not published.
 
-## 11. Honesty rules
+---
 
-Layouts, areas and availability are sample data and are labelled illustrative in the deck, the dossier and the closing line. The request form posts to `/api/request`, which reports success only when a delivery webhook is configured and accepts the request.
+## 14. Contact and data
 
-## 12. Search, previews and AI crawlers
+- Contact details live only in `src/lib/site-config.ts` (`email`, `phone`, `whatsapp`, `whatsappMessage`, `instagram`). An empty field shows "Available soon".
+- `/api/contact` posts to `REQUEST_WEBHOOK_URL` and answers ok only if the webhook accepts; without it the form says enquiries are not open. Hidden `website` field traps bots. Body limit 6000 characters.
+- Choices: interest (`Residence`, `Hotel suite`, `Investment`, `Something else`), reply by (`Email`, `Phone`, `WhatsApp`), in `lib/contact.ts`. Phone is required unless replying by email.
+- The old request dialog and `/api/request` were removed; the contact page is the one way in.
 
-**One file.** `src/lib/site-config.ts` holds the address, names, place, contacts and languages. Metadata, JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt` and the manifest read from it. Empty fields are left out of the output. The address is read while building, so a change needs a redeploy.
+---
 
-**New pages.** Add the path to `routes` for the sitemap and export a `title` and `description` from the page. Canonical link, title suffix and link preview follow from the root layout. A page that sets its own `openGraph` replaces the whole object, so spread the shared fields.
+## 15. Search, previews and AI crawlers
 
-**New languages.** Add them to `locales`. Albanian is `sq` in hreflang, also when its address is `/al`.
+- `src/lib/site-config.ts` feeds metadata, JSON-LD (`src/components/seo/JsonLd.tsx`), `robots.txt`, `sitemap.xml`, `llms.txt` and the manifest. It is read at build time.
+- Environment: `NEXT_PUBLIC_SITE_URL`, `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`, `REQUEST_WEBHOOK_URL` (`.env.example`).
+- A page that sets `openGraph` replaces the whole object: spread the shared fields. New languages go in `locales` (Albanian is `sq`, even at `/al`).
+- The page is its text: everything is in the server HTML; a heading broken with `<br>` keeps a real space before it; repeated copies are painted from `data-*` by CSS; the home `h1` opens with "The Ionis Grand: " for screen readers.
+- Structured data says `Residence`, not `Hotel`/`LocalBusiness`. The deck carries `data-nosnippet` (sample availability).
 
-**The page is its text.**
-- Everything is in the server's HTML. Hidden starting states depend on the `.js` class, so nothing is hidden where scripts do not run.
-- A heading broken with `<br>` keeps a real space before the break. It never shows, but without it the words join wherever the text is read by a machine.
-- What repeats for effect (strip copies, odometer digits) is painted from `data-*` attributes by CSS, so it is not written into the page.
-- The `h1` opens with the brand, for screen readers: "The Ionis Grand: Sculpted by Light & Sea".
+---
 
-**What we do not claim.**
-- The structured data says `Residence`, not `Hotel` or `LocalBusiness`: those describe a business that is open, with an address and a phone.
-- The tower stage carries `data-nosnippet`, because its availability is sample data and must not be quoted in search results.
-- The source photographs are not listed in the sitemap or the structured data: uncropped, they show the studio's watermark and a neighbouring hotel's sign.
+## 16. Accessibility and performance
+
+WCAG 2.2 AA. Skip link, landmarks, one `h1` per page. 2px visible focus. Touch targets ≥ 44px. Sliders speak their value ("Level 22, 74.8 meters, Private Branded Residences"). No hover-only affordances. `svh`/`dvh`/`lvh`, never a bare `vh` without one after it. No horizontal overflow, LCP < 2.5s, CLS ≈ 0. Security headers and image caching in `next.config.ts`.
+
+---
+
+## 17. Stack, files, commands
+
+Next.js 16 (App Router, `cacheComponents`, `partialPrefetching`) · React 19 · TypeScript strict · Tailwind CSS 4 (CSS-first, `@theme inline` in `app/globals.css`) · GSAP 3.15 + `@gsap/react` · Lenis · Motion · Base UI · Lucide. Most styling is plain CSS with semantic class names per area.
+
+```
+app/            pages: /, /residences, /amenities, /contact, /faq; api/contact; lab (not for production)
+components/     sections/ (chapters), ui/ (small pieces), providers/
+hooks/          use-altimeter, use-camera, use-floor-drag, use-light, use-media
+lib/            motion, gsap, scroll, opening, building, plan/, elevation, gallery, inclusions, contact, deck
+styles/         tokens, base, shell, hero, story, deck, blueprint, atmosphere, faq, residences, contact, gallery, amenities
+src/            lib/site-config.ts, components/seo/JsonLd.tsx
+public/         images/, images/renders/, video/, brand/, icons/
+```
+
+`npm run dev` · `build` · `typecheck` · `lint` · `media` (elevation) · `icons`.
+
+---
+
+## 18. Rejected: do not propose again
+
+| Rejected | Note |
+| --- | --- |
+| Source Serif 4; Montserrat for headlines; heavier heading weights | the thin serif stays |
+| Travertine / warm beige grounds | replaced by cold white |
+| Any second blue (navy, sea, teal), blue glows | one blue |
+| Deck background: sea swell with dashes; night view of the bay | show 2–3 options before any new deck background |
+| Deck compass, horizon distance and per-unit marks on the stage-A card | too much |
+| Sun-path diagram on `/amenities` | |
+| Floor plans in the `/residences` intro | too busy |
+| Circle reveal from the day/night pill | replaced by louvres |
+| Contact chapter and wave on the home page | contact lives on `/contact` |
+| Home button in the bar; home chapters listed in the nav | |
+| Five inclusions to a row, item titles, rules between them | two columns |
+| Manual browsing in the gallery | it plays by itself |
+
+---
+
+## 19. Open items
+
+- **Massing:** the deck draws a 28-level single wavy tower (`LEVELS = 28`) while the building is 29 floors (`STORIES`) and three towers. Three redesigns sit in `app/lab/altitude`; the client has not picked. So the deck says 28 where the site says 29.
+- **Domain:** not set; canonical links point to `https://example.com` until `NEXT_PUBLIC_SITE_URL`.
+- **Launch details:** confirm the contact details in `site-config.ts` are the final ones; plot coordinates are rounded.
+- **Home:** the last two chapters (shore, questions) are to be revisited.

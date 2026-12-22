@@ -5,9 +5,7 @@
   gap: clamp(2.5rem, 7vw, 3.5rem);
   z-index: 1;
   padding: clamp(4rem, 12vw, 5.5rem) var(--gutter);
-  background:
-    radial-gradient(60vw 55vh at 30% 50%, color-mix(in oklab, var(--navy-700) 85%, transparent), transparent 70%),
-    var(--navy-900);
+  background: var(--obsidian-950);
   color: var(--ink);
   overflow: clip;
 }
@@ -91,10 +89,29 @@
     transform: translateX(3px);
   }
 }
-/* The section is exactly as tall as its picture, which runs out to the page edge. */
+/* Phones and tablets: picture and words share one column in the middle of the screen. */
+@media (max-width: 63.99rem) {
+  .residences-teaser {
+    grid-template-columns: minmax(0, 32rem);
+    justify-content: center;
+  }
+  .residences-teaser-media,
+  .residences-teaser-media img {
+    width: 100%;
+  }
+  .residences-teaser-facts {
+    column-gap: 0.75rem;
+  }
+  .residences-teaser-facts > div {
+    text-align: center;
+    align-content: start;
+  }
+}
+/* The picture fills the section and runs out to the page edge. */
 @media (min-width: 64rem) {
   .residences-teaser {
-    --frame-w: clamp(28rem, 72svh, 46vw);
+    --frame-w: clamp(26rem, 62svh, 44vw);
+    min-height: var(--chapter-h);
     grid-template-columns: minmax(0, 1fr) var(--frame-w);
     column-gap: clamp(2.5rem, 5vw, 5rem);
     padding: 0 0 0 var(--gutter);
@@ -105,7 +122,10 @@
     justify-self: stretch;
     align-self: stretch;
   }
+  /* Out of flow, so the source's own height cannot stretch the section. */
   .residences-teaser-media img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -267,6 +287,8 @@
 @media (min-width: 64rem) {
   /* The ask shares the title's line, so the section ends with the list. */
   .inclusions {
+    min-height: var(--chapter-h);
+    align-content: center;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
   }
@@ -284,16 +306,42 @@
   }
 }
 
-/* The white facade fills this hero: the title sits in the middle like every
-   page's, over a soft pool of dusk that keeps it readable. */
+/* The climb, over the photograph that is its first frame. */
+.residences-climb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.residences-climb[data-ready] {
+  opacity: 1;
+}
+.residences-climb[data-ready="late"] {
+  transition: opacity 900ms var(--ease-touch);
+}
+
+/* White bands climb behind the title here, so the pool of dusk under it is deep
+   enough for the whitest of them (4.5:1), and lets go before the edges. */
 .residences-page .hero-light {
+  --pool-w: 84%;
   background:
-    linear-gradient(to bottom, oklch(0.128 0.026 262 / 0.82), oklch(0.128 0.026 262 / 0.5) 9%, transparent 26%),
+    linear-gradient(to bottom, oklch(0.172 0.045 259 / 0.82), oklch(0.172 0.045 259 / 0.5) 9%, transparent 26%),
     radial-gradient(
-      72% 34% at 50% 50%,
-      oklch(0.128 0.026 262 / 0.45),
-      oklch(0.128 0.026 262 / 0.35) 46%,
+      var(--pool-w) 46% at 50% 50%,
+      oklch(0.172 0.045 259 / 0.72),
+      oklch(0.172 0.045 259 / 0.68) 24%,
+      oklch(0.172 0.045 259 / 0.5) 44%,
+      oklch(0.172 0.045 259 / 0.24) 68%,
+      oklch(0.172 0.045 259 / 0.07) 88%,
       transparent 100%
     ),
-    linear-gradient(to top, oklch(0.128 0.026 262 / 0.6), transparent 40%);
+    linear-gradient(to top, oklch(0.172 0.045 259 / 0.6), transparent 40%);
+}
+/* The words take most of a narrow screen, so the pool reaches past its edges. */
+@media (max-width: 48rem) {
+  .residences-page .hero-light {
+    --pool-w: 170%;
+  }
 }

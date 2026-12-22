@@ -1,27 +1,28 @@
 /**
- * The house mark, traced from the film (0:01): one open "G" arc, repeated at
- * exact quarter turns around a shared center.
+ * The house mark (logo v3, from the designer's Illustrator file): three upright and
+ * mirrored "G"s, the lower two joined by one S-curve. Both versions are kept in `public/brand`.
  */
-const ARM = {
-  arc: "M101.1-144A84 84 0 1 0 25.6-13.2",
-  bar: "M17.5-99H101.5V-51",
-  wedge: "M68-99Q96-92 101.5-58V-99Z",
-};
-const TURNS = [0, 90, 180, 270];
+const BODY =
+  "M190 80.3C189.6 31.2 151.1 -10.7 103.6 -16.3L103.6 -73.3L15.2 -73.3L15.2 -65.1L44.4 -65.1C71.3 -65.1 93.1 -43.7 93.8 -17C93.4 -17 93 -17 92.6 -17C62.5 -16.9 35.1 -2.4 17.1 19.7C-4.9 18.5 -25.1 8.8 -40.1 -6.2L-46.9 -14C-58.9 -29 -66.2 -47.9 -66.3 -68.1C-66.4 -115.4 -26.1 -155.7 21.7 -156.1C21.9 -156.1 22 -156.1 22.1 -156.1C50 -156.1 77.5 -141.8 93.8 -118.7L94.7 -117.4L102.4 -122.9L101.5 -124.2C83.4 -149.7 53.2 -165.5 22.5 -165.5C22.2 -165.5 21.9 -165.5 21.6 -165.5C-31.3 -165.1 -75.9 -120.5 -75.7 -68.1C-75.6 -48.3 -69.3 -29.6 -58.6 -14L-97.8 -14L-97.8 74.5L-89.5 74.5L-89.5 45.2C-89.5 21.4 -72.6 1.4 -50.1 -3.2C-34.6 14 -13.1 25.8 10.6 28.7C10.3 28.7 8.8 31.6 8.6 31.9C7.9 33 7.3 34.1 6.7 35.3C5.4 37.6 4.3 39.9 3.2 42.3C1.1 47.1 -0.6 52 -2 57.1C-3.9 64.5 -4.2 71.8 -5.3 79.3C-7.4 93.9 -13.1 107.9 -22 119.7C-26.9 126.3 -32.7 132.2 -39.1 137.2C-45.6 142.2 -52.7 146.4 -60.3 149.5C-68 152.6 -76.1 154.7 -84.4 155.5C-87.1 155.8 -89.9 155.9 -92.6 155.9C-139.9 156.1 -180.2 115.8 -180.6 68C-180.6 67.8 -180.6 67.7 -180.6 67.5C-180.6 39.6 -166.3 12.2 -143.2 -4.2L-141.9 -5.1L-147.3 -12.8L-148.6 -11.9C-174.2 6.3 -190 36.5 -190 67.2C-190 67.5 -190 67.7 -190 68C-189.6 121 -145 165.5 -92.6 165.4C-63.7 165.3 -36.1 151.5 -17.7 129.4C-7.1 116.7 0.3 101.2 3.4 85C5 76.9 4.9 68.6 6.9 60.6C8.9 52.3 12.2 44.4 16.5 37.1C18.1 34.4 19.7 31.9 21.5 29.4C22.1 28.8 23.4 27 23.4 27C39.7 6.2 64.8 -7.5 92.6 -7.6C139.9 -7.7 180.2 32.6 180.6 80.4C180.6 80.5 180.6 80.7 180.6 80.8C180.6 108.7 166.3 136.2 143.2 152.5L141.9 153.4L147.3 161.1L148.6 160.2C174.2 142.1 190 111.9 190 81.2C190 80.9 190 80.6 190 80.3ZM89.5 103.1C89.5 130.4 67.4 152.6 40.1 152.6L40.1 162.3L97.8 162.3L97.8 73.9L89.5 73.9Z";
+const DOTS = [
+  "M-28.8 -69.3C-28.8 -66.1 -26.3 -63.6 -23.1 -63.6C-19.9 -63.6 -17.3 -66.1 -17.3 -69.3C-17.3 -72.5 -19.9 -75.1 -23.1 -75.1C-26.3 -75.1 -28.8 -72.5 -28.8 -69.3Z",
+  "M93.8 29.8C90.6 29.8 88 32.4 88 35.6C88 38.8 90.6 41.4 93.8 41.4C97 41.4 99.6 38.8 99.6 35.6C99.6 32.4 97 29.8 93.8 29.8Z",
+  "M-93.8 118.5C-90.6 118.5 -88 115.9 -88 112.7C-88 109.5 -90.6 107 -93.8 107C-97 107 -99.6 109.5 -99.6 112.7C-99.6 115.9 -97 118.5 -93.8 118.5Z",
+];
 
 type MonogramProps = {
   className?: string;
-  /** Stroke in the mark's own 400-unit space; go heavier at small sizes. */
+  /** Extra outline in the mark's own 400-unit space; heavier for small sizes. */
   weight?: number;
   title?: string;
 };
 
-export function Monogram({ className, weight = 10, title }: MonogramProps) {
+export function Monogram({ className, weight = 0, title }: MonogramProps) {
   return (
     <svg
-      viewBox="-200 -200 400 400"
+      viewBox="-210 -210 420 420"
       className={className}
-      fill="none"
+      fill="currentColor"
       stroke="currentColor"
       strokeWidth={weight}
       role={title ? "img" : undefined}
@@ -29,20 +30,9 @@ export function Monogram({ className, weight = 10, title }: MonogramProps) {
       focusable="false"
     >
       {title ? <title>{title}</title> : null}
-      {TURNS.map((turn) => (
-        <g key={turn} transform={`rotate(${turn})`}>
-          <path data-mark="arc" d={ARM.arc} pathLength={1} />
-          <path data-mark="bar" d={ARM.bar} pathLength={1} />
-          <path data-mark="fill" d={ARM.wedge} fill="currentColor" stroke="none" />
-          <circle
-            data-mark="fill"
-            cx="-7.5"
-            cy="-99"
-            r={Math.max(4.8, weight * 0.72)}
-            fill="currentColor"
-            stroke="none"
-          />
-        </g>
+      <path data-mark="body" d={BODY} />
+      {DOTS.map((d) => (
+        <path key={d} data-mark="dot" d={d} />
       ))}
     </svg>
   );

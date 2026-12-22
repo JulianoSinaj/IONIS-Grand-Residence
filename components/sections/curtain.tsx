@@ -1,8 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { useRequest } from "@/components/providers/request";
-import { Magnetic } from "@/components/ui/magnetic";
 import { MaskedHeading } from "@/components/ui/masked-heading";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { query } from "@/lib/motion";
@@ -10,7 +8,6 @@ import { query } from "@/lib/motion";
 /** The last screen: a still sheet like every other chapter. */
 export function Curtain() {
   const ref = useRef<HTMLElement>(null);
-  const request = useRequest();
 
   useGSAP(
     () => {
@@ -43,21 +40,6 @@ export function Curtain() {
         </MaskedHeading>
         <span className="curtain-horizon" aria-hidden="true" />
         <p className="curtain-place">Vlora Waterfront · Ionian Sea</p>
-        <Magnetic pull={0.3}>
-          <button
-            type="button"
-            className="pill pill-solid pill-glow curtain-pill"
-            onClick={() =>
-              request({
-                id: "access",
-                title: "Private access",
-                lead: "Leave one address and the residence team will write to you.",
-              })
-            }
-          >
-            Private Access
-          </button>
-        </Magnetic>
       </div>
     </section>
   );

@@ -17,6 +17,8 @@ export type Zone = {
   /** Quick-jump pill. */
   pill: string;
   name: string;
+  /** One line on what is there. */
+  about: string;
   /** Telemetry readout. */
   short: string;
   from: number;
@@ -29,6 +31,7 @@ export const ZONES: readonly Zone[] = [
   {
     id: "podium",
     pill: "Podium",
+    about: "Lobby and public rooms",
     name: "Grand Lobby & Podium",
     short: "Grand Lobby & Podium",
     from: 1,
@@ -38,6 +41,7 @@ export const ZONES: readonly Zone[] = [
   {
     id: "hotel",
     pill: "Hotel",
+    about: "Corner and terrace suites",
     name: "The Ionis Hotel Suites",
     short: "Hotel Suites",
     from: 3,
@@ -47,6 +51,7 @@ export const ZONES: readonly Zone[] = [
   {
     id: "residences",
     pill: "Residences",
+    about: "One and three bedrooms",
     name: "Private Branded Residences",
     short: "Sky Residences",
     from: 9,
@@ -56,6 +61,7 @@ export const ZONES: readonly Zone[] = [
   {
     id: "penthouse",
     pill: "Penthouse",
+    about: "Four bedrooms, two to a floor",
     name: "Sky Penthouse Collection",
     short: "Sky Penthouses",
     from: 27,

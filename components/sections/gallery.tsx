@@ -1,7 +1,8 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
+import { ArrowRight, Pause, Play } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { type ReactNode, useEffect, useState } from "react";
 import { MaskedHeading } from "@/components/ui/masked-heading";
 import { duration } from "@/lib/motion";
@@ -24,10 +25,12 @@ type GalleryProps = {
   /** Which page edge the picture runs out to on wide screens. */
   side?: "left" | "right";
   shots: readonly GalleryShot[];
+  /** The page that tells the whole of it. */
+  more?: { href: string; label: string };
 };
 
 /** One frame that plays every render in a loop, beside a written list of what it shows. */
-export function Gallery({ id, eyebrow, title, lead, tone, side = "right", shots }: GalleryProps) {
+export function Gallery({ id, eyebrow, title, lead, tone, side = "right", shots, more }: GalleryProps) {
   const [{ active, past }, setFrame] = useState({ active: 0, past: -1 });
   const [mounted, setMounted] = useState(2);
   const [loaded, setLoaded] = useState<ReadonlySet<string>>(new Set());
@@ -56,6 +59,12 @@ export function Gallery({ id, eyebrow, title, lead, tone, side = "right", shots 
           {title}
         </MaskedHeading>
         <p className="gallery-lead">{lead}</p>
+        {more ? (
+          <Link href={more.href} className="gallery-more">
+            {more.label}
+            <ArrowRight size={15} strokeWidth={1.75} aria-hidden />
+          </Link>
+        ) : null}
       </header>
 
       <figure className="gallery-card">

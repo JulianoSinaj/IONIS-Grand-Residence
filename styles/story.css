@@ -25,10 +25,9 @@
   padding-left: 0.3em;
 }
 
-.story-lobby .crop {
-  /* Stops above the books on the front table: their lettering is garbled. */
+.story-photo .crop {
   --x: 0;
-  --y: 95;
+  --y: 215;
   --w: 1086;
   --h: 1159;
 }
@@ -55,18 +54,30 @@
     /* Equal air either side of the words, so they sit in the middle of the
        space between the picture and the page edge. */
     grid-template-columns:
-      clamp(28rem, 74svh, 46vw)
+      clamp(28rem, 66svh, 44vw)
       minmax(var(--gutter), 1fr) minmax(0, 29rem) minmax(var(--gutter), 1fr);
     grid-template-rows: 1fr auto auto 1fr;
+    min-height: 0;
   }
-  .story-lobby {
+  /* The picture and the frieze under it make exactly one --chapter-h. */
+  .story {
+    display: flex;
+    flex-direction: column;
+    height: var(--chapter-h);
+  }
+  .story-grid {
+    flex: 1;
+  }
+  .story-photo {
     grid-area: 1 / 1 / 5 / 2;
   }
-  .story-lobby .crop {
-    --x: 90;
-    --y: 95;
-    --w: 960;
-    --h: 1152;
+  .story-photo .crop {
+    --x: 23;
+    --y: 200;
+    --w: 1040;
+    --h: 1045;
+    height: 100%;
+    aspect-ratio: auto;
   }
   .story-title {
     grid-area: 2 / 3;
@@ -117,5 +128,5 @@
   height: 4px;
   margin-inline: clamp(1.25rem, 2.6vw, 2.5rem);
   border-radius: 50%;
-  background: var(--sea-600);
+  background: var(--obsidian-700);
 }

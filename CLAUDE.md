@@ -8,7 +8,7 @@ Awwwards-level sites only. Bespoke, choreographed, intentional. No generic "AI-t
 - **Reference mood & assets:** real local media in `public/images/` and `public/video/` (`pool-day.webp`, `pool-night.webp`, `promenade-day.webp`, `promenade-night.webp`, `lobby.webp`, `entrance.webp`, `hero-mobile.mp4`, `hero.mp4`).
 - **Signature moment (the one thing people remember):** the **"28-Story Architectural Elevation & Blueprint Command Deck"** — a museum-grade floor-and-floorplan explorer: glide through all 28 stories with live elevation telemetry, then morph into a multi-layered dark-studio CAD blueprint with unit sightlines, zoom/pan, and a frosted-glass residence dossier.
 
-Chapters, tokens and the motion spec live in `DESIGN.md`.
+Chapters, tokens and the motion spec live in `DESIGN.md`. Read it before any UI work; to add a page follow `DESIGN.md` §8 (§2 settled rules, §18 rejected ideas).
 
 ## 1. Execution Pipeline — MANDATORY ORDER
 Do not write code until steps 1–5 are done. State each step briefly as you complete it.
@@ -72,6 +72,32 @@ Adapt every pulled component: retheme to tokens, replace default copy/radii/shad
 - **Micro-interactions:** magnetic buttons, custom cursor (fine-pointer only), hover states with motion and feedback, text/line reveals, marquee, scroll progress, page transitions, designed loading state.
 - **Responsive:** fluid type/spacing (`clamp`, `svw/dvh`, container queries), designed mobile (not shrunk desktop), touch targets ≥ 44px, no hover-only affordances, `100dvh` not `100vh`.
 - **A11y & perf:** semantic HTML, visible focus, keyboard paths, alt text, LCP < 2.5s, images via `next/image` (AVIF/WebP), lazy-load heavy WebGL/video, no CLS.
+
+## 4.1 Section Sizes (client, 2026-12-22)
+| Section | From 64rem up | Phone |
+|---|---|---|
+| Hero (every page) | exactly `100svh`, no `min-height`, at any window size or zoom | exactly `100svh` |
+| Every other chapter | `--chapter-h`: `clamp(34rem, 72svh, 48rem)` (648px at 1440×900) | follows its content |
+| Altitude deck (`#tower`) | `max(100svh, 36rem)` | same |
+| Contact form, home sizes, questions pointer | follows its content | follows its content |
+
+- The token lives in `styles/tokens.css`. New chapters use `var(--chapter-h)`, never their own height.
+- On the home page the story's picture and frieze together make one `--chapter-h`.
+- The fixed height overrides "varied section rhythm" in §4: vary layout, tone and bleed instead.
+
+## 4.2 Colors (client, 2026-12-22): use only these
+| Color | Value | Token | Use |
+|---|---|---|---|
+| **Blue** (Ionian) | `oklch(0.172 0.045 259)` | `--obsidian-950` / `-900` | every dark ground; ink on white |
+| **White** (cold) | `oklch(0.982 0.002 250)` | `--frost-100` | every light ground |
+| **Ivory** | `oklch(0.955 0.012 75)` | `--ivory` | type on blue |
+| **Gold** on blue | `oklch(0.845 0.078 80)` | `--champagne-300` | accent and the solid action |
+| **Gold** on white | `oklch(0.5 0.094 68)` | `--brass-600` | accent on light (contrast) |
+
+- No second blue (no navy, sea or teal), no blue glows or blue-to-blue gradients. No new accent color.
+- The only lighter steps: the other `--frost-*`, `--champagne-*`, `--ivory-*` and `--obsidian-800/700` (raised controls on blue).
+- In components use the semantic tokens (`--surface`, `--ink`, `--accent`, `--action`) set by `data-tone`, never literal values. Scrims over photos use the blue with alpha.
+- Exception: blueprint drawing ink (`--plan-*`) inside the floor plan.
 
 ## 5. Visual QA Loop — REQUIRED BEFORE "DONE"
 Use the Playwright MCP (or Chrome DevTools MCP). Never claim a UI task complete without it.

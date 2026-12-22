@@ -5,6 +5,7 @@ import { type MotionValue, useTransform } from "motion/react";
 import * as m from "motion/react-m";
 import { type MouseEvent, type ReactNode, useRef, useState } from "react";
 import type { Altimeter } from "@/hooks/use-altimeter";
+import { useFloorDrag } from "@/hooks/use-floor-drag";
 import { altitudeOf, zoneOf } from "@/lib/building";
 import { ELEVATION, extentOf, levelAt, sliceAt } from "@/lib/elevation";
 import { spring } from "@/lib/motion";
@@ -22,37 +23,25 @@ function useRiders(level: MotionValue<number>) {
   return {
     at: useTransform(p, (v) => `${v}%`),
     back: useTransform(p, (v) => `${-v}%`),
-    /** The slice's reflection: the same distance below the waterline as the slice is above it. */
-    mirror: useTransform(p, (v) => `${2 * WATERLINE - v}%`),
     /** The lit window is one storey tall, so shares are of a storey. */
     window: useTransform(p, (v) => `${(v / 100) * (ELEVATION.height / ELEVATION.floor) * 100}%`),
   };
 }
 
-/** Where the tower meets the water, as a share of the frame (`ELEVATION.ground`). */
-const WATERLINE = (ELEVATION.ground / ELEVATION.height) * 100;
-
-/**
- * Behind the tower: still black water. It mirrors the building, and the gold
- * slice mirrors with it wherever its reflection lands on screen.
- */
-export function Water({ level }: { level: MotionValue<number> }) {
-  const { mirror } = useRiders(level);
+/** Under the tower: its reflection, faint, on the plain blue. */
+export function Water() {
   return (
     <div className="water" aria-hidden="true">
       <div className="water-mirror">
         <div className="water-tower">
           <Image src="/images/elevation/facade-night.webp" alt="" {...RASTER} sizes={SIZES} />
         </div>
-        <m.div className="rider water-slice" style={{ y: mirror }}>
-          <span className="water-slice-line" />
-        </m.div>
       </div>
     </div>
   );
 }
 
-/** In front of it: the gold line itself, from one edge of the stage to the other. */
+/** Phones: the gold line across the stage. On desktop the rail's marker does its work. */
 export function Slice({ level }: { level: MotionValue<number> }) {
   const { at } = useRiders(level);
   return (
@@ -111,13 +100,18 @@ export function Tower({ altimeter, children }: TowerProps) {
   );
 }
 
-/** Hover to preview a floor, click or tap to go there. The rail is its keyboard twin. */
+/** Hover to preview a floor, press to go there, drag to keep going. A finger only
+    taps, so it can still scroll the page. The rail is its keyboard twin. */
 function TowerPicker({ altimeter }: { altimeter: Altimeter }) {
   const [ghost, setGhost] = useState<number | null>(null);
-  const box = useRef<DOMRect | null>(null);
+  const { held, grab } = useFloorDrag(altimeter);
+  const frame = useRef<DOMRect | null>(null);
+  const finger = useRef(false);
 
   const floorUnder = (event: MouseEvent<HTMLDivElement>) => {
-    const rect = (box.current ??= event.currentTarget.getBoundingClientRect());
+    const rect = (frame.current ??= (
+      event.currentTarget.closest(".tower") ?? event.currentTarget
+    ).getBoundingClientRect());
     return levelAt((event.clientY - rect.top) / rect.height);
   };
 
@@ -126,19 +120,27 @@ function TowerPicker({ altimeter }: { altimeter: Altimeter }) {
       <div
         className="tower-picker"
         data-cursor="level"
+        data-held={held}
         aria-hidden="true"
         onPointerEnter={() => {
-          box.current = null;
+          frame.current = null;
+        }}
+        onPointerDown={(event) => {
+          finger.current = event.pointerType === "touch";
+          if (finger.current) return;
+          setGhost(null);
+          grab(event);
         }}
         onPointerMove={(event) => {
-          if (event.pointerType === "mouse") setGhost(floorUnder(event));
+          if (!held && event.pointerType === "mouse") setGhost(floorUnder(event));
         }}
         onPointerLeave={() => {
-          box.current = null;
+          frame.current = null;
           setGhost(null);
         }}
         onClick={(event) => {
-          box.current = null;
+          if (!finger.current) return;
+          frame.current = null;
           altimeter.goTo(floorUnder(event));
         }}
       />

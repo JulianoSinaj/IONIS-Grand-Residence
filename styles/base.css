@@ -171,18 +171,6 @@
   .pill-glass {
     color: var(--ink);
   }
-  .pill-glow {
-    box-shadow:
-      0 0 0 1px oklch(0.905 0.046 84 / 0.5),
-      0 0 28px -2px oklch(0.845 0.078 80 / 0.45),
-      0 0 90px 6px oklch(0.775 0.098 76 / 0.28);
-  }
-  /* On white the halo is cold shadow, not gold. */
-  [data-tone="light"] .pill-glow {
-    box-shadow:
-      0 1px 2px oklch(0.165 0.034 261 / 0.16),
-      0 14px 30px -10px oklch(0.165 0.034 261 / 0.32);
-  }
   .pill svg,
   .icon-button svg {
     flex: none;

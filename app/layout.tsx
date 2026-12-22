@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Montserrat } from "next/font/google";
 import localFont from "next/font/local";
 import { MotionRoot } from "@/components/providers/motion-root";
-import { RequestProvider } from "@/components/providers/request";
+import { TopOnNavigate } from "@/components/providers/top-on-navigate";
 import { SiteNav } from "@/components/ui/site-nav";
 import { Veil } from "@/components/ui/veil";
 import { JsonLd } from "@/src/components/seo/JsonLd";
@@ -88,6 +88,17 @@ export const viewport: Viewport = {
   themeColor: siteConfig.themeColor,
 };
 
+/**
+ * `js` marks that scripts run, so nothing hides without them. Every load starts
+ * at the top: no restored position, no jump to a `#anchor` left in the address,
+ * and a page brought back from the browser's memory is loaded again.
+ */
+const boot = `document.documentElement.classList.add("js");
+history.scrollRestoration="manual";
+if(location.hash)history.replaceState(history.state,"",location.pathname+location.search);
+scrollTo(0,0);
+addEventListener("pageshow",function(e){if(e.persisted)location.reload()});`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -96,19 +107,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body>
-        {/* Marks that scripts run, before first paint, so nothing hides without them. */}
-        <script
-          dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }}
-        />
+        {/* Before first paint: marks that scripts run, and opens the page at its hero. */}
+        <script dangerouslySetInnerHTML={{ __html: boot }} />
         <a href="#content" className="skip-link">
           Skip to content
         </a>
         <MotionRoot>
-          <RequestProvider>
-            <Veil />
-            <SiteNav />
-            {children}
-          </RequestProvider>
+          <TopOnNavigate />
+          <Veil />
+          <SiteNav />
+          {children}
         </MotionRoot>
         <div className="grain" aria-hidden="true" />
         <JsonLd />

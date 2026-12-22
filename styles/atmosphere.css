@@ -22,8 +22,7 @@
   z-index: -1;
   background:
     radial-gradient(60% 35% at 30% 92%, oklch(0.4 0.07 66 / 0.35), transparent 72%),
-    radial-gradient(60% 50% at 85% 0%, oklch(0.24 0.05 258 / 0.8), transparent 70%),
-    linear-gradient(to bottom, var(--obsidian-950), var(--obsidian-900) 55%, var(--navy-900));
+    linear-gradient(var(--obsidian-950), var(--obsidian-950));
 }
 
 /* Text that sits on both grounds turns only once the night has reached it. */
@@ -171,7 +170,7 @@
   inset: 0;
 }
 .light-switch-sky-night {
-  background: linear-gradient(to bottom, var(--obsidian-950), var(--sea-700));
+  background: var(--obsidian-950);
 }
 .light-switch-stars {
   background:
@@ -260,7 +259,7 @@
   padding: 0.5rem 0.9rem;
   border-radius: var(--radius-pill);
   border: 1px solid oklch(0.955 0.012 75 / 0.18);
-  background: oklch(0.128 0.026 262 / 0.42);
+  background: oklch(0.172 0.045 259 / 0.42);
   backdrop-filter: blur(14px) saturate(1.2);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   font-family: var(--face-data);
@@ -322,41 +321,34 @@
   [data-scene="pool"] .world-frame {
     aspect-ratio: 3 / 2;
   }
-  /* The caption stands beside the smaller picture instead of under it. */
+  /* The smaller picture steps in from the left, caption under it like the pool's. */
   [data-scene="promenade"] {
-    grid-template-columns: minmax(0, 1fr) 60%;
-    align-items: end;
-    width: 100%;
+    width: 84%;
   }
   [data-scene="promenade"] .world-frame {
-    order: 2;
-    aspect-ratio: 1;
-  }
-  [data-scene="promenade"] .world-place {
-    padding-left: 0;
+    aspect-ratio: 4 / 5;
   }
   .world-scene figcaption {
     flex-wrap: wrap;
     row-gap: 0.35rem;
   }
-  .world-place {
-    flex-basis: 100%;
-    margin-left: 0;
-    text-align: left;
-    padding-left: 1.9rem;
-  }
 }
 
 @media (min-width: 64rem) {
   .world {
-    padding: clamp(3.5rem, 8vh, 5rem) max(var(--gutter), calc((100% - 80rem) / 2))
-      calc(clamp(2.5rem, 6vh, 4rem) + var(--seam-wave));
+    padding: 2rem max(var(--gutter), calc((100% - 80rem) / 2));
+    min-height: var(--chapter-h);
+    display: grid;
+    align-content: center;
   }
   .world-head {
     grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
     column-gap: clamp(3rem, 6vw, 6rem);
     align-items: end;
-    margin-bottom: clamp(2rem, 5vh, 3rem);
+    margin-bottom: 1.25rem;
+  }
+  .world-side {
+    gap: 0.75rem;
   }
   .world-stage {
     grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
@@ -365,17 +357,17 @@
   }
   [data-scene="pool"] .world-frame {
     aspect-ratio: 16 / 9;
-    max-height: 56svh;
+    max-height: calc(var(--chapter-h) - 19rem);
     width: 100%;
   }
   /* Close beside the pool, and a step lower. */
   [data-scene="promenade"] {
     width: 100%;
-    margin-top: clamp(2.5rem, 7svh, 4.5rem);
+    margin-top: 1rem;
   }
   [data-scene="promenade"] .world-frame {
     aspect-ratio: 7 / 8;
-    max-height: 56svh;
+    max-height: calc(var(--chapter-h) - 20rem);
     width: 100%;
   }
   .world-clock {
@@ -448,19 +440,28 @@
   background: linear-gradient(to right, transparent, var(--brass-600), transparent);
 }
 .curtain-place {
-  margin-bottom: clamp(2rem, 5svh, 3rem);
   font-size: clamp(0.75rem, 0.8vw, 0.9375rem);
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-muted);
 }
-.curtain .pill-glow {
-  box-shadow: 0 1.25rem 2.25rem -1rem oklch(0.5 0.094 68 / 0.55);
+/* Desktop: the closing sheet stops short of a whole screen. */
+@media (min-width: 64rem) {
+  .curtain {
+    min-height: var(--chapter-h);
+  }
+  .curtain-stage {
+    padding-block: 4rem;
+  }
 }
-.curtain-pill {
-  min-height: 3.5rem;
-  padding-inline: 2.25rem;
-  font-size: 0.9375rem;
+/* Phone: a name and a line do not need a whole screen. */
+@media (max-width: 39.99rem) {
+  .curtain {
+    min-height: 0;
+  }
+  .curtain-stage {
+    padding: 5.5rem var(--gutter) calc(5rem + env(safe-area-inset-bottom));
+  }
 }
 
