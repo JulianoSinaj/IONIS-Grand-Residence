@@ -319,6 +319,30 @@
   align-self: start;
 }
 
+/* Drawn in a little from the foot, so the towers rise above the title and the
+   title lies on the dark trees along the shore. */
+.faq-page .hero-frame {
+  transform: scale(1.2);
+  transform-origin: 50% 100%;
+}
+@media (max-width: 40rem) and (orientation: portrait) {
+  .faq-page .hero-frame {
+    transform-origin: 5% 100%;
+  }
+}
+/* A soft pool of dusk behind the title: lit windows run right up to it. */
+.faq-page .hero-light {
+  background:
+    linear-gradient(to bottom, oklch(0.172 0.045 259 / 0.78), oklch(0.172 0.045 259 / 0.62) 9%, transparent 28%),
+    radial-gradient(
+      60% 27% at 50% 47%,
+      oklch(0.172 0.045 259 / 0.84),
+      oklch(0.172 0.045 259 / 0.62) 45%,
+      transparent 100%
+    ),
+    linear-gradient(to top, oklch(0.172 0.045 259 / 0.4), transparent 34%);
+}
+
 /* ── Home: the pointer to /faq ──────────────────────────────────── */
 /* A sheet rising over the night of the contact chapter, in the same stone as
    the closing screen below it, so the two read as one page, not a stray band. */

@@ -262,6 +262,7 @@ export default function Page() {
 **Hero rules**
 - The only `h1` of the page lives in the hero; chapters use `h2`.
 - One photograph per page, chosen for what the page is about. Passing `photo` means the home film is never downloaded.
+- The title sits on the exact centre line of every hero (client, 2026-12-22); the eyebrow hangs above it. `.hero-copy` carries a soft blue text shadow for every page.
 - Do not change the title's weight, size or centring per page. If the title is unreadable, deepen only that page's `.hero-light` (see `/residences`, `/contact`, `/amenities`).
 - Portrait sources: set `position` so the subject survives the desktop crop.
 - A loop of its own may lie over the photograph through `film`.
@@ -302,7 +303,7 @@ Order of thought: first what is for sale, then where it stands. The client still
 ### `/residences`
 | # | Chapter | Component | Tone |
 | --- | --- | --- | --- |
-| 1 | Hero "29 stories. *Pick yours.*" + climbing film | `Hero`, `ResidencesClimb` | dark |
+| 1 | Hero "29 stories. *Pick yours.*" + climbing film | `Hero`, `HeroLoop` | dark |
 | 2 | "The home you want, *we have it.*" three sizes with area and levels; each opens its floor | `ResidencesIntro` | light |
 | 3 | Elevation and blueprint deck (§10) | `Deck` | dark |
 | 4 | "What comes *with every residence.*" ten items | `Inclusions` | light |
@@ -329,14 +330,14 @@ Approved 2026-12-22. The building told as one day; white until noon, the spa as 
 `pool-deck-wide` is `4.png` + `4.1.png`, two halves of one render, joined 829px apart (3830 × 2896).
 
 ### `/contact`
-1. Hero "Request a *private viewing*", `arrival` (position `85% 8%`; lighter foot so the guest is seen).
-2. `contact-sheet` (light): reception `lobby` render left (5fr), "Tell us what you *have in mind.*" + form right (6fr).
+1. Hero "Request a *private viewing*", lobby film over `lobby-hall` (position `76% 74%`, which keeps the name on the wall below the title).
+2. `contact-sheet` (light): `entrance-arrival` render left (5fr, no zoom, about 30% cut, mostly below the knees), "Tell us what you *have in mind.*" + form right (6fr).
 3. `Vista` `bar-host`, `vista-band`: a low band (60svh) on wide screens; `--still-h` on phones, on the two people at the bar.
 4. `contact-info` (dark): "Talk to the *residence team.*", Email, Phone, WhatsApp, Instagram rows with a gold hairline on hover; sales gallery address and Vlora time.
 5. Curtain.
 
 ### `/faq`
-1. Hero "Before *you ask*", `vlora-night`.
+1. Hero "Before *you ask*", bay film over `bay-dusk` (position `54% 72%`, scaled 1.2 from the foot, so the title lies on the dark trees below the towers).
 2. `Faq` (light): `roof-lounge` picture, three topics (The building, Residences, Buying) in a segmented control whose fill slides by `layoutId`, accordion with the first question open, "Not answered here?" → `/contact`. Numbers come from `lib/building.ts`; no prices, dates or legal terms.
 3. Curtain.
 
@@ -460,6 +461,8 @@ No Lenis, no films (not even downloaded), no scrub, no line reveals. Pictures st
 | --- | --- | --- |
 | Home | `hero.mp4` (0–7.8s), `hero-mobile.mp4` (35.3–47.6s; first pass 44.6–47.6s) | no hard loop cut: last frame held on a canvas and dissolved (1.4s). Phone film is letterboxed and reframed |
 | `/residences` climb | `residences-climb-tall.mp4` (1080 × 1920), `-wide.mp4` (1920 × 1280, from 3:2) | 16s, 60fps, rises and returns; still = `facade-climb.webp`; both at `50% 5%` |
+| `/contact` lobby | `lobby-wide.mp4` (2304 × 1896), `lobby-tall.mp4` (1080 × 1920, to 9:16) | 5.5s, 30fps, slowed to 0.625. Only the people come from the client's film; the room is the still `lobby-reception.webp`. The last 0.8s dissolve into the start. Both cuts line up only at `76%` across |
+| `/faq` bay | `bay-wide.mp4` (2560 × 1440), `bay-tall.mp4` (1080 × 1920, to 9:16) | 6s, 30fps, slowed to 0.625. Only the water moves; the shore is one clean picture averaged from the film's frames, its magenta eased. The last 1.2s of water dissolve into the start |
 | `/amenities` water | `pool-sunset.mp4` (1440 × 768), `-mobile.mp4` (1080 × 576, ≤40rem), `-wide.mp4` (1280 × 192, from 64rem and 5:4) | only the water moves, cut by `clip-path` in `amenities.css`. `PoolWater` and the CSS use the same media query: change both |
 
 - **Vista crops:** `shore-dusk-centre` (landscape) and `shore-dusk-tall` (upright), towers on the centre line. `terrace-day.webp` (2880 × 3840) keeps full width; on phones it fills the screen like the others.

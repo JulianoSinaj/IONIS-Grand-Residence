@@ -306,20 +306,6 @@
   }
 }
 
-/* The climb, over the photograph that is its first frame. */
-.residences-climb {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-}
-.residences-climb[data-ready] {
-  opacity: 1;
-  transition: opacity 900ms var(--ease-touch);
-}
-
 /* White bands climb behind the title here, so the pool of dusk under it is deep
    enough for the whitest of them (4.5:1), and lets go before the edges. */
 .residences-page .hero-light {

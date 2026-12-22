@@ -4,8 +4,8 @@ import { Curtain } from "@/components/sections/curtain";
 import { Deck } from "@/components/sections/deck/deck";
 import { Gallery } from "@/components/sections/gallery";
 import { Hero } from "@/components/sections/hero";
+import { HeroLoop } from "@/components/sections/hero-loop";
 import { Inclusions } from "@/components/sections/inclusions";
-import { ResidencesClimb } from "@/components/sections/residences-climb";
 import { ResidencesIntro } from "@/components/sections/residences-intro";
 import { Vista } from "@/components/sections/vista";
 import { INTERIORS } from "@/lib/gallery";
@@ -38,7 +38,14 @@ export default function ResidencesPage() {
             alt: "The white facade of The Ionis Grand by day, floor above floor of furnished rooms behind full-height windows and linen curtains",
             position: CLIMB,
           }}
-          film={<ResidencesClimb position={CLIMB} />}
+          film={
+            <HeroLoop
+              tall="/video/residences-climb-tall.mp4"
+              wide="/video/residences-climb-wide.mp4"
+              wideFrom="(min-aspect-ratio: 3/2)"
+              position={CLIMB}
+            />
+          }
         />
         <ResidencesIntro />
         <Deck />

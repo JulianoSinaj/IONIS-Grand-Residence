@@ -4,20 +4,20 @@ import { useRef } from "react";
 import { ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { query } from "@/lib/motion";
 
-/** The wide cut is 3:2, so it only serves windows at least that wide. */
-const WIDE = "(min-aspect-ratio: 3/2)";
-const FILM = {
-  tall: "/video/residences-climb-tall.mp4",
-  wide: "/video/residences-climb-wide.mp4",
+type HeroLoopProps = {
+  tall: string;
+  wide: string;
+  /** Media query for the windows the wide cut serves. */
+  wideFrom: string;
+  /** The photograph's own position, so the two line up. */
+  position: string;
 };
 
 /**
- * The climb up the facade, laid over the hero's photograph, which is the film's
- * own first frame. The file is made to loop: it rises to the penthouse, comes to
- * rest, and returns to where it began, so the browser restarts it on a picture
- * that stands still. `position` is the photograph's, so the two line up.
+ * A film laid over the hero's photograph, which is its own first frame. The
+ * files are made to loop, so the browser's own `loop` is enough.
  */
-export function ResidencesClimb({ position }: { position: string }) {
+export function HeroLoop({ tall, wide, wideFrom, position }: HeroLoopProps) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useGSAP(() => {
@@ -28,7 +28,7 @@ export function ResidencesClimb({ position }: { position: string }) {
       .connection;
     if (!window.matchMedia(query.motion).matches || connection?.saveData) return;
 
-    const landscape = window.matchMedia(WIDE);
+    const landscape = window.matchMedia(wideFrom);
     const life = new AbortController();
     const { signal } = life;
     let covered = false;
@@ -50,7 +50,7 @@ export function ResidencesClimb({ position }: { position: string }) {
     const load = () => {
       resumeAt = video.currentTime;
       delete video.dataset.ready;
-      video.src = landscape.matches ? FILM.wide : FILM.tall;
+      video.src = landscape.matches ? wide : tall;
       video.load();
     };
 
@@ -104,7 +104,7 @@ export function ResidencesClimb({ position }: { position: string }) {
   return (
     <video
       ref={ref}
-      className="residences-climb"
+      className="hero-loop"
       style={{ objectPosition: position }}
       muted
       loop

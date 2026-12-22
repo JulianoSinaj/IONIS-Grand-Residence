@@ -85,13 +85,13 @@ a.channel:focus-visible {
   color: var(--ink);
 }
 
-/* The guest stands low on the left: the foot of the picture stays light so her
-   face is seen, and the dusk gathers behind the title instead. */
+/* The film is framed so the name on the wall stays below the title. The dusk
+   gathers behind the title; the foot stays light for the guests. */
 .contact-page .hero-light {
   background:
     linear-gradient(to bottom, oklch(0.172 0.045 259 / 0.78), oklch(0.172 0.045 259 / 0.45) 9%, transparent 26%),
     radial-gradient(
-      58% 24% at 50% 50%,
+      62% 26% at 50% 50%,
       oklch(0.172 0.045 259 / 0.62),
       oklch(0.172 0.045 259 / 0.46) 45%,
       transparent 100%
@@ -107,13 +107,14 @@ a.channel:focus-visible {
 }
 .contact-photo {
   position: relative;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 15 / 14;
   overflow: hidden;
 }
-/* The desk and the name on the wall stay in frame at every crop. */
+/* No zoom: full width, about 30% cut away, nearly all of it below the guest's
+   knees. The name above the doors stays whole. */
 .contact-photo img {
   object-fit: cover;
-  object-position: 66% 64%;
+  object-position: 50% 8%;
 }
 .contact-sheet-body {
   min-width: 0;

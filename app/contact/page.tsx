@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Fresh } from "@/components/providers/fresh";
 import { Curtain } from "@/components/sections/curtain";
 import { Hero } from "@/components/sections/hero";
+import { HeroLoop } from "@/components/sections/hero-loop";
 import { Vista } from "@/components/sections/vista";
 import { ContactForm } from "@/components/sections/contact-form";
 import { ContactChannels } from "@/components/ui/contact-channels";
@@ -16,6 +17,9 @@ export const metadata: Metadata = {
     "Ask the residence team of The Ionis Grand for a private viewing in Vlora, a call, or the dossier of a residence.",
   alternates: { canonical: "/contact" },
 };
+
+/** The film's two cuts and its first frame line up at this position only. */
+const LOBBY = "76% 74%";
 
 export default function ContactPage() {
   return (
@@ -31,10 +35,18 @@ export default function ContactPage() {
             </>
           }
           photo={{
-            src: "/images/renders/arrival.webp",
-            alt: "A guest arriving at the entrance of The Ionis Grand, its name above the glass doors",
-            position: "85% 8%",
+            src: "/images/renders/lobby-hall.webp",
+            alt: "The lobby of The Ionis Grand: guests crossing the marble hall and a guest at the reception desk, under the house name on a walnut wall",
+            position: LOBBY,
           }}
+          film={
+            <HeroLoop
+              tall="/video/lobby-tall.mp4"
+              wide="/video/lobby-wide.mp4"
+              wideFrom="(min-aspect-ratio: 9/16)"
+              position={LOBBY}
+            />
+          }
         />
 
         <section
@@ -45,8 +57,8 @@ export default function ContactPage() {
         >
           <figure className="contact-photo">
             <Image
-              src="/images/renders/lobby.webp"
-              alt="The reception of The Ionis Grand: a guest at the marble desk, the house name on a walnut wall behind it"
+              src="/images/renders/entrance-arrival.webp"
+              alt="A guest arriving at the entrance of The Ionis Grand, its name above the glass doors"
               fill
               quality={92}
               sizes="(min-width: 64rem) 60vw, 100vw"
