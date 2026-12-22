@@ -185,6 +185,19 @@
   .gallery-toggle {
     color: var(--ivory);
   }
+  .gallery[data-side="left"] {
+    grid-template-columns: var(--frame-w) minmax(0, 1fr);
+    padding: 0 var(--gutter) 0 0;
+  }
+  .gallery[data-side="left"] .gallery-card {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  .gallery[data-side="left"] :is(.gallery-head, .gallery-list) {
+    grid-column: 2;
+  }
+  .gallery[data-side="left"] figcaption {
+    padding-inline: var(--gutter) 2rem;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .gallery-frame img {
@@ -217,6 +230,13 @@
 .vista img {
   object-fit: cover;
   object-position: 50% 64%;
+}
+/* Wide frames close in on the right, so the red neighbour stays out of view. */
+@media (min-width: 40.01rem) {
+  .vista img {
+    transform: scale(1.38);
+    transform-origin: 100% 70%;
+  }
 }
 @media (max-width: 40rem) and (orientation: portrait) {
   .vista img {

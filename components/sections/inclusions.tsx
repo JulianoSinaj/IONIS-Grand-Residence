@@ -9,7 +9,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { INCLUSIONS } from "@/lib/inclusions";
 import { query } from "@/lib/motion";
 
-/** What comes with a home, each item a small elevation standing on its row's line. */
+/** What comes with a home, each item a small elevation beside one sentence. */
 export function Inclusions() {
   const ref = useRef<HTMLElement>(null);
   const request = useRequest();
@@ -53,10 +53,7 @@ export function Inclusions() {
         {INCLUSIONS.map((item) => (
           <li key={item.mark}>
             <InclusionMark name={item.mark} />
-            <div>
-              <h3>{item.name}</h3>
-              <p>{item.note}</p>
-            </div>
+            <p>{item.text}</p>
           </li>
         ))}
       </ul>

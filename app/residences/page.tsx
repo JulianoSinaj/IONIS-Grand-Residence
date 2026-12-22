@@ -27,9 +27,9 @@ export default function ResidencesPage() {
           </>
         }
         photo={{
-          src: "/images/renders/penthouse-evening.webp",
-          alt: "A lit living room of The Ionis Grand at dusk, its glass wall over the yachts in the marina",
-          position: "50% 62%",
+          src: "/images/renders/facade-day.webp",
+          alt: "The white facade of The Ionis Grand by day, furnished rooms behind its floor-to-ceiling windows and the sea at the corner",
+          position: "100% 72%",
         }}
       />
       <ResidencesIntro />

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { Strip } from "@/components/sections/strip";
 import { MaskedHeading } from "@/components/ui/masked-heading";
+import { horizonOf, LEVELS, OPENING_LEVEL } from "@/lib/building";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { query, scrub } from "@/lib/motion";
 
@@ -66,12 +67,12 @@ export function Story() {
             <div className="crop-drift">
               <div className="crop-plane">
                 <Image
-                  src="/images/renders/arrival.webp"
-                  alt="The entrance of The Ionis Grand: the house mark over the glass doors, a water garden and a curved stone walk"
+                  src="/images/renders/lobby.webp"
+                  alt="The lobby of The Ionis Grand: a walnut wall with the house mark, grey marble columns and guests arriving at the desk"
                   width={1086}
                   height={1448}
                   quality={92}
-                  sizes="(min-width: 64rem) 45vw, 130vw"
+                  sizes="(min-width: 64rem) 52vw, 130vw"
                 />
               </div>
             </div>
@@ -86,7 +87,14 @@ export function Story() {
           </p>
           <p>
             At the ground it begins with a water garden, a brass plate, and a lobby in walnut and
-            grey marble.
+            grey marble. Above it come the hotel suites, then the private residences, and the sky
+            penthouses on the top two levels.
+          </p>
+          <p>
+            The higher the floor, the further the line moves out. From level {OPENING_LEVEL} the
+            horizon is {horizonOf(OPENING_LEVEL).toFixed(1)} km away, and from the penthouses{" "}
+            {horizonOf(LEVELS).toFixed(1)} km. Closer in, Vlora Marina and the promenade begin
+            right beside the tower.
           </p>
         </div>
       </div>

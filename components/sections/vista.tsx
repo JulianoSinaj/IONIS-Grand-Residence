@@ -10,7 +10,7 @@ export function Vista() {
           alt="The Ionis Grand above the beach at dusk, its lights reflected in the bay"
           fill
           quality={92}
-          sizes="(max-width: 40rem) and (orientation: portrait) 165vw, 100vw"
+          sizes="(max-width: 40rem) and (orientation: portrait) 165vw, 138vw"
         />
       </div>
     </div>

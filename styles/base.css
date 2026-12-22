@@ -43,7 +43,8 @@
   h1,
   h2,
   h3,
-  .enquiry-sent-title {
+  .enquiry-sent-title,
+  .world-title-night {
     text-transform: uppercase;
   }
   p {

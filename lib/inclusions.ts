@@ -1,17 +1,17 @@
 import type { InclusionMarkName } from "@/components/ui/inclusion-mark";
 
-type Inclusion = { mark: InclusionMarkName; name: string; note: string };
+type Inclusion = { mark: InclusionMarkName; text: string };
 
-/** Only what the renders, the FAQ or the client confirm. Read in pairs on wide screens. */
+/** Only what the renders, the FAQ or the client confirm. One sentence each, two to a row on wide screens. */
 export const INCLUSIONS: readonly Inclusion[] = [
-  { mark: "view", name: "Sea views", note: "Living rooms look over the marina to the Ionian Sea." },
-  { mark: "terrace", name: "A generous terrace", note: "Open air on the other side of the living room glass." },
-  { mark: "standard", name: "High building standards", note: "Pale stone, walnut and glass from floor to ceiling." },
-  { mark: "plan", name: "Well-planned rooms", note: "Living space along the glass, bedrooms set apart." },
-  { mark: "parking", name: "Covered parking", note: "Three levels beneath the tower, out of the sun." },
-  { mark: "security", name: "Security, 24/7", note: "The building is looked after day and night." },
-  { mark: "lift", name: "Lifts to your floor", note: "Straight up from the parking levels to the homes." },
-  { mark: "pool", name: "Pool, spa and fitness", note: "An infinity pool over the sea, an indoor one on level −4." },
-  { mark: "table", name: "Restaurant and roof lounge", note: "Tables above the yachts, sofas in the open air." },
-  { mark: "marina", name: "The marina next door", note: "Vlora Marina and the promenade begin beside the tower." },
+  { mark: "view", text: "Sea views from the living room, over the marina." },
+  { mark: "terrace", text: "A generous terrace just outside the living room." },
+  { mark: "standard", text: "High standards, in pale stone, walnut and glass." },
+  { mark: "plan", text: "Well-planned rooms, with the bedrooms set apart." },
+  { mark: "parking", text: "Covered parking on three levels beneath the tower." },
+  { mark: "security", text: "Security that looks after the building day and night." },
+  { mark: "lift", text: "Lifts straight from the parking levels to your floor." },
+  { mark: "pool", text: "An infinity pool over the sea, a spa and a fitness room." },
+  { mark: "table", text: "A restaurant over the marina and a roof lounge." },
+  { mark: "marina", text: "Vlora Marina and the promenade beside the tower." },
 ];

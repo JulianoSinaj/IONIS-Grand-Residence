@@ -24,7 +24,6 @@ export function ResidencesTeaser() {
       data-tone="dark"
       aria-labelledby="residences-teaser-title"
     >
-
       <figure className="residences-teaser-media">
         <Image
           src="/images/renders/tower-pines.webp"
@@ -32,7 +31,7 @@ export function ResidencesTeaser() {
           width={1086}
           height={1448}
           quality={92}
-          sizes="(min-width: 64rem) 34vw, 100vw"
+          sizes="(min-width: 64rem) 46vw, 100vw"
         />
       </figure>
 

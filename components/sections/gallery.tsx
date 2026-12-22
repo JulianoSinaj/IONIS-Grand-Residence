@@ -21,11 +21,13 @@ type GalleryProps = {
   title: ReactNode;
   lead: string;
   tone: "light" | "dark";
+  /** Which page edge the picture runs out to on wide screens. */
+  side?: "left" | "right";
   shots: readonly GalleryShot[];
 };
 
 /** One frame that plays every render in a loop, beside a written list of what it shows. */
-export function Gallery({ id, eyebrow, title, lead, tone, shots }: GalleryProps) {
+export function Gallery({ id, eyebrow, title, lead, tone, side = "right", shots }: GalleryProps) {
   const [{ active, past }, setFrame] = useState({ active: 0, past: -1 });
   const [mounted, setMounted] = useState(2);
   const [loaded, setLoaded] = useState<ReadonlySet<string>>(new Set());
@@ -47,7 +49,7 @@ export function Gallery({ id, eyebrow, title, lead, tone, shots }: GalleryProps)
   const shot = shots[active];
 
   return (
-    <section id={id} className="gallery" data-chapter data-tone={tone} aria-labelledby={`${id}-title`}>
+    <section id={id} className="gallery" data-chapter data-tone={tone} data-side={side} aria-labelledby={`${id}-title`}>
       <header className="gallery-head">
         <p className="gallery-eyebrow">{eyebrow}</p>
         <MaskedHeading id={`${id}-title`} className="gallery-title" start="top 85%">

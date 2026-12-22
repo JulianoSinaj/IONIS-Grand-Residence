@@ -8,12 +8,11 @@ export const INTERIORS: readonly GalleryShot[] = [
   { file: "wardrobe", name: "Dressing room", place: "Private", note: "Walnut shelving behind lit glass doors.", alt: "A walnut wardrobe with lit glass doors" },
 ];
 
+/** From the bottom of the building to the top. */
 export const AMENITIES: readonly GalleryShot[] = [
-  { file: "pool-sunset", name: "Infinity pool", place: "Sunset", note: "Curtained cabanas along the water, facing the sea.", alt: "The infinity pool at sunset, its curtained cabanas lit and the sea gone gold" },
   { file: "spa", name: "Spa", place: "Level −4", note: "An indoor pool and steam rooms, lined in walnut and marble.", alt: "The walnut-panelled spa with its indoor pool and steam rooms" },
   { file: "gym", name: "Fitness", place: "Sea view", note: "A training room behind a glass wall over the marina.", alt: "Treadmills facing a glass wall over the water" },
+  { file: "pool-sunset", name: "Infinity pool", place: "Sunset", note: "Curtained cabanas along the water, facing the sea.", alt: "The infinity pool at sunset, its curtained cabanas lit and the sea gone gold" },
   { file: "restaurant", name: "Restaurant", place: "Over the marina", note: "Window tables above the yachts, with a bar at the back.", alt: "The dining room with tables along tall windows over the sea" },
   { file: "roof-lounge", name: "Roof lounge", place: "Open air", note: "Sofas and planted terraces above the city.", alt: "Sofas and tables on a planted roof terrace above the city" },
-  { file: "lifts", name: "Lift lobby", place: "Residences", note: "Three lifts in brushed steel and walnut, up to the homes.", alt: "Three brushed steel lift doors set in walnut" },
-  { file: "parking", name: "Parking", place: "Levels −1 to −3", note: "Three covered levels beneath the tower.", alt: "A lit underground garage with marked bays" },
 ];

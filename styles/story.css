@@ -13,8 +13,8 @@
   display: grid;
 }
 .story-title {
-  padding: clamp(4.5rem, 12vh, 6rem) var(--gutter) clamp(1.75rem, 7vw, 2.75rem);
-  font-size: var(--type-heading);
+  padding: clamp(3rem, 8vh, 4.5rem) var(--gutter) clamp(1.75rem, 7vw, 2.75rem);
+  font-size: clamp(2.5rem, 1.6rem + 2.9vw, 4.75rem);
   font-weight: var(--weight-heading);
   line-height: 0.9;
   letter-spacing: -0.026em;
@@ -26,8 +26,9 @@
 }
 
 .story-lobby .crop {
+  /* Stops above the books on the front table: their lettering is garbled. */
   --x: 0;
-  --y: 0;
+  --y: 95;
   --w: 1086;
   --h: 1159;
 }
@@ -35,49 +36,48 @@
   display: grid;
   gap: 1rem;
   max-width: 25rem;
-  padding: clamp(2rem, 8vw, 3rem) var(--gutter) clamp(3rem, 12vw, 4.5rem);
+  padding: clamp(2rem, 8vw, 3rem) var(--gutter) clamp(2rem, 8vw, 3rem);
 }
 .story-copy .text-lead {
   font-size: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
 }
-.story-copy p:last-child {
-  font-size: 0.8125rem;
-}
-.story-copy p:last-child {
-  max-width: 23rem;
+.story-copy p:not(.text-lead) {
+  font-size: var(--type-body);
+  line-height: 1.65;
   color: var(--ink-muted);
+  text-wrap: pretty;
 }
 
+/* The chapter is exactly as tall as its picture, which runs out to the page
+   edge. The words stand beside it, centred on its height. */
 @media (min-width: 64rem) {
-  /* One picture, one block of words: the pair is centred on the page, the
-     words stacked under their title and centred against the picture. */
   .story-grid {
-    grid-template-columns: minmax(0, 38vw) minmax(0, 26rem);
+    /* Equal air either side of the words, so they sit in the middle of the
+       space between the picture and the page edge. */
+    grid-template-columns:
+      clamp(28rem, 74svh, 46vw)
+      minmax(var(--gutter), 1fr) minmax(0, 29rem) minmax(var(--gutter), 1fr);
     grid-template-rows: 1fr auto auto 1fr;
-    column-gap: clamp(3rem, 7vw, 7rem);
-    justify-content: center;
-    padding-block: clamp(4rem, 10vh, 7rem);
   }
   .story-lobby {
     grid-area: 1 / 1 / 5 / 2;
   }
   .story-lobby .crop {
-    --x: 0;
-    --y: 40;
-    --w: 1086;
-    --h: 1303;
+    --x: 90;
+    --y: 95;
+    --w: 960;
+    --h: 1152;
   }
   .story-title {
-    grid-area: 2 / 2;
+    grid-area: 2 / 3;
     padding: 0 0 clamp(1.5rem, 3.5vh, 2.25rem);
   }
   .story-title em {
     padding-left: 0;
   }
   .story-copy {
-    grid-area: 3 / 2;
+    grid-area: 3 / 3;
     max-width: none;
-    width: auto;
     padding: 0;
   }
 }
@@ -118,30 +118,4 @@
   margin-inline: clamp(1.25rem, 2.6vw, 2.5rem);
   border-radius: 50%;
   background: var(--sea-600);
-}
-@media (min-width: 64rem) {
-  .strip {
-    margin-top: 12vh;
-  }
-}
-
-@media (min-width: 64rem) {
-  .story-grid {
-    column-gap: clamp(2rem, 4.5vw, 4.5rem);
-  }
-}
-
-.story-title {
-  padding-top: clamp(3rem, 8vh, 4.5rem);
-}
-.story-copy {
-  padding-bottom: clamp(2rem, 8vw, 3rem);
-}
-@media (min-width: 64rem) {
-  .story-grid {
-    padding-block: clamp(2.5rem, 6vh, 4rem);
-  }
-  .strip {
-    margin-top: 6vh;
-  }
 }

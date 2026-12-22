@@ -15,12 +15,11 @@ export default function Page() {
         <Hero />
         <Story />
         <ResidencesTeaser />
-        <World />
-        <Vista />
         <Gallery
           id="amenities"
           eyebrow="Amenities"
           tone="light"
+          side="left"
           shots={AMENITIES}
           lead="Swim, train, dine and unwind without leaving the building. The shared spaces run from a spa below ground to a lounge in the open air of the roof."
           title={
@@ -30,6 +29,8 @@ export default function Page() {
             </>
           }
         />
+        <Vista />
+        <World />
         <FaqTeaser />
         <Curtain />
       </main>

@@ -9,6 +9,7 @@ import { Announcer } from "@/components/ui/announcer";
 import { MaskedHeading } from "@/components/ui/masked-heading";
 import { useAltimeter } from "@/hooks/use-altimeter";
 import { availabilityText, describeLevel, OPENING_LEVEL } from "@/lib/building";
+import { LEVEL_EVENT } from "@/lib/deck";
 import { type Edges, sliceWithin } from "@/lib/elevation";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { query } from "@/lib/motion";
@@ -24,7 +25,10 @@ export function Deck() {
   const stageRef = useRef<HTMLDivElement>(null);
   const towerRef = useRef<HTMLDivElement>(null);
   const altimeter = useAltimeter(OPENING_LEVEL);
-  const { place, ascend, active } = altimeter;
+  const { place, ascend, goTo, active } = altimeter;
+  /** The floor the first climb ends on, and whether that climb is still to come. */
+  const opening = useRef(OPENING_LEVEL);
+  const waiting = useRef(false);
   const [stage, setStage] = useState<Stage>("tower");
   const [visited, setVisited] = useState(false);
   const [PlanStage, setPlanStage] = useState<PlanView | null>(null);
@@ -44,17 +48,33 @@ export function Deck() {
       const mm = gsap.matchMedia();
       mm.add(query.motion, () => {
         if (trigger.getBoundingClientRect().top < window.innerHeight * 0.5) return;
+        waiting.current = true;
         ScrollTrigger.create({ trigger, start: "top 150%", once: true, onEnter: () => place(1) });
         ScrollTrigger.create({
           trigger,
           start: "top 42%",
           once: true,
-          onEnter: () => ascend(OPENING_LEVEL),
+          onEnter: () => {
+            waiting.current = false;
+            ascend(opening.current);
+          },
         });
       });
     },
     { scope: ref },
   );
+
+  /* A home chosen above names its floor: the first climb ends there, later ones glide. */
+  useEffect(() => {
+    const visit = (event: Event) => {
+      const { detail } = event as CustomEvent<number>;
+      opening.current = detail;
+      setStage("tower");
+      if (!waiting.current) goTo(detail);
+    };
+    window.addEventListener(LEVEL_EVENT, visit);
+    return () => window.removeEventListener(LEVEL_EVENT, visit);
+  }, [goTo]);
 
   async function enter() {
     if (!PlanStage) {

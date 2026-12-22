@@ -2,14 +2,14 @@ import type { ReactNode } from "react";
 
 /**
  * Small elevations for the list of inclusions. Each stands on the bottom edge
- * of its 72 × 56 frame, which the row's own rule continues. `.lit` is the one
- * brass detail that carries the meaning.
+ * of its 72 × 56 frame and closes its own ground line. `.lit` is the one brass
+ * detail that carries the meaning.
  */
 const MARKS = {
   /** A window, the sun on the sea line. */
   view: (
     <>
-      <path d="M8 56V6h56v50M46 6v50M12 43h22M16 49h26M50 43h10M50 49h7" />
+      <path d="M8 55V6h56v49zM46 6v49M12 43h22M16 49h26M50 43h10M50 49h7" />
       <path className="lit" d="M8 36h56M19 36a8 8 0 0 1 16 0" />
     </>
   ),
@@ -23,7 +23,7 @@ const MARKS = {
   /** Coursed stone checked against a plumb line. */
   standard: (
     <>
-      <path d="M28 56V8h38v48M28 20h38M28 32h38M28 44h38M50 8v12M40 20v12M56 32v12M44 44v12" />
+      <path d="M28 55V8h38v47zM28 20h38M28 32h38M28 44h38M50 8v12M40 20v12M56 32v12M44 44v12" />
       <path className="lit" d="M28 8H12v28M12 36l4 5-4 10-4-10z" />
     </>
   ),
@@ -37,7 +37,7 @@ const MARKS = {
   /** Three levels under the ground line. */
   parking: (
     <>
-      <path d="M2 8h68M10 8v48M62 8v48M10 22h52M10 36h52M20 8V3M52 8V3" />
+      <path d="M2 8h68M10 8v47h52V8M10 22h52M10 36h52M20 8V3M52 8V3" />
       <path
         className="lit"
         d="M27 53h-4v-5l5-1 4-5h9l5 5 5 1v5h-4M32 53h10M27 53a2.5 2.5 0 0 0 5 0a2.5 2.5 0 0 0-5 0M42 53a2.5 2.5 0 0 0 5 0a2.5 2.5 0 0 0-5 0"
@@ -69,7 +69,7 @@ const MARKS = {
   /** Lift doors parting under their floor dial. */
   lift: (
     <>
-      <path d="M14 56V20h44v36M19 56V25h34v31M32 25v31M40 25v31M27 14a9 9 0 0 1 18 0z" />
+      <path d="M8 55h56M14 55V20h44v35M19 55V25h34v30M32 25v30M40 25v30M27 14a9 9 0 0 1 18 0z" />
       <path className="lit" d="M36 14l5-6M36 50V33M32.5 36.5 36 33l3.5 3.5" />
     </>
   ),
