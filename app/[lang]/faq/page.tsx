@@ -18,7 +18,7 @@ export default async function FaqPage() {
   return (
     <Chapters of={["faq", "deck"]}>
       <Fresh>
-        <main id="content" className="faq-page">
+        <main id="content" className="faq-page" tabIndex={-1}>
           <Hero
             id="faq-top"
             eyebrow={copy.faq.eyebrow}

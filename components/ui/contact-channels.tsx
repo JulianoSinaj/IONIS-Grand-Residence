@@ -31,7 +31,7 @@ export function ContactChannels({ channels }: { channels: ContactChannel[] }) {
               <a
                 className="channel"
                 href={channel.href}
-                {...(channel.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+                {...(channel.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               >
                 {body}
               </a>

@@ -6,7 +6,7 @@ import { MaskedHeading } from "@/components/ui/masked-heading";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { query } from "@/lib/motion";
 
-/** The last screen: a still sheet like every other chapter. */
+/** The last screen: a still sheet like every other chapter, and the foot of every page. */
 export function Curtain() {
   const ref = useRef<HTMLElement>(null);
   const { place } = useCopy("shell");
@@ -34,10 +34,9 @@ export function Curtain() {
       className="curtain"
       data-chapter
       data-tone="light"
-      aria-labelledby="curtain-title"
     >
       <div className="curtain-stage">
-        <MaskedHeading id="curtain-title" className="curtain-title" start="top 88%">
+        <MaskedHeading as="p" className="curtain-title" start="top 88%">
           The Ionis Grand
         </MaskedHeading>
         <span className="curtain-horizon" aria-hidden="true" />

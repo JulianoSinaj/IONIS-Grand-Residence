@@ -1,14 +1,16 @@
 "use client";
 
-import { type FormEvent, useId, useRef, useState, useEffect } from "react";
+import { type ChangeEvent, type FormEvent, useId, useRef, useState, useEffect } from "react";
 import { useCopy, useLang } from "@/components/copy/copy-provider";
+import { LocalLink } from "@/components/ui/local-link";
 import { Magnetic } from "@/components/ui/magnetic";
 import { ChoicePicker, type CountryNames, CountryPicker } from "@/components/ui/pickers";
+import { RefundLink } from "@/components/ui/refund-link";
 import { EMAIL, type Interest, INTERESTS, PHONE } from "@/lib/contact";
 import { fill, say } from "@/lib/copy/words";
 
-/** In the order the form asks for them, which is also the order they are checked. */
-const FIELDS = ["name", "surname", "email", "prefix", "phone", "country", "interest"] as const;
+/** Everything that is checked, in the order the form asks. Prefix and phone only count once a number is typed. */
+const FIELDS = ["name", "email", "prefix", "phone", "interest", "consent"] as const;
 type Field = (typeof FIELDS)[number];
 type Phase =
   | { name: "writing"; problem?: string; field?: Field }
@@ -17,7 +19,10 @@ type Phase =
 
 const isField = (value: unknown): value is Field => (FIELDS as readonly unknown[]).includes(value);
 
-/** The full enquiry: who, how to reach them, and what they are after. Says "sent" only when it was. */
+/** The send button leaves with the form, so focus moves to the answer. */
+const focusOnArrival = (node: HTMLElement | null) => node?.focus();
+
+/** A name, an email and an interest are needed; the rest is the visitor's choice. Says "sent" only when it was. */
 export function ContactForm({ countries }: { countries: CountryNames }) {
   const lang = useLang();
   const copy = useCopy("form");
@@ -50,26 +55,27 @@ export function ContactForm({ countries }: { countries: CountryNames }) {
     if (phase.name === "sending") return;
     const data = new FormData(event.currentTarget);
     const value = (key: string) => String(data.get(key) ?? "").trim();
+    const phone = value("phone");
     const entry = {
       name: value("name"),
       surname: value("surname"),
       email: value("email"),
-      prefix,
-      phone: value("phone"),
+      prefix: phone ? prefix : "",
+      phone,
       country,
       interest,
       message: value("message"),
+      consent: data.has("consent"),
       website: value("website"),
       language: lang,
     };
     const valid: Record<Field, boolean> = {
       name: !!entry.name,
-      surname: !!entry.surname,
       email: EMAIL.test(entry.email),
-      prefix: !!prefix,
-      phone: PHONE.test(entry.phone),
-      country: !!country,
+      prefix: !phone || !!prefix,
+      phone: !phone || PHONE.test(phone),
       interest: !!interest,
+      consent: entry.consent,
     };
     const missing = FIELDS.find((field) => !valid[field]);
     if (missing) return stop(missing);
@@ -94,50 +100,62 @@ export function ContactForm({ countries }: { countries: CountryNames }) {
 
   if (phase.name === "sent") {
     return (
-      <div className="enquiry-sent" role="status">
+      <div ref={focusOnArrival} className="enquiry-sent" role="status" tabIndex={-1}>
         <p className="enquiry-sent-title">{copy.thanks}</p>
         <p className="contact-lead">{fill(copy.sent, { email: phase.to })}</p>
       </div>
     );
   }
 
-  const clear = () => {
-    if (problem?.problem) setPhase({ name: "writing" });
+  /** A problem stays until its own field is edited. The phone and its prefix answer for each other. */
+  const clear = (edited: string) => {
+    if (!problem?.problem) return;
+    const { field } = problem;
+    const paired = [field, edited].every((name) => name === "prefix" || name === "phone");
+    if (!field || field === edited || paired) setPhase({ name: "writing" });
   };
   const flagged = (field: Field) => ({
     invalid: problem?.field === field,
     describedBy: problem?.field === field ? `${id}-problem` : undefined,
   });
   const input = (field: Field) => ({
+    id: `${id}-${field}`,
     name: field,
     "data-field": field,
-    required: true,
     "aria-invalid": problem?.field === field || undefined,
     "aria-describedby": flagged(field).describedBy,
   });
-  const choose = (set: (value: string) => void) => (value: string) => {
+  const choose = (field: string, set: (value: string) => void) => (value: string) => {
     set(value);
-    clear();
+    clear(field);
+  };
+
+  const edit = (event: ChangeEvent<HTMLFormElement>) => {
+    const field: EventTarget = event.target;
+    if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) clear(field.name);
   };
 
   return (
-    <form ref={form} className="enquiry" onSubmit={send} onChange={clear} noValidate>
+    <form ref={form} className="enquiry" onSubmit={send} onChange={edit} noValidate>
       <div className="enquiry-row">
-        <label className="enquiry-field">
+        <label className="enquiry-field" htmlFor={`${id}-name`}>
           <span>{copy.name}</span>
-          <input {...input("name")} autoComplete="given-name" maxLength={60} />
+          <input {...input("name")} required autoComplete="given-name" maxLength={60} />
         </label>
-        <label className="enquiry-field">
-          <span>{copy.surname}</span>
-          <input {...input("surname")} autoComplete="family-name" maxLength={60} />
+        <label className="enquiry-field" htmlFor={`${id}-surname`}>
+          <span>
+            {copy.surname} <em>{copy.optional}</em>
+          </span>
+          <input id={`${id}-surname`} name="surname" autoComplete="family-name" maxLength={60} />
         </label>
       </div>
 
       <div className="enquiry-row">
-        <label className="enquiry-field">
+        <label className="enquiry-field" htmlFor={`${id}-email`}>
           <span>{copy.email}</span>
           <input
             {...input("email")}
+            required
             type="email"
             inputMode="email"
             autoComplete="email"
@@ -147,20 +165,22 @@ export function ContactForm({ countries }: { countries: CountryNames }) {
           />
         </label>
         <div className="enquiry-field">
-          <label htmlFor={`${id}-phone`}>{copy.phone}</label>
+          <label htmlFor={`${id}-phone`}>
+            {copy.phone} <em>{copy.optional}</em>
+          </label>
           <div className="enquiry-phone">
             <CountryPicker
               name="prefix"
               label={copy.prefix}
               names={countries}
               dial
+              optional
               value={prefix}
-              onChange={choose(setPrefix)}
+              onChange={choose("prefix", setPrefix)}
               {...flagged("prefix")}
             />
             <input
               {...input("phone")}
-              id={`${id}-phone`}
               type="tel"
               inputMode="tel"
               autoComplete="tel-national"
@@ -172,34 +192,59 @@ export function ContactForm({ countries }: { countries: CountryNames }) {
 
       <div className="enquiry-row">
         <div className="enquiry-field">
-          <span aria-hidden="true">{copy.country}</span>
+          <label htmlFor={`${id}-country`}>
+            {copy.country} <em>{copy.optional}</em>
+          </label>
           <CountryPicker
+            id={`${id}-country`}
             name="country"
             label={copy.country}
             names={countries}
+            optional
             value={country}
-            onChange={choose(setCountry)}
-            {...flagged("country")}
+            onChange={choose("country", setCountry)}
           />
         </div>
         <div className="enquiry-field">
-          <span id={`${id}-interest`}>{copy.interest}</span>
+          <label id={`${id}-interest-label`} htmlFor={`${id}-interest`}>
+            {copy.interest}
+          </label>
           <ChoicePicker
+            id={`${id}-interest`}
             name="interest"
-            labelledBy={`${id}-interest`}
+            labelledBy={`${id}-interest-label`}
             options={INTERESTS.map((value) => ({ value, label: copy.interests[value] }))}
             value={interest}
-            onChange={choose((value) => setInterest(value as Interest))}
+            onChange={choose("interest", (value) => setInterest(value as Interest))}
             {...flagged("interest")}
           />
         </div>
       </div>
 
-      <label className="enquiry-field">
+      <label className="enquiry-field" htmlFor={`${id}-message`}>
         <span>
           {copy.message} <em>{copy.optional}</em>
         </span>
-        <textarea name="message" rows={4} maxLength={2000} />
+        <textarea id={`${id}-message`} name="message" rows={4} maxLength={2000} />
+      </label>
+
+      {/* The documents open in a new tab: leaving this page would empty the form. */}
+      <label className="enquiry-consent" htmlFor={`${id}-consent`}>
+        <input {...input("consent")} required type="checkbox" />
+        <span>
+          {fill(copy.consent, {
+            privacy: (
+              <LocalLink href="/privacy-policy" target="_blank" prefetch={false}>
+                {copy.privacy}
+              </LocalLink>
+            ),
+            terms: (
+              <LocalLink href="/terms-and-conditions" target="_blank" prefetch={false}>
+                {copy.terms}
+              </LocalLink>
+            ),
+          })}
+        </span>
       </label>
 
       {/* Left empty by people, filled in by scripts. */}
@@ -214,6 +259,7 @@ export function ContactForm({ countries }: { countries: CountryNames }) {
           {phase.name === "sending" ? copy.sending : copy.send}
         </button>
       </Magnetic>
+      <RefundLink newTab className="enquiry-refund" />
     </form>
   );
 }

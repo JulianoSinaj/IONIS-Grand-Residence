@@ -72,7 +72,12 @@ export function Altitude({ version }: { version: Version }) {
 
   const action = (
     <Magnetic className="enter-pull" pull={0.18}>
-      <button type="button" className="pill pill-solid enter-pill" onClick={enter}>
+      <button
+        type="button"
+        className="pill pill-solid enter-pill"
+        aria-label={`Enter Floorplate, Tower ${tower}, level ${active}`}
+        onClick={enter}
+      >
         Enter Floorplate
         <ArrowRight className="pill-arrow-right" size={16} strokeWidth={1.75} aria-hidden />
       </button>
@@ -101,7 +106,7 @@ export function Altitude({ version }: { version: Version }) {
         {version === "cut" ? <CutScene altitude={altitude} /> : null}
 
         <div className="deck-head">
-          <MaskedHeading id="alt-title" className="deck-title" start="top 88%">
+          <MaskedHeading as="h1" id="alt-title" className="deck-title" start="top 88%">
             Choose your <em>altitude</em>
           </MaskedHeading>
         </div>

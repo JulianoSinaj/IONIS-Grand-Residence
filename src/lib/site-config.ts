@@ -8,6 +8,7 @@
  */
 
 import type { Copy } from "@/lib/copy/en";
+import { REFUND_CONFIRMED } from "@/lib/refund";
 
 type SiteConfig = {
   siteUrl: string;
@@ -34,6 +35,22 @@ type SiteConfig = {
   /** Where the Instagram row leads: a profile or a single reel. */
   instagram: string;
   sameAs: string[];
+  /** Who runs the site, as the foot of every page and the legal pages name them. */
+  legal: {
+    /** The registered company name. */
+    entity: string;
+    /** NIPT, the Albanian tax number. */
+    taxId: string;
+    /** The registered office, which may differ from the sales gallery in `location`. */
+    address: string;
+    /** For legal mail. Inquiries go to `email` above. */
+    email: string;
+    phone: string;
+    /** The service behind REQUEST_WEBHOOK_URL, named in the privacy policy. */
+    inquiryProvider: string;
+    /** How long an inquiry is kept after the last exchange, in months. */
+    retentionMonths: string;
+  };
   verification: { google: string; bing: string };
   /** Pages for the sitemap: "/", "/residences". No trailing slash. */
   routes: string[];
@@ -74,13 +91,27 @@ export const siteConfig: SiteConfig = {
   // Full profile addresses: "https://www.instagram.com/…", "https://www.linkedin.com/company/…".
   sameAs: [],
 
+  // TODO: swap on launch. The registered company. Fill each in here, once: the foot
+  // of every page, the terms and the privacy policy follow, in every language.
+  // A value in [BRACKETS] shows on the page as a marked gap; an empty one has no row.
+  legal: {
+    entity: "[LEGAL_ENTITY_NAME]",
+    taxId: "[NIPT_TAX_ID]",
+    address: "[REGISTERED_ADDRESS]",
+    email: "[LEGAL_EMAIL]",
+    phone: "[PHONE_NUMBER]",
+    inquiryProvider: "[INQUIRY_PROVIDER]",
+    retentionMonths: "[RETENTION_MONTHS]",
+  },
+
   // Set in the environment, see `.env.example`.
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION || "",
     bing: process.env.BING_SITE_VERIFICATION || "",
   },
 
-  routes: ["/", "/residences", "/amenities", "/contact", "/faq"],
+  // The refund policy joins once its figures are confirmed: until then it is a draft.
+  routes: ["/", "/residences", "/amenities", "/contact", "/faq", "/privacy-policy", "/terms-and-conditions", "/cookie-policy", "/accessibility", ...(REFUND_CONFIRMED ? ["/refund-policy"] : [])],
 };
 
 /** "/residences" → "https://…/residences". Home has no trailing slash, like its canonical. */

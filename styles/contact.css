@@ -301,14 +301,15 @@ a.channel:focus-visible {
   width: 100%;
   min-height: 3rem;
   padding: 0.5rem 0;
-  border-bottom: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-field);
   border-radius: 0;
   background: none;
   font-family: var(--face-display);
   font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
   color: var(--ink);
   caret-color: var(--accent);
-  outline: none;
+  /* The gold line below marks focus; this one appears where colors are forced. */
+  outline: 2px solid transparent;
   transition:
     border-color var(--dur-hover) var(--ease-touch),
     box-shadow var(--dur-hover) var(--ease-touch);
@@ -322,8 +323,84 @@ a.channel:focus-visible {
   border-color: var(--accent);
   box-shadow: 0 1px 0 var(--accent);
 }
+/* A button has no caret, so the keyboard gets a full ring. */
+.enquiry-field .picker:focus-visible {
+  outline-color: var(--focus);
+  outline-offset: 4px;
+}
+.enquiry-sent:focus {
+  outline: none;
+}
 .enquiry-field [aria-invalid="true"] {
   border-color: oklch(0.52 0.16 38);
+}
+
+/* Consent: the whole line ticks the box, except its two links. */
+.enquiry-consent {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  font-size: var(--type-body);
+  line-height: 1.5;
+  cursor: pointer;
+}
+.enquiry-consent input {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-stone);
+  appearance: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-hover) var(--ease-touch),
+    border-color var(--dur-hover) var(--ease-touch);
+}
+.enquiry-consent input::before {
+  content: "";
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--action-ink);
+  clip-path: polygon(12% 48%, 2% 59%, 38% 92%, 98% 20%, 87% 10%, 37% 70%);
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity var(--dur-press) var(--ease-touch),
+    transform var(--dur-hover) var(--ease-touch);
+}
+.enquiry-consent input:checked {
+  border-color: var(--action);
+  background: var(--action);
+}
+.enquiry-consent input:checked::before {
+  opacity: 1;
+  transform: none;
+}
+.enquiry-consent input[aria-invalid="true"] {
+  border-color: oklch(0.52 0.16 38);
+  box-shadow: 0 0 0 1px oklch(0.52 0.16 38);
+}
+.enquiry-consent a {
+  padding-block: 0.375rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+@media (hover: hover) and (pointer: fine) {
+  .enquiry-consent a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+@media (forced-colors: active) {
+  .enquiry-consent input {
+    appearance: auto;
+  }
 }
 
 /* ── Drop-downs ────────────────────────────────────────────────── */
@@ -410,15 +487,32 @@ a.channel:focus-visible {
   flex: none;
   min-height: 3rem;
   padding: 0 1rem;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-field);
   background: none;
   font-size: 1rem;
   color: var(--ink);
   caret-color: var(--accent);
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
+.picker-search::placeholder {
+  color: var(--ink-muted);
 }
 .picker-search:focus {
   border-color: var(--accent);
+}
+.picker-clear {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color var(--dur-hover) var(--ease-touch);
+}
+.picker-clear:is(:hover, :focus-visible) {
+  color: var(--ink);
 }
 .picker-none:not(:empty) {
   padding: 1rem;
@@ -445,6 +539,7 @@ a.channel:focus-visible {
 }
 .picker-item[data-highlighted] {
   background: var(--frost-200);
+  box-shadow: inset 2px 0 0 var(--accent);
 }
 .picker-code {
   margin-left: auto;
@@ -465,7 +560,9 @@ a.channel:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .picker-popup,
-  .picker > svg {
+  .picker > svg,
+  .enquiry-consent input,
+  .enquiry-consent input::before {
     transition: none;
   }
 }
@@ -477,7 +574,7 @@ a.channel:focus-visible {
     grid-template-columns: auto minmax(0, 1fr);
     gap: clamp(0.75rem, 1.8svh, 1.5rem) 1.5rem;
   }
-  .enquiry > :is(.enquiry-row, .enquiry-field) {
+  .enquiry > :is(.enquiry-row, .enquiry-field, .enquiry-consent) {
     grid-column: 1 / -1;
   }
   .enquiry-field {
@@ -516,6 +613,11 @@ a.channel:focus-visible {
 .enquiry-pull {
   justify-self: start;
 }
+/* Close under the button it belongs to. */
+.enquiry-refund {
+  justify-self: start;
+  margin-top: -1.25rem;
+}
 .enquiry-send {
   min-height: 3.25rem;
   padding-inline: 1.75rem;
@@ -533,6 +635,10 @@ a.channel:focus-visible {
   }
   .enquiry-pull {
     grid-area: 6 / 1;
+  }
+  .enquiry-refund {
+    grid-area: 7 / 1 / 8 / 3;
+    margin-block: -0.75rem -0.5rem;
   }
   .enquiry-send {
     min-height: 2.875rem;

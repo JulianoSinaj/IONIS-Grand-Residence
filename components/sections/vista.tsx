@@ -1,5 +1,6 @@
 import { getImageProps } from "next/image";
 import type { ReactNode } from "react";
+import { RenderNote } from "@/components/ui/render-note";
 
 type VistaProps = {
   /** A short name for what is in the picture, then `<em>` with one plain line. */
@@ -41,6 +42,7 @@ export function Vista({ title, src, alt, sizes, position, wide, className, origi
       <div className="vista-words">
         <h2 className="vista-title">{title}</h2>
       </div>
+      <RenderNote />
     </div>
   );
 }

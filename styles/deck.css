@@ -8,7 +8,7 @@
 .deck-stage {
   --stage-h: max(100svh, 36rem);
   --head: calc(8.25rem + env(safe-area-inset-top, 0px));
-  --controls: calc(13.75rem + env(safe-area-inset-bottom, 0px));
+  --controls: calc(15rem + env(safe-area-inset-bottom, 0px));
   --frame-h: min(
     calc(var(--stage-h) - var(--head) - var(--controls)),
     calc((100vw - 1.5rem) * 2.459)
@@ -433,7 +433,7 @@
   padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 1fr auto auto;
+  grid-template-rows: 1fr auto auto auto;
   gap: 0.625rem;
 }
 .thumb-zone > :not(.wheel) {
@@ -442,8 +442,8 @@
 .wheel {
   position: relative;
   overflow: clip;
-  -webkit-mask-image: linear-gradient(to right, transparent, black 22%, black 78%, transparent);
-  mask-image: linear-gradient(to right, transparent, black 22%, black 78%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
 .wheel-track {
   display: flex;
@@ -549,6 +549,14 @@
   .hud-dot {
     margin-inline: 0.25rem;
   }
+}
+/* The marks are examples: said right under them. */
+.thumb-sample {
+  margin-top: -0.125rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--ink-muted);
 }
 .enter-pull {
   justify-self: stretch;
@@ -686,8 +694,14 @@
   .hud-rows {
     display: grid;
     gap: 0.75rem;
-    margin-block: 1.5rem;
+    margin-block: 1.5rem 0.5rem;
     font-size: var(--type-body);
+  }
+  .hud-sample {
+    margin-bottom: 1.5rem;
+    font-size: 0.75rem;
+    text-align: right;
+    color: var(--ink-muted);
   }
   .hud-rows > div {
     display: flex;

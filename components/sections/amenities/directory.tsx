@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { LocalLink } from "@/components/ui/local-link";
 import { Magnetic } from "@/components/ui/magnetic";
 import { MaskedHeading } from "@/components/ui/masked-heading";
+import { RefundLink } from "@/components/ui/refund-link";
 import { currentCopy } from "@/lib/copy";
 import type { Copy } from "@/lib/copy/en";
 import { Title } from "@/lib/copy/words";
@@ -61,6 +62,7 @@ export async function Directory() {
             <ArrowRight size={15} strokeWidth={1.75} aria-hidden />
           </LocalLink>
         </Magnetic>
+        <RefundLink />
       </div>
     </section>
   );

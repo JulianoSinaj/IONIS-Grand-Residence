@@ -66,11 +66,10 @@
   pointer-events: auto;
 }
 .site-nav[data-hidden="true"] .site-bar:not(:focus-within) {
+  /* Out of sight but not `visibility: hidden`, or Tab could never bring it back. */
   transform: translateY(-100%);
-  visibility: hidden;
   transition:
     transform 300ms var(--ease-silk),
-    visibility 0s 300ms,
     background-color 300ms var(--ease-touch),
     border-color 300ms var(--ease-touch),
     box-shadow 300ms var(--ease-touch),

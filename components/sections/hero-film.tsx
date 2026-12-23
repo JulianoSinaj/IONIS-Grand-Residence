@@ -39,8 +39,9 @@ const DISSOLVE_MS = 1400;
  * The home page's film, laid over the poster in the hero's frame.
  * The film loops with a dissolve instead of a hard cut: the last frame is held
  * on a canvas while the video rewinds underneath it.
+ * Screen readers meet it by its `label` once it plays, never while only the poster shows.
  */
-export function HeroFilm() {
+export function HeroFilm({ label }: { label: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const paused = useRef(false);
@@ -106,6 +107,7 @@ export function HeroFilm() {
     };
     const reveal = () => {
       video.dataset.ready = "";
+      video.removeAttribute("aria-hidden");
     };
 
     video.addEventListener("loadedmetadata", ready, { once: true });
@@ -130,6 +132,7 @@ export function HeroFilm() {
       video.removeEventListener("loadedmetadata", ready);
       video.removeEventListener("playing", reveal);
       delete video.dataset.ready;
+      video.setAttribute("aria-hidden", "true");
       video.pause();
       video.removeAttribute("src");
       video.load();
@@ -144,8 +147,8 @@ export function HeroFilm() {
         muted
         playsInline
         preload="metadata"
+        aria-label={label}
         aria-hidden="true"
-        tabIndex={-1}
         disablePictureInPicture
         disableRemotePlayback
       />

@@ -411,6 +411,10 @@
   line-height: 1.65;
   color: var(--ink-muted);
 }
+/* Close under the button it belongs to. */
+.directory-foot .quiet-link {
+  margin-top: -0.75rem;
+}
 .directory-list li {
   position: relative;
   display: grid;
@@ -482,5 +486,14 @@
   .directory-list li {
     min-height: 0;
     padding-block: clamp(0.4rem, 1.05svh, 0.8rem);
+  }
+}
+/* Tablets on their side: one line each, or the board outgrows its chapter. */
+@media (min-width: 64rem) and (max-width: 74.99rem) {
+  .directory-list li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .directory-about {
+    display: none;
   }
 }

@@ -10,6 +10,8 @@ import { COUNTRIES, type Country } from "@/lib/countries";
 /** Drop-downs for the enquiry form. Their popups carry the light tone, as they leave the section's tree. */
 
 type Shared = {
+  /** For the `<label>` that names the control. */
+  id?: string;
   /** Also marks the control the form focuses when the value is missing. */
   name: string;
   value: string;
@@ -41,15 +43,23 @@ const matches = (country: Country, query: string) => {
 
 /** A searchable list of countries with flags: either the dialling prefix or the country itself. */
 export function CountryPicker({
+  id,
   name,
   value,
   onChange,
   invalid,
   describedBy,
   dial = false,
+  optional = false,
   label,
   names,
-}: Shared & { dial?: boolean; label: string; names: CountryNames }) {
+}: Shared & {
+  dial?: boolean;
+  /** Not needed to send the form, so a choice can also be taken back. */
+  optional?: boolean;
+  label: string;
+  names: CountryNames;
+}) {
   const lang = useLang();
   const copy = useCopy("form");
   const countries = useMemo(
@@ -71,10 +81,11 @@ export function CountryPicker({
       autoHighlight
     >
       <Combobox.Trigger
+        id={id}
         className={dial ? "picker picker-dial" : "picker"}
         data-field={name}
         aria-label={selected ? `${label}: ${selected.label}${dial ? ` ${selected.dial}` : ""}` : label}
-        aria-required="true"
+        aria-required={!optional}
         aria-invalid={invalid || undefined}
         aria-describedby={describedBy}
       >
@@ -97,6 +108,11 @@ export function CountryPicker({
               placeholder={dial ? copy.searchPrefix : copy.searchCountry}
               aria-label={dial ? copy.searchPrefix : copy.searchCountry}
             />
+            {optional ? (
+              <Combobox.Clear className="picker-clear" tabIndex={0} aria-label={`${copy.leaveEmpty}: ${label}`}>
+                {copy.leaveEmpty}
+              </Combobox.Clear>
+            ) : null}
             <Combobox.Empty className="picker-none">{copy.noCountry}</Combobox.Empty>
             <Combobox.List className="picker-list" data-lenis-prevent>
               {(country: Country) => (
@@ -119,6 +135,7 @@ export function CountryPicker({
 
 /** A short list of choices, none picked until the visitor picks one. */
 export function ChoicePicker({
+  id,
   name,
   value,
   onChange,
@@ -135,6 +152,7 @@ export function ChoicePicker({
       onValueChange={(next: string | null) => onChange(next ?? "")}
     >
       <Select.Trigger
+        id={id}
         className="picker"
         data-field={name}
         aria-labelledby={labelledBy}

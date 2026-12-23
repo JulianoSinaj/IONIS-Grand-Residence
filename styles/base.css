@@ -85,9 +85,18 @@
     color: var(--obsidian-950);
   }
 
+  /* Gold on blue, brass on white: `--focus` follows the chapter's tone. */
   :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 4px;
+  }
+  /* Focused only by the skip link: a ring round the whole page says nothing. */
+  main:focus {
+    outline: none;
+  }
+  /* A focused control never stops under the bar, which returns on the way up. */
+  :where(a, button, input, textarea, [role="slider"]) {
+    scroll-margin-block: 5.5rem 1.5rem;
   }
 }
 
@@ -111,16 +120,28 @@
     z-index: calc(var(--z-nav) + 1);
     left: var(--gutter);
     top: 0.75rem;
-    padding: 0.75rem 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
     border-radius: var(--radius-pill);
-    background: var(--champagne-300);
-    color: var(--obsidian-950);
+    /* Blue with a gold ring: one of the two stands out on every chapter. */
+    background: var(--obsidian-950);
+    color: var(--ivory);
     font-size: var(--type-label);
     font-weight: 600;
     transform: translateY(-200%);
+    transition: transform var(--dur-hover) var(--ease-reveal);
   }
   .skip-link:focus {
     transform: none;
+    outline: 2px solid var(--champagne-300);
+    outline-offset: -2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skip-link {
+      transition: none;
+    }
   }
 
   /* Frosted architectural glass. Pair with `backdrop-blur-xl`. */

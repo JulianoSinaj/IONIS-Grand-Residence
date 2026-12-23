@@ -17,11 +17,17 @@ const NAMED = new Set([1, 5, 10, 15, 20, 25, 28]);
 /** Marks sit at mid-storey, half a floor under the line that tops it. */
 const HALF = 0.5;
 
+type RailProps = {
+  altimeter: Altimeter;
+  /** Enter or Space opens the floor the marker is on. */
+  onEnter: () => void;
+};
+
 /**
  * The elevation rail: an altimeter whose ticks share the tower's floor lines.
  * Ticks lean out toward the pointer; a drag goes from floor to floor under it.
  */
-export function Rail({ altimeter }: { altimeter: Altimeter }) {
+export function Rail({ altimeter, onEnter }: RailProps) {
   const { level, active } = altimeter;
   const { copy, describe } = useDeckWords();
   const [hover, setHover] = useState<number | null>(null);
@@ -50,6 +56,10 @@ export function Rail({ altimeter }: { altimeter: Altimeter }) {
       data-cursor="level"
       data-held={held}
       onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          return onEnter();
+        }
         const next = levelForKey(event.key, altimeter.heading());
         if (next === null) return;
         event.preventDefault();

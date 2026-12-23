@@ -23,11 +23,12 @@ export function LabBar({ current }: { current: Version }) {
 
 /** Under the stage on every screen, and the whole of the index page. */
 export function LabList({ current }: { current?: Version }) {
+  const Heading = current ? "h2" : "h1";
   return (
     <section className="alt-foot" aria-labelledby="alt-foot-title">
-      <h2 id="alt-foot-title" className="alt-foot-title">
+      <Heading id="alt-foot-title" className="alt-foot-title">
         Choose your <em>altitude</em>: tri versione
-      </h2>
+      </Heading>
       <ol className="alt-foot-list">
         {VERSIONS.map((version) => (
           <li key={version.id}>

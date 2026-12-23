@@ -41,6 +41,7 @@ export function Telemetry({ altimeter, action }: { altimeter: Altimeter; action:
           <dd>{homes(active)}</dd>
         </div>
       </dl>
+      <p className="hud-sample">{copy.sample}</p>
       {action}
     </div>
   );

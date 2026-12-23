@@ -179,7 +179,7 @@ Also defined: `--type-hero`, `--type-display`, `--type-title` (Tailwind `text-he
 | Every other chapter | `--chapter-h: clamp(34rem, 72svh, 48rem)` (648px at 1440×900) | follows its content |
 | Still pictures (`Vista`, afternoon spa) | as the row above | `--still-h`: `60svh`, the picture itself still fixed to the whole screen |
 | Altitude deck `#tower` | `max(100svh, 36rem)` | same |
-| Contact form, contact info, inclusions, home sizes, questions pointer | follows its content (form: at least `--chapter-h`) | follows its content |
+| Contact form, contact info, inclusions, home sizes, questions pointer, legal text | follows its content (form: at least `--chapter-h`) | follows its content |
 
 New chapters use `var(--chapter-h)`, never their own height. On the home page the story's picture and frieze make one `--chapter-h` together.
 
@@ -200,6 +200,10 @@ New chapters use `var(--chapter-h)`, never their own height. On the home page th
 | --- | --- | --- |
 | Page opening | `Hero` | §8. Never invent another |
 | Page close | `Curtain` | "The Ionis Grand · Vlora Waterfront · Ionian Sea", light tone, last child of `main` |
+| Legal document | `LegalPage` | Hero, then numbered clauses beside contents that follow the reader. Words are a `Legal` in `lib/copy`; `values` fills `{names}`; an unconfirmed detail shows as `.legal-gap` |
+| Company details | `BusinessDetails`, `LegalDetail` | Name, NIPT, registered address, legal email, phone, all from `siteConfig.legal`; labels in `shell.company`. At the foot of every page, in the terms and in the privacy policy. Never write one of these values anywhere else |
+| Policy links at the foot | `LegalLinks` | A real `<footer>` after `main`, mounted once in the layout. A new policy: one line in `POLICIES`, its word in `shell` |
+| Refund note by a button | `RefundLink` | Under every button that starts an inquiry: form, dossier, amenities, questions. `newTab` beside a form being filled |
 | First-visit reset | `Fresh` | Wrap every page. Next (`cacheComponents`) keeps left pages alive; this remounts them |
 | Heading with line reveal | `MaskedHeading` (`id`, `start`, `as`) | Default `start="top 80%"`; chapters use `85–90%` |
 | Full-bleed held picture with a heading | `Vista` | `title` (a short name, then `<em>` with one plain line), `src`, `alt`, `sizes`, `position`, `wide`, `original`, `className="vista-band"` (low band on wide screens). The picture is always fixed to the screen, phones included (client, 2026-12-22); its heading moves with the page, by plain scroll and no script (client, 2026-12-23) |
@@ -216,9 +220,10 @@ New chapters use `var(--chapter-h)`, never their own height. On the home page th
 | Floor link into the deck | `LevelLink` / `visitLevel()` (`lib/deck.ts`) | |
 | Contact rows | `ContactChannels` with `contactChannels()`; `LocalTime` | Ruled rows on phones, two columns from 40rem, four from 64rem; gold rises from the foot on hover |
 | Dialogs, tabs, accordion, drawer | **Base UI** (`@base-ui/react`) | |
+| Cookie band and settings | `CookieConsent` (in the layout), `CookieSettingsButton` (last in `LegalLinks`) | §14. Always blue, gold horizon as its edge. The two answers weigh the same; the only solid button is "Save choices" |
 | Icons | Lucide, thin (1.25–1.75) | No emoji. Feature lists use `InclusionMark` drawings |
 
-`Strip` (home frieze: 29 Stories · Architecture by XDGA · Vlora Marina · Five-Star Hotel · Private Waterfront · Old Beach Park · Branded Residences) loops on its own clock (2.25s per fact), not on scroll.
+`Strip` (home frieze: 29 Stories · Architecture by XDGA · Vlora Marina · Five-Star Hotel · Vlora Waterfront · Old Beach Park) loops on its own clock (2.25s per fact), not on scroll.
 
 ---
 
@@ -341,6 +346,37 @@ Approved 2026-12-22. The building told as one day; white until noon, the spa as 
 2. `Faq` (light): `tower-pines-soft` picture (softened from `tower-pines`, used nowhere else), three topics (The building, Residences, Buying) in a segmented control whose fill slides by `layoutId`, accordion with the first question open, "Not answered here?" → `/contact`. Numbers come from `lib/building.ts`; no prices, dates or legal terms.
 3. Curtain.
 
+### `/terms-and-conditions`
+Linked from the footer and the contact form, not from the nav. One quiet page, no gallery or `Vista`.
+1. Hero "Terms *and conditions*", still `vlora-night` (position `62% 45%`, which lays the title along the sea horizon, above the city lights). The eyebrow is the date of the last change: change `updated` in the page whenever the text changes.
+2. `legal-doc` (light, follows its content): "What you see here, *and what you sign.*" Nine clauses: business details (`BusinessDetails`, through `parts`), use, intellectual property, renders and plans, prices and availability, inquiries and reservations, liability, governing law (Republic of Albania), changes and languages. The first sentence of each (`gist`) is set larger and carries the point. Contents stay in view from 64rem; a gold rule marks the clause being read.
+3. Curtain.
+
+### `/privacy-policy`
+Linked from the footer and the contact form's consent box.
+1. Hero "Privacy *policy*", still `promenade-night` (position `100% 28%`, so the title lies on open sky). The eyebrow is the date of the last change: move `UPDATED` in the page whenever the text changes.
+2. `LegalPage` "What we ask, *and why.*": eight clauses: who is responsible, what is collected, purpose, legal basis (GDPR and Albanian Law No. 124/2024, which replaced Law 9887/2008), retention, processors, rights, contact. Lists of facts are `rows` on a clause (`.legal-rows`): term, text, and the article it rests on.
+3. Curtain.
+
+It describes what the site does today: the inquiry form, `ionis-lang`, `ionis-consent`, hosting. A new form field, script or processor changes this page in the same commit.
+
+### `/refund-policy`
+1. Hero "If your plans *change*", `penthouse-evening`; on wide screens drawn in from the left so the guest stands clear of the title.
+2. `LegalPage` "What comes back, *and when.*": four clauses for hotel stays, four for residences (deposit, cancelling, changing, not refunded), one on how a refund is paid.
+3. Curtain.
+
+Its eleven figures live in `lib/refund.ts`, once for all languages. While any is empty it prints `[PLACEHOLDER]`, the page calls itself a draft, carries `noindex` and stays out of the sitemap; filling the last one lifts all of that.
+
+### `/cookie-policy`
+Linked from the footer, the consent band and its settings.
+1. Hero "Cookie *policy*", still `wardrobe` (things kept, in order, behind clear glass) at `50% 84%`, so the title lies on the dark drawers. Its own `.hero-light` holds the white shirts back on phones.
+2. `LegalPage` "What we keep, *and why.*": what a cookie is, what this site uses, changing the choice, the browser's own settings, links to other sites, changes. Two clauses carry more than words, through `parts`:
+   - **Table** (`CookieTable`): one table, three groups (Strictly necessary, Analytics, Marketing) with name, purpose, provider and duration. Below 48rem each row becomes a small block with its column names beside it.
+   - **Choice** (`CookieChoice`): what this browser has been told, updated live, and the button that opens the settings.
+3. Curtain.
+
+The rows come from `lib/cookies.ts`, their words from `cookiePolicy` in `lib/copy`. Analytics and marketing hold one marked placeholder each, because no service is chosen. Before a script enters `lib/consent-scripts.ts`: fill in its real rows, move `POLICY_DATE`, and raise `VERSION` in `lib/consent.ts` if a category changes meaning.
+
 ---
 
 ## 10. The deck
@@ -363,9 +399,9 @@ Approved 2026-12-22. The building told as one day; white until noon, the spa as 
 ### Zones
 | Levels | Zone | Pill lands on |
 | --- | --- | --- |
-| 01–02 | Grand Lobby & Podium | 1 |
+| 01–02 | Grand Lobby & Podium (only "lobby" in the other languages: "podium" reads as a winners' stand) | 1 |
 | 03–08 | The Ionis Hotel Suites | 6 |
-| 09–26 | Private Branded Residences | 18 |
+| 09–26 | Private Residences | 18 |
 | 27–28 | Sky Penthouse Collection | 28 |
 
 The deck opens on level 22.
@@ -432,6 +468,7 @@ press 0.14 · hover 0.22 · panel 0.42 · panel exit 0.3 · day/night 1.7 · rev
 | Text link / row | arrow slides 3px; a gold hairline draws under rows (520ms) |
 | Menu index | `clip-path` wipes down 620ms; monogram settles in, links rise 14px, staggered 55ms |
 | Nav | 300ms slide, `silkExit` |
+| Cookie band | rises from the foot 420ms, leaves 300ms, `silkExit`. Settings: sheet from below on phones, 14px rise from 40rem. Reduced motion: fades |
 
 Body copy, list rows and form fields do not move.
 
@@ -482,9 +519,15 @@ No Lenis, no films (not even downloaded), no scrub, no line reveals. Pictures st
 - Lobby, fitness room, restaurant, roof lounge, infinity pool with cabanas, open-air evening bar, yachting from the marina, housekeeping and upkeep, spa with massages and treatments, security day and night, covered parking with lifts to the floors.
 - The real building is **three attached towers** sharing levels 0–6; one stops at 6, one at 14, one continues to 29.
 
-**Not confirmed, so never named or shown:** tennis (in the promenade render), 24h concierge, valet, EV charging, rental management, children's area, meeting room, private storage. Which yachting service (trips or berths) is open.
+**Not confirmed, so never named or shown:** "branded residences" (no partner brand; removed 2026-12-23), tennis (in the promenade render), 24h concierge, valet, EV charging, rental management, children's area, meeting room, private storage. Which yachting service (trips or berths) is open.
 
-**Illustrative:** layouts, areas, availability. Labelled so in the deck, the homes intro and the FAQ. Prices and the completion date are not published.
+**Claims (2026-12-23).** The full reading is in the terms; the copy must not say more than they do.
+- No absolutes about space, views, answers or finish ("no limits", "every question", "down to the last detail"). No "private waterfront": the shore is not confirmed as private.
+- What a residence includes is "planned", and only the signed contract sets it: never "comes with", never "final" for the dossier.
+- Horizon distances and view angles say "about". Dates are estimates. The hotel's stars are "planned, subject to official classification" wherever the hotel is explained.
+- `shell.illustrative` stands at the foot of every page and covers pictures, plans, areas, views and availability.
+
+**Illustrative:** layouts, areas, availability. Labelled so in the deck, the homes intro and the FAQ. "Sample availability" (`deck.sample`) stands beside every available, reserved or sold mark; remove it only when `LEDGER` in `lib/building.ts` holds real sales data. Prices and the completion date are not published.
 
 ---
 
@@ -492,9 +535,31 @@ No Lenis, no films (not even downloaded), no scrub, no line reveals. Pictures st
 
 - Contact details live only in `src/lib/site-config.ts` (`email`, `phone`, `whatsapp`, `instagram`); the WhatsApp greeting is `whatsapp` in `lib/copy`. An empty field shows "Available soon".
 - `/api/contact` posts to `REQUEST_WEBHOOK_URL` and answers ok only if the webhook accepts; without it the form says enquiries are not open. Hidden `website` field traps bots. Body limit 6000 characters.
-- Required (client, 2026-12-23): name, surname, email, phone prefix and number, country of residence, "I am interested in". Only the message is optional. The form and `/api/contact` check the same rules.
+- Required: name, email, "I am interested in", and the consent box below. Optional, and marked so: surname, phone, country of residence, message (data-minimisation review, 2026-12-23; replaces the same day's rule that only the message was optional). A phone number needs its prefix; a prefix without a number is not sent. Optional drop-downs offer "Leave empty". The form and `/api/contact` check the same rules.
+- Nothing typed into the form is kept in the browser. The site stores only the language picked by hand (a cookie, one year) and the cookie choice (`ionis-consent` in localStorage: yes or no per category).
+- Consent (client, 2026-12-23): a required box, never pre-ticked, after the message: "I agree to the Privacy Policy and Terms & Conditions". It links to `/privacy-policy` and `/terms-and-conditions` in a new tab, so the form keeps what was typed.
 - Choices: interest (`Residence`, `Hotel suite`, `Investment`, `Something else`, none preselected except from a residence dossier), in `lib/contact.ts`; the team always receives these English words, plus the visitor's `language`. No "Reply by", and every field is empty, with no example text (client, 2026-12-23). Countries and prefixes in `lib/countries.ts`, their translated names in `lib/copy/countries.ts` (`npm run countries`), flags (SVG, from `country-flag-icons`, MIT) in `public/flags`; drop-downs in `components/ui/pickers.tsx`.
 - The old request dialog and `/api/request` were removed; the contact page is the one way in.
+
+### Third-party content (audited 2026-12-23)
+
+**No page embeds anything from another company**, and none asks another server for a file. So there is no click-to-load placeholder: there is nothing to put behind one.
+
+| Looks external | What it is | Cookies |
+| --- | --- | --- |
+| Cormorant Garamond, Montserrat | `next/font/google` downloads them at build time; visitors get them from this site | none |
+| Films, including the Google-made `hero.mp4` | files in `public/video`, played by `<video>` | none |
+| Flags, icons, pictures | files in `public`, or drawn in the page | none |
+| WhatsApp, Instagram, the browsers' cookie help, `idp.al` | plain links: nothing is asked of them until someone clicks | theirs, after the click |
+| `REQUEST_WEBHOOK_URL` | called by our server, never by the browser | none |
+
+**Before adding a map, a player or a booking widget:** no request to it may leave before the visitor clicks. Show a still from `public` in the site's own style, with a button that names the service, and create the `<iframe>` on that click. A video first asks whether it can be a file in `public/video`. List what the service stores in `lib/cookies.ts`. Scripts go through `lib/consent-scripts.ts`.
+
+**Cookies (client, 2026-12-23)**
+- Until a visitor answers, nothing optional is requested. The band never covers the title, takes no focus and does not stop the page, which gains the band's height (`--cookie-h`) at its foot so no focused control hides beneath.
+- The choice lives in `localStorage` as `ionis-consent` (`lib/consent.ts`), with no expiry. Raise `VERSION` there when a category changes and everyone is asked again. Read it with `useConsent()`.
+- **Every analytics or marketing script goes in `lib/consent-scripts.ts`, never straight into a page.** `ConsentScripts` loads it once its category is allowed. The list is empty today.
+- Withdrawing a yes reloads the page, since a script that has run cannot be stopped. Cookies such a script left behind are not deleted: handle that when the first one is added.
 
 ---
 
@@ -510,7 +575,7 @@ No Lenis, no films (not even downloaded), no scrub, no line reveals. Pictures st
 
 ## 16. Accessibility and performance
 
-WCAG 2.2 AA. Skip link, landmarks, one `h1` per page. 2px visible focus. Touch targets ≥ 44px. Sliders speak their value ("Level 22, 74.8 meters, Private Branded Residences"). No hover-only affordances. `svh`/`dvh`/`lvh`, never a bare `vh` without one after it. No horizontal overflow, LCP < 2.5s, CLS ≈ 0. Security headers and image caching in `next.config.ts`.
+WCAG 2.2 AA. Skip link, landmarks, one `h1` per page. 2px visible focus. Touch targets ≥ 44px. A button or link names its object even when read alone; where the visible words are shorter, `aria-label` starts with those words and adds the rest ("Enter Floorplate, Level 22"). Sliders speak their value ("Level 22, 74.8 meters, Private Residences"). No hover-only affordances. `svh`/`dvh`/`lvh`, never a bare `vh` without one after it. Every picture's `alt` lives in `lib/copy`, in all five languages, and names who or what is in front. A hero film that only moves its still is `aria-hidden`, since the still's `alt` covers it; the home film shows more, so it carries `hero.film` as its label. No horizontal overflow, LCP < 2.5s, CLS ≈ 0. Security headers and image caching in `next.config.ts`.
 
 ---
 
@@ -555,10 +620,15 @@ public/         images/, images/renders/, video/, brand/, icons/
 ## 19. Open items
 
 - **Massing:** the deck draws a 28-level single wavy tower (`LEVELS = 28`) while the building is 29 floors (`STORIES`) and three towers. Three redesigns sit in `app/lab/altitude`; the client has not picked. So the deck says 28 where the site says 29.
+- **Cookie policy:** written by Claude, not by a lawyer; needs the same legal reading. `[ANALYTICS_COOKIE_ID]`, `[MARKETING_COOKIE_ID]`, their providers and durations wait for the client's choice of services.
+- **Legal pages:** the contact form's consent box links to `/privacy-policy` and `/terms-and-conditions`. The client must approve both texts before the form opens.
+- **Terms:** written by Claude, not by a lawyer. Before launch an Albanian lawyer must read them, and the five company details in `legal` in `site-config.ts` need their real values (marked gaps show at the foot of every page until then). They state that the Albanian text prevails over the translations: confirm.
+- **Privacy policy:** written by Claude, not by a lawyer; needs the same legal reading, including whether an EU representative is required. `inquiryProvider` and `retentionMonths` in `legal` in `site-config.ts` wait for the client.
+- **Refund policy:** eleven figures in `lib/refund.ts` wait for the client. The rules around them (deposit comes off the bill, move a deposit to another residence, deposit lost if the hold runs out) are Claude's draft, not confirmed facts: the client and a lawyer must approve them.
 - **Domain:** not set; canonical links point to `https://example.com` until `NEXT_PUBLIC_SITE_URL`.
 - **Launch details:** confirm the contact details in `site-config.ts` are the final ones; plot coordinates are rounded.
 - **Home:** the last two chapters (shore, questions) are to be revisited.
-- **Translations:** Italian, French and Spanish wait for a native speaker. Until then they open everywhere except the live site.
+- **Translations:** all five were reviewed line by line on 2026-12-23 and are open on the live site. No native speaker has read them yet.
 
 ---
 
@@ -568,7 +638,7 @@ Albanian (main), English, Italian, French, Spanish. Nine were considered; five w
 
 - **Addresses:** Albanian has no prefix (`/residences`); the others are `/en`, `/it`, `/fr`, `/es`. `/sq` and `/al` lead to Albanian.
 - **On arrival** the site opens by country: Albania and Kosovo in Albanian; Italian-, French- and Spanish-speaking countries in theirs; countries with several languages by the browser's; everyone else in English. A language picked by hand is kept for a year and wins. Addresses with a prefix never move anyone. Search engines and link previews are never moved either. The country comes from Vercel (`x-vercel-ip-country`), so on a local machine nobody is moved.
-- **`lib/languages.ts`** is the one list. `checked: false` hides a language from the live site (menu, sitemap, hreflang, arrival; its addresses lead to English). Set it to `true` once a native speaker has read the text.
+- **`lib/languages.ts`** is the one list. `checked: false` hides a language from the live site (menu, sitemap, hreflang, arrival; its addresses lead to English). All five are `true` since 2026-12-23.
 - **`lib/copy/en.ts`** sets the shape; the other files must match it. Headings are `[roman, italic]`; `{names}` in braces are filled in and must survive translation. Register: sq "ju", it "voi", fr "vous", es "usted". Vlora is Valona in Italian. Names stay: The Ionis Grand, The Ionis Hotel, Vlora Marina, XDGA.
 - **Chooser:** the current language as two letters in the bar, opening a list of names in their own language; one row of letters in the phone menu. No flags: a flag is a country, not a language.
 - **Layout:** text runs up to a third longer than the English. Titles that never wrap must be checked in Albanian and Spanish, the longest.

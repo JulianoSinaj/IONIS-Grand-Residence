@@ -20,6 +20,7 @@ export function ZonePills({ altimeter }: { altimeter: Altimeter }) {
             type="button"
             className="zone-pill"
             aria-pressed={on}
+            aria-label={`${copy.zones[zone.id].pill}, ${copy.zones[zone.id].about}, ${copy.level} ${zone.from}–${zone.to}`}
             onClick={() => altimeter.goTo(on ? altimeter.active : zone.visit)}
           >
             {on ? (

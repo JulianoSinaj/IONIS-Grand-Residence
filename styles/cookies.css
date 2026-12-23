@@ -1,0 +1,258 @@
+/* Cookies: the band at the foot of the screen, its settings. The button that reopens them is in `LegalLinks`. */
+
+/* ── Band ──────────────────────────────────────────────────────── */
+html:has(.cookie-banner) {
+  scroll-padding-bottom: calc(var(--cookie-h, 0px) + 1.5rem);
+}
+body:has(.cookie-banner) {
+  padding-bottom: var(--cookie-h, 0px);
+}
+.cookie-banner {
+  position: fixed;
+  z-index: var(--z-nav);
+  inset: auto 0 0;
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem max(var(--gutter), env(safe-area-inset-right, 0px))
+    calc(0.75rem + env(safe-area-inset-bottom, 0px)) max(var(--gutter), env(safe-area-inset-left, 0px));
+  color: var(--ink);
+  background: var(--surface);
+}
+/* The site's gold horizon, here the edge of the band. */
+.cookie-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--accent), transparent);
+}
+.cookie-text {
+  max-width: 62ch;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+.cookie-policy {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.35em;
+}
+.cookie-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem 0.625rem;
+}
+.cookie-answer {
+  padding-inline: 0.875rem;
+  border: 1px solid var(--line-strong);
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+}
+/* Phones: the two answers side by side, the third way under them. */
+.cookie-actions .quiet-link {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cookie-answer:hover {
+    border-color: var(--accent);
+  }
+}
+@media (min-width: 40rem) {
+  .cookie-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .cookie-actions .quiet-link {
+    margin-right: 0.5rem;
+  }
+  .cookie-answer {
+    padding-inline: 1.25rem;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 64rem) {
+  .cookie-banner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 3rem;
+    padding-block: 1.125rem;
+  }
+}
+
+/* ── Settings: a sheet from below on phones, a panel in the middle above that ── */
+.cookie-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-sheet);
+  background: oklch(0.172 0.045 259 / 0.64);
+  transition: opacity var(--dur-panel) var(--ease-silk);
+}
+.cookie-sheet {
+  position: fixed;
+  z-index: var(--z-sheet);
+  inset: auto 0 0;
+  max-height: calc(100dvh - 3rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem var(--gutter) calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  color: var(--ink);
+  background: var(--surface);
+  border-top: 1px solid var(--line-strong);
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  outline: none;
+  transition:
+    transform var(--dur-panel) var(--ease-silk),
+    opacity var(--dur-panel) var(--ease-silk);
+}
+.cookie-sheet[data-starting-style],
+.cookie-sheet[data-ending-style] {
+  transform: translateY(100%);
+}
+.cookie-backdrop[data-starting-style],
+.cookie-backdrop[data-ending-style] {
+  opacity: 0;
+}
+.cookie-sheet[data-ending-style],
+.cookie-backdrop[data-ending-style] {
+  /* On its way out it no longer takes the taps meant for the page. */
+  pointer-events: none;
+  transition-duration: 300ms;
+}
+.cookie-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cookie-title {
+  font-family: var(--face-display);
+  font-size: clamp(1.5rem, 6.4vw, 2rem);
+  font-weight: var(--weight-heading);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.cookie-title em {
+  font-weight: var(--weight-heading);
+  color: var(--accent);
+}
+.cookie-list {
+  margin-block: 1rem 1.5rem;
+  list-style: none;
+}
+.cookie-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1.5rem;
+  align-items: center;
+  padding-block: 1.125rem;
+  border-top: 1px solid var(--line);
+}
+.cookie-row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.cookie-name {
+  font-size: var(--type-body);
+  font-weight: 600;
+}
+/* The whole row answers to a tap, not only the small track. */
+label.cookie-name {
+  cursor: pointer;
+}
+label.cookie-name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.cookie-about {
+  grid-column: 1;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+.cookie-always,
+.cookie-switch {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.cookie-always {
+  font-size: var(--type-label);
+  color: var(--accent);
+}
+.cookie-switch {
+  position: relative;
+  width: 3rem;
+  height: 1.625rem;
+  padding: 0;
+  border: 1px solid var(--ink-muted);
+  border-radius: var(--radius-pill);
+  transition:
+    background-color var(--dur-hover) var(--ease-touch),
+    border-color var(--dur-hover) var(--ease-touch);
+}
+.cookie-switch[data-checked] {
+  background: var(--action);
+  border-color: var(--action);
+}
+.cookie-thumb {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-left: 0.1875rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink-muted);
+  transition:
+    transform var(--dur-hover) var(--ease-touch),
+    background-color var(--dur-hover) var(--ease-touch);
+}
+.cookie-thumb[data-checked] {
+  background: var(--action-ink);
+  transform: translateX(1.375rem);
+}
+.cookie-foot {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.375rem;
+}
+.cookie-foot .quiet-link {
+  align-self: center;
+}
+@media (min-width: 40rem) {
+  .cookie-sheet {
+    inset: 0;
+    width: min(34rem, 100% - 2 * var(--gutter));
+    height: fit-content;
+    margin: auto;
+    padding: 2rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-stone);
+    box-shadow: var(--glass-shadow);
+  }
+  .cookie-sheet[data-starting-style],
+  .cookie-sheet[data-ending-style] {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .cookie-foot {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie-sheet[data-starting-style],
+  .cookie-sheet[data-ending-style] {
+    opacity: 0;
+    transform: none;
+  }
+  .cookie-thumb {
+    transition-duration: 1ms;
+  }
+}

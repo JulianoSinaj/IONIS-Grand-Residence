@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function AltitudeLab({ children }: { children: ReactNode }) {
   if (process.env.NODE_ENV === "production") notFound();
   return (
-    <main id="content" className="alt-page">
+    <main id="content" className="alt-page" tabIndex={-1}>
       {children}
     </main>
   );

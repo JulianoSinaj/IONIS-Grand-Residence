@@ -49,13 +49,16 @@ export async function ResidencesIntro() {
         {HOMES.map((home) => {
           const plan = plateOf(home.zone).units.find(({ position }) => position === home.position);
           if (!plan) return null;
+          const levels = levelsOf(home.zone, copy.levels);
           return (
             <li key={home.name} className="home">
               <p className="home-size">
                 {plan.interior} <span>m²</span>
               </p>
               <h3>{copy[home.name]}</h3>
-              <LevelLink level={home.level}>{levelsOf(home.zone, copy.levels)}</LevelLink>
+              <LevelLink level={home.level} label={say(copy.levelLink, { levels, level: home.level })}>
+                {levels}
+              </LevelLink>
             </li>
           );
         })}

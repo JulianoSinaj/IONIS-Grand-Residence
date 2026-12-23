@@ -4,6 +4,7 @@ import { HeroFilm } from "@/components/sections/hero-film";
 import { Title } from "@/lib/copy/words";
 import { currentCopy } from "@/lib/copy";
 import { Monogram } from "@/components/ui/monogram";
+import { RenderNote } from "@/components/ui/render-note";
 
 type HeroPhoto = { src: string; alt: string; position?: string };
 
@@ -62,7 +63,7 @@ export async function Hero({
               className="hero-poster"
               style={picture.position ? { objectPosition: picture.position } : undefined}
             />
-            {photo ? film : <HeroFilm />}
+            {photo ? film : <HeroFilm label={hero.film} />}
           </div>
         </div>
       </div>
@@ -88,7 +89,7 @@ export async function Hero({
           </>
         )}
       </div>
-
+      <RenderNote />
     </section>
   );
 }

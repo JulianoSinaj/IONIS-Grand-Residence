@@ -2,15 +2,15 @@
  * The languages of the site. Albanian is the main one and has no prefix in its
  * address; the others open at /en, /it, /fr and /es.
  *
- * `checked`: a native speaker has read the translation. Until then the language
- * works everywhere except on the live site, where it does not exist yet.
+ * `checked`: the translation has been reviewed and may be published. Set it to
+ * false and the language works everywhere except on the live site.
  */
 export const LANGUAGES = {
   sq: { name: "Shqip", short: "SQ", locale: "sq_AL", checked: true },
   en: { name: "English", short: "EN", locale: "en_US", checked: true },
-  it: { name: "Italiano", short: "IT", locale: "it_IT", checked: false },
-  fr: { name: "Français", short: "FR", locale: "fr_FR", checked: false },
-  es: { name: "Español", short: "ES", locale: "es_ES", checked: false },
+  it: { name: "Italiano", short: "IT", locale: "it_IT", checked: true },
+  fr: { name: "Français", short: "FR", locale: "fr_FR", checked: true },
+  es: { name: "Español", short: "ES", locale: "es_ES", checked: true },
 } as const;
 
 export type Lang = keyof typeof LANGUAGES;
@@ -19,7 +19,7 @@ export const LANGS = Object.keys(LANGUAGES) as Lang[];
 export const MAIN: Lang = "sq";
 /** For visitors whose own language is not offered. */
 export const FALLBACK: Lang = "en";
-/** Remembers a language the visitor picked by hand. Nothing else is stored. */
+/** Remembers a language the visitor picked by hand. The only other thing kept is the cookie choice (`lib/consent.ts`). */
 export const CHOICE_COOKIE = "ionis-lang";
 
 export const isLang = (value: string | undefined): value is Lang =>

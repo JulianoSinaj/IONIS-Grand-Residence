@@ -36,12 +36,12 @@ export async function POST(request: Request) {
   const language = text(body.language, 2);
 
   if (!name) return refuse(422, "name");
-  if (!surname) return refuse(422, "surname");
   if (!EMAIL.test(email)) return refuse(422, "email");
-  if (!prefix) return refuse(422, "prefix");
-  if (!PHONE.test(phone)) return refuse(422, "phone");
-  if (!country) return refuse(422, "country");
+  // Surname, phone and country are the visitor's choice. A number that is given must be one the team can dial.
+  if (phone && !prefix) return refuse(422, "prefix");
+  if (phone && !PHONE.test(phone)) return refuse(422, "phone");
   if (!(INTERESTS as readonly string[]).includes(interest)) return refuse(422, "interest");
+  if (body.consent !== true) return refuse(422, "consent");
 
   const webhook = process.env.REQUEST_WEBHOOK_URL;
   if (!webhook) return refuse(503, "closed");
@@ -55,8 +55,8 @@ export async function POST(request: Request) {
         name,
         surname,
         email,
-        phone: `${prefix.dial} ${phone}`,
-        country: country.label,
+        phone: phone && prefix ? `${prefix.dial} ${phone}` : "",
+        country: country?.label ?? "",
         interest,
         message,
         // The language the visitor was reading, so the team can answer in it.

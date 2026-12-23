@@ -89,7 +89,7 @@ export function LanguageRow({ langs, index }: Langs & { index: number }) {
             className="index-lang"
             lang={lang}
             hrefLang={lang}
-            aria-label={LANGUAGES[lang].name}
+            aria-label={`${LANGUAGES[lang].name}, ${LANGUAGES[lang].short}`}
             aria-current={lang === current ? "true" : undefined}
             onClick={(event) => choose(event.currentTarget as HTMLAnchorElement, lang)}
           >

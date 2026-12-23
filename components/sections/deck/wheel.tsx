@@ -12,12 +12,18 @@ import { ALL_LEVELS } from "@/lib/elevation";
 const PITCH = 48;
 const BOUNDARY = new Set(ZONES.map((zone) => zone.to));
 
+type WheelProps = {
+  altimeter: Altimeter;
+  /** Enter or Space opens the floor under the needle. */
+  onEnter: () => void;
+};
+
 /**
  * The phone's altimeter: a native scroller, so momentum and snapping are the
  * platform's own. While a finger drives it, its position *is* the level; when
  * anything else moves the slice, the wheel follows.
  */
-export function Wheel({ altimeter }: { altimeter: Altimeter }) {
+export function Wheel({ altimeter, onEnter }: WheelProps) {
   const { level, active, byWheel, scrub } = altimeter;
   const { copy, describe } = useDeckWords();
   const ref = useRef<HTMLDivElement>(null);
@@ -79,6 +85,10 @@ export function Wheel({ altimeter }: { altimeter: Altimeter }) {
           if (byWheel()) scrub(1 + event.currentTarget.scrollLeft / PITCH);
         }}
         onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            return onEnter();
+          }
           const next = levelForKey(event.key, altimeter.heading());
           if (next === null) return;
           event.preventDefault();
@@ -100,7 +110,7 @@ type NotchProps = { floor: number; level: MotionValue<number>; onPick: () => voi
 function Notch({ floor, level, onPick }: NotchProps) {
   const away = useTransform(level, (value) => Math.min(1, Math.abs(value - floor) / 2.6));
   const scale = useTransform(away, [0, 0.38, 1], [1, 0.62, 0.5]);
-  const opacity = useTransform(away, [0, 0.38, 1], [1, 0.72, 0.42]);
+  const opacity = useTransform(away, [0, 0.38, 1], [1, 0.72, 0.54]);
   return (
     <span
       className="wheel-notch"

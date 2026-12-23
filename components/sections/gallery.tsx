@@ -6,6 +6,7 @@ import { type ReactNode, useEffect, useState } from "react";
 import { useCopy } from "@/components/copy/copy-provider";
 import { LocalLink } from "@/components/ui/local-link";
 import { MaskedHeading } from "@/components/ui/masked-heading";
+import { RenderNote } from "@/components/ui/render-note";
 import { duration } from "@/lib/motion";
 
 export type GalleryShot = {
@@ -62,7 +63,7 @@ export function Gallery({ id, eyebrow, title, lead, tone, side = "right", shots,
         </MaskedHeading>
         <p className="gallery-lead">{lead}</p>
         {more ? (
-          <LocalLink href={more.href} className="gallery-more">
+          <LocalLink href={more.href} className="gallery-more" aria-label={`${more.label}: ${eyebrow}`}>
             {more.label}
             <ArrowRight size={15} strokeWidth={1.75} aria-hidden />
           </LocalLink>
@@ -84,6 +85,7 @@ export function Gallery({ id, eyebrow, title, lead, tone, side = "right", shots,
               quality={92}
             />
           ))}
+          <RenderNote top />
         </div>
         <figcaption>
           <span className="gallery-name">{shot.name}</span>

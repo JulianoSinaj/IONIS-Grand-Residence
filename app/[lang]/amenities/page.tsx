@@ -17,7 +17,7 @@ export default async function AmenitiesPage() {
   return (
     <Chapters of={["day"]}>
       <Fresh>
-        <main id="content">
+        <main id="content" tabIndex={-1}>
           <Hero
             id="amenities-top"
             eyebrow={copy.amenities.eyebrow}

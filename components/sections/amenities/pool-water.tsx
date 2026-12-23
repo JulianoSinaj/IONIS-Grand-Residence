@@ -92,7 +92,6 @@ export function PoolWater() {
         event.currentTarget.dataset.ready = "";
       }}
       aria-hidden="true"
-      tabIndex={-1}
       disablePictureInPicture
       disableRemotePlayback
     />

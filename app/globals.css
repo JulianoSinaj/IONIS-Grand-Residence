@@ -12,6 +12,11 @@
 @import "../styles/contact.css";
 @import "../styles/gallery.css";
 @import "../styles/amenities.css";
+@import "../styles/legal.css";
+@import "../styles/render-note.css";
+@import "../styles/accessibility.css";
+@import "../styles/cookie-policy.css";
+@import "../styles/cookies.css";
 
 @theme inline {
   --color-surface: var(--surface);

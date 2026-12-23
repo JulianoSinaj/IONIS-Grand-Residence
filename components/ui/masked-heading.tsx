@@ -10,8 +10,8 @@ type MaskedHeadingProps = {
   id?: string;
   /** ScrollTrigger start. Later for headings that share a screen with media. */
   start?: string;
-  /** The page's own title is an h1; chapter titles are h2. */
-  as?: "h1" | "h2";
+  /** The page's own title is an h1; chapter titles are h2. The closing signature is a `p`: it heads nothing. */
+  as?: "h1" | "h2" | "p";
 };
 
 /**
@@ -25,7 +25,7 @@ export function MaskedHeading({
   start = "top 80%",
   as: Tag = "h2",
 }: MaskedHeadingProps) {
-  const ref = useRef<HTMLHeadingElement>(null);
+  const ref = useRef<HTMLHeadingElement & HTMLParagraphElement>(null);
 
   useGSAP(
     () => {

@@ -6,6 +6,7 @@ import { useCopy } from "@/components/copy/copy-provider";
 import { useDeckWords } from "@/components/sections/deck/words";
 import { LocalLink } from "@/components/ui/local-link";
 import { Magnetic } from "@/components/ui/magnetic";
+import { RefundLink } from "@/components/ui/refund-link";
 import { StatusMark } from "@/components/ui/status-mark";
 import { compassIndex, nearestAvailable, type Unit, zoneOf } from "@/lib/building";
 import { say } from "@/lib/copy/words";
@@ -29,12 +30,13 @@ export function Dossier({ unit, heading, close, onSee }: DossierProps) {
   if (!plan) return null;
 
   return (
-    <div className="dossier">
+    <div className="dossier outline-none" tabIndex={-1} data-dossier>
       <header className="dossier-head">
         {heading}
         <p className="dossier-state" data-status={unit.status}>
           <StatusMark status={unit.status} />
           {deck.status[unit.status]}
+          <span className="dossier-sample">{deck.sample}</span>
         </p>
         {close}
       </header>
@@ -116,21 +118,35 @@ function Dial({ bearing, spread }: { bearing: number; spread: number }) {
 
 function Action({ unit, onSee }: { unit: Unit; onSee: (unit: Unit) => void }) {
   const copy = useCopy("plan");
+  const deck = useCopy("deck");
   if (unit.status === "available") {
     return (
-      <Magnetic className="dossier-pull" pull={0.16}>
-        <LocalLink href={`/contact?residence=${unit.code}`} className="pill pill-solid dossier-pill">
-          {copy.request}
-          <ArrowUpRight className="pill-arrow" size={16} strokeWidth={1.75} aria-hidden />
-        </LocalLink>
-      </Magnetic>
+      <div className="dossier-ask">
+        <Magnetic className="dossier-pull" pull={0.16}>
+          <LocalLink
+            href={`/contact?residence=${unit.code}`}
+            className="pill pill-solid dossier-pill"
+            aria-label={`${copy.request}: ${unit.code}, ${deck.typology[unit.typology]}`}
+          >
+            {copy.request}
+            <ArrowUpRight className="pill-arrow" size={16} strokeWidth={1.75} aria-hidden />
+          </LocalLink>
+        </Magnetic>
+        <RefundLink />
+      </div>
     );
   }
   const next = nearestAvailable(unit);
   if (!next) return <p className="dossier-none">{copy.noOther}</p>;
+  const see = say(copy.see, { code: next.code });
   return (
-    <button type="button" className="pill pill-glass glass dossier-pill" onClick={() => onSee(next)}>
-      {say(copy.see, { code: next.code })}
+    <button
+      type="button"
+      className="pill pill-glass glass dossier-pill"
+      aria-label={`${see}: ${deck.typology[next.typology]}, ${deck.level} ${next.level}`}
+      onClick={() => onSee(next)}
+    >
+      {see}
       <ArrowRight className="pill-arrow-right" size={16} strokeWidth={1.75} aria-hidden />
     </button>
   );

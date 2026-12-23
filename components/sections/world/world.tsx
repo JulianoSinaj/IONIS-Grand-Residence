@@ -5,6 +5,7 @@ import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { useCopy } from "@/components/copy/copy-provider";
 import { LightClock, LightSwitch } from "@/components/sections/world/light-switch";
 import { MaskedHeading } from "@/components/ui/masked-heading";
+import { RenderNote } from "@/components/ui/render-note";
 import { TONE_EVENT } from "@/components/ui/site-nav";
 import { useLight } from "@/hooks/use-light";
 import { Title } from "@/lib/copy/words";
@@ -160,6 +161,7 @@ export function World() {
                   <span className="world-clock-place">{copy.city}</span>
                 </p>
               )}
+              <RenderNote />
             </div>
             <figcaption data-ink="day">
               <span className="world-name">{copy[id].name}</span>

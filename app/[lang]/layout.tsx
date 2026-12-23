@@ -2,9 +2,13 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Montserrat } from "next/font/google";
 import localFont from "next/font/local";
 import { Chapters } from "@/components/copy/chapters";
+import { ConsentScripts } from "@/components/providers/consent-scripts";
 import { MotionRoot } from "@/components/providers/motion-root";
 import { TopOnNavigate } from "@/components/providers/top-on-navigate";
+import { CookieConsent } from "@/components/ui/cookie-consent";
+import { LegalLinks } from "@/components/ui/legal-links";
 import { SiteNav } from "@/components/ui/site-nav";
+import { SkipLink } from "@/components/ui/skip-link";
 import { currentCopy, currentLang } from "@/lib/copy";
 import { LANGS, openLangs } from "@/lib/languages";
 import { JsonLd } from "@/src/components/seo/JsonLd";
@@ -108,14 +112,16 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       <body>
         {/* Before first paint: marks that scripts run, and opens the page at its hero. */}
         <script dangerouslySetInnerHTML={{ __html: boot }} />
-        <a href="#content" className="skip-link">
-          {shell.skip}
-        </a>
-        <Chapters of={["shell", "whatsapp"]}>
+        <SkipLink>{shell.skip}</SkipLink>
+        <Chapters of={["shell", "whatsapp", "cookies"]}>
           <MotionRoot>
             <TopOnNavigate />
+            <ConsentScripts />
+            {/* Ahead of the bar, so a keyboard meets the question first. */}
+            <CookieConsent />
             <SiteNav langs={openLangs()} />
             {children}
+            <LegalLinks />
           </MotionRoot>
         </Chapters>
         <div className="grain" aria-hidden="true" />

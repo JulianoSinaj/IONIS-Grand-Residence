@@ -20,12 +20,15 @@ type UnitPillsProps = {
 /** The residences on this floor. Hover or focus lights one on the plan; press opens it. */
 export function UnitPills({ level, units, lit, picked, onPoint, onPick }: UnitPillsProps) {
   const copy = useCopy("plan");
-  const { status, typology } = useCopy("deck");
+  const { status, typology, sample, level: levelWord } = useCopy("deck");
   if (units.length === 0) {
     return <p className="unit-none glass backdrop-blur-xl">{copy.none}</p>;
   }
   return (
-    <div className="units glass backdrop-blur-xl" role="group" aria-label={copy.onFloor}>
+    <div className="units glass backdrop-blur-xl" role="group" aria-label={`${copy.onFloor}. ${sample}.`}>
+      <p className="units-sample" aria-hidden="true">
+        {sample}
+      </p>
       {units.map((unit) => (
         <button
           key={unit.position}
@@ -34,7 +37,7 @@ export function UnitPills({ level, units, lit, picked, onPoint, onPick }: UnitPi
           data-unit={unit.position}
           data-lit={lit === unit.position}
           aria-pressed={picked === unit.position}
-          aria-label={`${unit.code}, ${status[unit.status]}, ${typology[unit.typology]}`}
+          aria-label={`${unit.code}, ${status[unit.status]}, ${typology[unit.typology]}, ${levelWord} ${unit.level}`}
           onPointerEnter={(event) => {
             if (event.pointerType === "mouse") onPoint(unit.position);
           }}

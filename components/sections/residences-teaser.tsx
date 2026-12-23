@@ -3,6 +3,7 @@ import Image from "next/image";
 import { LocalLink } from "@/components/ui/local-link";
 import { Magnetic } from "@/components/ui/magnetic";
 import { MaskedHeading } from "@/components/ui/masked-heading";
+import { RenderNote } from "@/components/ui/render-note";
 import { STORIES, ZONES } from "@/lib/building";
 import { currentCopy } from "@/lib/copy";
 import { Title } from "@/lib/copy/words";
@@ -36,6 +37,7 @@ export async function ResidencesTeaser() {
           quality={92}
           sizes="(min-width: 64rem) 46vw, 100vw"
         />
+        <RenderNote />
       </figure>
 
       <div className="residences-teaser-copy">

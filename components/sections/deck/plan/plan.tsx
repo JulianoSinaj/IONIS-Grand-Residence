@@ -29,6 +29,7 @@ import {
   zoneOf,
 } from "@/lib/building";
 import { say } from "@/lib/copy/words";
+import { focusShown } from "@/lib/deck";
 import type { Edges } from "@/lib/elevation";
 import { duration, ease, query } from "@/lib/motion";
 import { plateOf } from "@/lib/plan/plates";
@@ -54,6 +55,8 @@ function viewOf(zone: ZoneId, unit: Unit | null): View {
   if (!unit || !plan) return FLOOR_VIEW;
   return { eye: plan.eye, bearing: unit.bearing, spread: unit.spread };
 }
+
+const pillOf = (position: Position) => `[data-unit="${position}"]`;
 
 /** Stage B: one floor as a drawing you can walk over with a fingertip. */
 export function Plan({ altimeter, stage, slice, onLeave }: PlanProps) {
@@ -119,11 +122,8 @@ export function Plan({ altimeter, stage, slice, onLeave }: PlanProps) {
     const position = picked;
     setPicked(null);
     camera.reset();
-    if (wide && position) {
-      stage.current
-        ?.querySelector<HTMLElement>(`[data-unit="${position}"]`)
-        ?.focus({ preventScroll: true });
-    }
+    // The phone's sheet hands focus back itself.
+    if (wide && position && stage.current) focusShown(stage.current, pillOf(position));
   }
 
   function step(by: 1 | -1) {
@@ -139,10 +139,21 @@ export function Plan({ altimeter, stage, slice, onLeave }: PlanProps) {
     }
   }
 
+  /* The button that leads to another residence is replaced by that residence's
+     own, so focus waits on the dossier and reaches its title on arrival. */
+  const awaited = useRef<string | null>(null);
   function see(unit: Unit) {
+    awaited.current = unit.code;
     altimeter.goTo(unit.level);
     pick(unit.position);
+    if (stage.current) focusShown(stage.current, "[data-dossier]");
   }
+  const code = chosen?.code;
+  useEffect(() => {
+    if (!code || code !== awaited.current) return;
+    awaited.current = null;
+    if (stage.current) focusShown(stage.current, "[data-dossier-title]");
+  }, [code, stage]);
 
   return (
     <div
@@ -200,7 +211,8 @@ export function Plan({ altimeter, stage, slice, onLeave }: PlanProps) {
 
           <p className="plan-note data">
             {copy.note} <br />
-            {copy.units}
+            {copy.units} <br />
+            <span className="plan-sample">{deck.sample}.</span>
           </p>
         </div>
 
@@ -236,12 +248,12 @@ export function Plan({ altimeter, stage, slice, onLeave }: PlanProps) {
                 unit={chosen}
                 onSee={see}
                 heading={
-                  <h3 id="dossier-title" className="dossier-code">
+                  <h3 id="dossier-title" className="dossier-code" tabIndex={-1} data-dossier-title>
                     {chosen.code}
                   </h3>
                 }
                 close={
-                  <button type="button" className="icon-button" aria-label={copy.close} onClick={dismiss}>
+                  <button type="button" className="icon-button" aria-label={`${copy.close} ${chosen.code}`} onClick={dismiss}>
                     <CloseMark />
                   </button>
                 }
@@ -256,13 +268,19 @@ export function Plan({ altimeter, stage, slice, onLeave }: PlanProps) {
         onOpenChange={(open) => {
           if (!open) dismiss();
         }}
-        modal={false}
+        // The keyboard stays in the sheet; a finger can still walk the plan behind it.
+        modal="trap-focus"
         disablePointerDismissal
         snapPoints={FULL}
       >
         <Drawer.Portal container={stage}>
           <Drawer.Viewport className="rise-viewport">
-            <Drawer.Popup className="rise glass glass-dense backdrop-blur-xl">
+            <Drawer.Popup
+              className="rise glass glass-dense backdrop-blur-xl"
+              finalFocus={() =>
+                (shown && stage.current?.querySelector<HTMLElement>(pillOf(shown.position))) || true
+              }
+            >
               <span className="rise-handle" aria-hidden="true" />
               <Drawer.Content>
                 {shown ? (
@@ -270,12 +288,12 @@ export function Plan({ altimeter, stage, slice, onLeave }: PlanProps) {
                     unit={shown}
                     onSee={see}
                     heading={
-                      <Drawer.Title className="dossier-code" render={<h3 />}>
+                      <Drawer.Title className="dossier-code" render={<h3 />} tabIndex={-1} data-dossier-title>
                         {shown.code}
                       </Drawer.Title>
                     }
                     close={
-                      <Drawer.Close className="icon-button" aria-label={copy.close}>
+                      <Drawer.Close className="icon-button" aria-label={`${copy.close} ${shown.code}`}>
                         <CloseMark />
                       </Drawer.Close>
                     }

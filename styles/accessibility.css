@@ -1,0 +1,13 @@
+/* /accessibility and the 404 page: their photographs have lit façades behind
+   the title, so the dusk gathers there, as on /contact. */
+:is(#accessibility-top, #missing-top) .hero-light {
+  background:
+    linear-gradient(to bottom, oklch(0.172 0.045 259 / 0.78), oklch(0.172 0.045 259 / 0.5) 9%, transparent 28%),
+    radial-gradient(
+      75% 38% at 50% 48%,
+      oklch(0.172 0.045 259 / 0.86),
+      oklch(0.172 0.045 259 / 0.74) 45%,
+      transparent 100%
+    ),
+    linear-gradient(to top, oklch(0.172 0.045 259 / 0.6), transparent 40%);
+}

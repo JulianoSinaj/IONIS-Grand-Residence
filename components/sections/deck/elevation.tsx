@@ -25,6 +25,7 @@ export function Elevation({ altimeter, onEnter }: ElevationProps) {
         type="button"
         className="pill pill-solid enter-pill"
         data-stage-focus="tower"
+        aria-label={`${copy.enter}, ${copy.level} ${active}`}
         onClick={onEnter}
       >
         {copy.enter}
@@ -50,7 +51,7 @@ export function Elevation({ altimeter, onEnter }: ElevationProps) {
       >
         <Water />
         <Tower altimeter={altimeter}>
-          <Rail altimeter={altimeter} />
+          <Rail altimeter={altimeter} onEnter={onEnter} />
         </Tower>
         <Slice level={level} />
       </m.div>
@@ -62,8 +63,9 @@ export function Elevation({ altimeter, onEnter }: ElevationProps) {
       <Telemetry altimeter={altimeter} action={enter} />
 
       <div className="thumb-zone">
-        <Wheel altimeter={altimeter} />
+        <Wheel altimeter={altimeter} onEnter={onEnter} />
         <TelemetryBar altimeter={altimeter} />
+        <p className="thumb-sample">{copy.sample}</p>
         {enter}
       </div>
     </m.div>

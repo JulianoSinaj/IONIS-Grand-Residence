@@ -89,6 +89,8 @@
   --accent: var(--champagne-300);
   --line: oklch(0.955 0.012 75 / 0.14);
   --line-strong: oklch(0.955 0.012 75 / 0.32);
+  /* The only edge a form field has, so it keeps 3:1. The two above are decoration. */
+  --line-field: oklch(0.955 0.012 75 / 0.5);
   --focus: var(--champagne-300);
 
   /* Component: frosted glass */
@@ -124,6 +126,7 @@
   --accent: var(--brass-600);
   --line: oklch(0.165 0.034 261 / 0.14);
   --line-strong: oklch(0.165 0.034 261 / 0.32);
+  --line-field: oklch(0.165 0.034 261 / 0.5);
   --focus: var(--brass-600);
 
   --glass: oklch(0.993 0.001 250 / 0.5);

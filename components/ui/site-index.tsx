@@ -56,8 +56,8 @@ export function SiteIndex({ langs }: { langs: readonly Lang[] }) {
   const greeting = useCopy("whatsapp");
   /** The two ways to reach a person straight from the menu. */
   const direct = [
-    { label: copy.call, href: phoneUrl(siteConfig.phone) },
-    { label: "WhatsApp", href: whatsappUrl(siteConfig.whatsapp, greeting) },
+    { label: copy.call, spoken: undefined, href: phoneUrl(siteConfig.phone) },
+    { label: "WhatsApp", spoken: copy.chat, href: whatsappUrl(siteConfig.whatsapp, greeting) },
   ].filter((way) => way.href);
   useEffect(() => (open ? holdScroll() : undefined), [open]);
   // A new page means the sheet has done its job.
@@ -114,7 +114,7 @@ export function SiteIndex({ langs }: { langs: readonly Lang[] }) {
           <ul className="index-foot" style={{ "--i": MENU.length + 1 } as CSSProperties}>
             {direct.map((way) => (
               <li key={way.label}>
-                <a className="index-direct" href={way.href}>
+                <a className="index-direct" href={way.href} aria-label={way.spoken}>
                   {way.label}
                 </a>
               </li>

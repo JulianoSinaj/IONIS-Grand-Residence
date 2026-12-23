@@ -25,7 +25,11 @@ export async function FaqTeaser() {
       <div className="faq-teaser-side">
         <p>{copy.copy}</p>
         <Magnetic pull={0.25}>
-          <LocalLink href="/faq" className="pill pill-solid faq-teaser-pill">
+          <LocalLink
+            href="/faq"
+            className="pill pill-solid faq-teaser-pill"
+            aria-label={`${copy.more}: ${copy.eyebrow}`}
+          >
             {copy.more}
             <ArrowRight size={15} strokeWidth={1.75} aria-hidden />
           </LocalLink>

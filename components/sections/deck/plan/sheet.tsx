@@ -60,6 +60,7 @@ export function Sheet({ camera, port, paper, label, zone, units, lit, view, onPo
       className="port"
       role="group"
       aria-label={label}
+      aria-keyshortcuts="Plus - 0 ArrowUp ArrowDown ArrowLeft ArrowRight"
       tabIndex={0}
       data-zoomed={camera.zoomed}
       data-near={camera.near}

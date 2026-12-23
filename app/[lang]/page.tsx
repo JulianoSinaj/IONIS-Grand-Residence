@@ -21,7 +21,7 @@ export default async function Page() {
     <Chapters of={["story", "strip", "gallery", "world"]}>
       <Fresh>
         <div className="relative">
-          <main id="content">
+          <main id="content" tabIndex={-1}>
             <Hero />
             <Story />
             <ResidencesTeaser />

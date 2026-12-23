@@ -11,10 +11,11 @@ import { MaskedHeading } from "@/components/ui/masked-heading";
 import { useAltimeter } from "@/hooks/use-altimeter";
 import { OPENING_LEVEL } from "@/lib/building";
 import { Title } from "@/lib/copy/words";
-import { LEVEL_EVENT } from "@/lib/deck";
+import { focusShown, LEVEL_EVENT } from "@/lib/deck";
 import { type Edges, sliceWithin } from "@/lib/elevation";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { query } from "@/lib/motion";
+import { scrollToElement } from "@/lib/scroll";
 
 type Stage = "tower" | "plan";
 type PlanView = ComponentType<Parameters<typeof Plan>[0]>;
@@ -96,9 +97,12 @@ export function Deck() {
   /* The control that was pressed leaves with its stage, so focus moves on with it. */
   const focused = useRef(stage);
   const focusStage = useEffectEvent(() => {
-    stageRef.current
-      ?.querySelector<HTMLElement>(`[data-stage-focus="${stage}"]`)
-      ?.focus({ preventScroll: true });
+    if (!ref.current) return;
+    const target = focusShown(ref.current, `[data-stage-focus="${stage}"]`);
+    if (!target?.matches(":focus-visible")) return;
+    // By keyboard, the control that took focus must also be on screen.
+    const { top, bottom } = target.getBoundingClientRect();
+    if (top < 0 || bottom > window.innerHeight) scrollToElement(ref.current);
   });
   useEffect(() => {
     if (focused.current === stage) return;

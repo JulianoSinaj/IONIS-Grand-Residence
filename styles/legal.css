@@ -1,0 +1,261 @@
+/* Legal pages: one quiet white sheet. Contents on the left, clauses on the
+   right; the height follows the text, never --chapter-h. */
+.legal-doc {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(4.5rem, 14vw, 6rem) var(--gutter);
+  background: linear-gradient(to bottom, var(--frost-100), var(--frost-200));
+  color: var(--ink);
+}
+.legal-title {
+  font-family: var(--face-display);
+  font-size: var(--type-heading);
+  font-weight: var(--weight-heading);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.legal-title em {
+  font-weight: var(--weight-heading);
+  color: var(--accent);
+}
+.legal-lead {
+  max-width: 40rem;
+  font-size: var(--type-lead);
+  line-height: 1.55;
+}
+
+.legal-note {
+  margin-top: 0.75rem;
+  font-size: var(--type-body);
+  color: var(--ink-muted);
+}
+
+/* ── Contents ───────────────────────────────────────────────────── */
+.legal-index {
+  margin-block: 0.5rem 1rem;
+  border-top: 1px solid var(--line-strong);
+}
+.legal-index li {
+  border-bottom: 1px solid var(--line);
+}
+.legal-index a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-block: 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--ink-muted);
+  transition: color var(--dur-hover) var(--ease-touch);
+}
+.legal-index-number,
+.legal-number {
+  font-family: var(--face-data);
+  font-size: var(--type-data);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .legal-index a:hover {
+    color: var(--ink);
+  }
+}
+
+/* ── Clauses ────────────────────────────────────────────────────── */
+.legal-clause {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-items: baseline;
+  row-gap: 0.875rem;
+  padding-block: 2rem;
+  /* Clears the bar when a line of the contents is followed. */
+  scroll-margin-top: 4rem;
+  border-top: 1px solid var(--line);
+}
+.legal-clause:first-child {
+  border-top-color: var(--line-strong);
+}
+.legal-clause > :not(.legal-number) {
+  grid-column: 2;
+  max-width: 40rem;
+}
+.legal-clause-title {
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+}
+.legal-gist {
+  font-size: var(--type-lead);
+  line-height: 1.55;
+}
+.legal-text {
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+/* Named entries inside a clause: what is collected, a right, a legal basis. */
+.legal-rows {
+  border-bottom: 1px solid var(--line);
+}
+.legal-rows > div {
+  display: grid;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--line);
+}
+.legal-rows dt {
+  font-weight: 600;
+  line-height: 1.5;
+}
+.legal-rows dd {
+  line-height: 1.65;
+  color: var(--ink-muted);
+  text-wrap: pretty;
+}
+.legal-law {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: var(--type-label);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+@media (min-width: 40rem) {
+  .legal-rows > div {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+}
+
+/* Links, names of stored values and gaps, inside the running text. */
+.legal-clause :is(p, dd) a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.legal-clause code {
+  font-family: var(--face-data);
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .legal-clause :is(p, dd) a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+/* A detail the client has yet to confirm. */
+.legal-gap {
+  padding: 0.05em 0.35em;
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius-stone);
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+
+/* ── The way out ────────────────────────────────────────────────── */
+.legal-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line-strong);
+  color: var(--ink-muted);
+}
+.legal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.legal-link svg {
+  transition: transform var(--dur-hover) var(--ease-touch);
+}
+@media (hover: hover) and (pointer: fine) {
+  .legal-link:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+@media (min-width: 64rem) {
+  .legal-doc {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(2.5rem, 7svh, 4.5rem) 7vw;
+    padding-block: clamp(5rem, 13svh, 8rem);
+  }
+  .legal-lead {
+    align-self: end;
+  }
+  .legal-index {
+    position: sticky;
+    top: 5.5rem;
+    align-self: start;
+    margin: 0;
+  }
+  /* The gold rule draws under the clause being read. */
+  .legal-index a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform var(--dur-panel) var(--ease-reveal);
+  }
+  .legal-index a[aria-current] {
+    color: var(--ink);
+  }
+  .legal-index a[aria-current]::after {
+    transform: scaleX(1);
+  }
+  .legal-clause {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    padding-block: 2.75rem;
+    scroll-margin-top: 3rem;
+  }
+  .legal-clause:first-child {
+    padding-top: 1.25rem;
+  }
+}
+/* A low window cannot hold the whole list, so it scrolls away with the page. */
+@media (min-width: 64rem) and (max-height: 34rem) {
+  .legal-index {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .legal-index a::after,
+  .legal-link svg {
+    transition-duration: 1ms;
+  }
+}
+
+/* ── /refund-policy: drawn in from the left, so the guest stands clear of the title ── */
+@media (min-aspect-ratio: 1/1) {
+  #refund-top .hero-frame {
+    transform: scale(1.18);
+    transform-origin: 0% 45%;
+  }
+}
+/* Dusk gathers behind the title, over the lamp mirrored in the glass. */
+#refund-top .hero-light {
+  background:
+    linear-gradient(to bottom, oklch(0.172 0.045 259 / 0.78), oklch(0.172 0.045 259 / 0.45) 9%, transparent 26%),
+    radial-gradient(
+      58% 24% at 50% 50%,
+      oklch(0.172 0.045 259 / 0.72),
+      oklch(0.172 0.045 259 / 0.56) 50%,
+      transparent 100%
+    ),
+    linear-gradient(to top, oklch(0.172 0.045 259 / 0.5), transparent 34%);
+}

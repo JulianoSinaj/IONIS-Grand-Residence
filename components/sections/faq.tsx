@@ -9,6 +9,8 @@ import { type ReactNode, useState } from "react";
 import { useCopy, useLang } from "@/components/copy/copy-provider";
 import { LocalLink } from "@/components/ui/local-link";
 import { MaskedHeading } from "@/components/ui/masked-heading";
+import { RenderNote } from "@/components/ui/render-note";
+import { RefundLink } from "@/components/ui/refund-link";
 import { altitudeOf, horizonOf, LEVELS, OPENING_LEVEL, ZONES } from "@/lib/building";
 import { figure, fill, say, Title } from "@/lib/copy/words";
 import { spring } from "@/lib/motion";
@@ -70,6 +72,7 @@ export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?:
             quality={92}
             sizes="(min-width: 64rem) 46vw, 100vw"
           />
+          <RenderNote />
         </figure>
 
         <div className="faq-head">
@@ -101,7 +104,7 @@ export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?:
               <Accordion.Root className="faq-list" multiple={false} defaultValue={[t.entries[0].q]}>
                 {t.entries.map((entry) => (
                   <Accordion.Item key={entry.q} value={entry.q} className="faq-entry">
-                    <Accordion.Header className="faq-q">
+                    <Accordion.Header className="faq-q" render={heading ? <h3 /> : <h2 />}>
                       <Accordion.Trigger className="faq-trigger">
                         <span>{entry.q}</span>
                         <Plus className="faq-mark" size={18} strokeWidth={1.25} aria-hidden />
@@ -123,6 +126,7 @@ export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?:
             {copy.write}
             <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden />
           </LocalLink>
+          <RefundLink />
         </p>
       </Tabs.Root>
     </section>

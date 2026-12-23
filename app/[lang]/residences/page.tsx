@@ -23,7 +23,7 @@ export default async function ResidencesPage() {
   return (
     <Chapters of={["deck", "plan", "inclusions", "gallery"]}>
       <Fresh>
-        <main id="content" className="residences-page">
+        <main id="content" className="residences-page" tabIndex={-1}>
           <Hero
             id="residences-top"
             eyebrow={copy.residences.eyebrow}

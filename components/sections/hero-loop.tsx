@@ -111,7 +111,6 @@ export function HeroLoop({ tall, wide, wideFrom, position }: HeroLoopProps) {
       playsInline
       preload="auto"
       aria-hidden="true"
-      tabIndex={-1}
       disablePictureInPicture
       disableRemotePlayback
     />
