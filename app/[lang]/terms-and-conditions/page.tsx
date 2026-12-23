@@ -13,6 +13,7 @@ export default async function TermsPage() {
       id="terms"
       words={copy.terms}
       updated="2026-12-23"
+      note={siteConfig.legal.reviewed ? undefined : copy.legal.draft}
       values={{ entity: <LegalDetail value={siteConfig.legal.entity} /> }}
       parts={{ company: <BusinessDetails className="legal-rows" /> }}
       photo={{ src: "/images/renders/vlora-night.webp", position: "62% 45%" }}

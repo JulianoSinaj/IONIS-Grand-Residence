@@ -481,7 +481,7 @@ export const en = {
     interest: "I am interested in",
     message: "Message",
     optional: "optional",
-    consent: "I agree to the {privacy} and {terms}",
+    consent: "I have read the {privacy} and agree to the {terms}",
     privacy: "Privacy Policy",
     terms: "Terms & Conditions",
     send: "Send inquiry",
@@ -663,6 +663,7 @@ export const en = {
     updated: "Last updated {date}",
     contents: "Contents",
     ask: "Is something here unclear?",
+    draft: "Draft template: a licensed attorney must review this text before launch.",
   },
 
   /** The heading of an address that leads nowhere. */
@@ -788,12 +789,22 @@ export const en = {
         ],
       },
       {
+        id: "consumers",
+        title: "Your rights as a consumer",
+        gist: "If you deal with us as a private person, consumer law protects you, and nothing on this page takes that away.",
+        text: [
+          "In Albania this is Law No. 9902/2008 on Consumer Protection, as amended. In May 2027, Law No. 116/2026 takes its place.",
+          "If one of these terms is unclear, the reading that favors you applies.",
+          "You can send us a complaint in writing, by email or by post. You can also turn to the Consumer Protection Commission or, once the new law has set it up, to the National Agency for Consumer Protection.",
+        ],
+      },
+      {
         id: "law",
         title: "Governing law",
         gist: "These terms are governed by the law of the Republic of Albania.",
         text: [
           "If something goes wrong, write to us first, so that we can try to settle it together. What we cannot settle goes to the competent courts of the Republic of Albania.",
-          "If you are a consumer living in another country, you keep the protection that its law gives you and that no contract can take away.",
+          "If you are a consumer living in another country, you keep the protection that its law gives you and that no contract can take away. In the European Union, this can include bringing a case before the courts where you live.",
         ],
       },
       {
@@ -818,7 +829,10 @@ export const en = {
         id: "controller",
         title: "Who is responsible",
         gist: "{entity} decides how the details you share through this website are used, and answers for them. Sales gallery: {address}.",
-        text: ["This policy covers this website. It follows the EU General Data Protection Regulation (GDPR) and Albanian Law No. 124/2024 on Personal Data Protection, which replaced Law No. 9887/2008."],
+        text: [
+          "This policy covers this website. It follows Albanian Law No. 124/2024 on Personal Data Protection, which replaced Law No. 9887/2008. It also follows the EU General Data Protection Regulation (GDPR), which applies when we offer homes or stays to people who are in the European Union (Art. 3(2)).",
+          "Our representative in the European Union, under GDPR Art. 27: {representative}",
+        ],
       },
       {
         id: "collect",
@@ -877,21 +891,30 @@ export const en = {
           { term: "{provider}", text: "Receives inquiries from the contact form and delivers them to the residence team." },
           { term: "WhatsApp and Instagram", text: "Only if you choose to write to us there. Meta runs both and handles your messages under its own privacy policy, not on our instructions." },
         ],
-        text: ["Some of these companies work outside Albania and the European Economic Area. Your details go there only under safeguards the law accepts, such as an adequacy decision or standard contractual clauses. Write to us for a copy of them."],
+        text: ["Some of these companies work outside Albania and the European Economic Area. Your details go there only under safeguards the law accepts, such as an adequacy decision or standard contractual clauses (GDPR Arts. 45 and 46, Law 124/2024 Arts. 40 and 41). Write to us for a copy of them."],
       },
       {
         id: "rights",
         title: "Your rights",
         gist: "Both laws give you these rights over your details. Using them is free.",
         rows: [
-          { term: "Access", text: "Ask whether we hold details about you, and receive a copy of them." },
-          { term: "Correction", text: "Have wrong details corrected and missing ones added." },
-          { term: "Deletion", text: "Have your details erased when we no longer need them, when you withdraw your consent, or when you object and no stronger reason to keep them remains." },
-          { term: "Portability", text: "Receive the details you gave us, under a contract or with your consent, in a common file that machines can read, or have them sent to someone else." },
-          { term: "Restriction", text: "Have us pause the use of your details while a question about them is settled." },
-          { term: "Objection", text: "Object to any use that rests on legitimate interest, and to direct marketing at any time, without giving a reason." },
+          { term: "Access", text: "Ask whether we hold details about you, and receive a copy of them.", law: "GDPR Art. 15 · Law 124/2024 Art. 14" },
+          { term: "Correction", text: "Have wrong details corrected and missing ones added.", law: "GDPR Art. 16 · Law 124/2024 Art. 15(1)" },
+          { term: "Deletion", text: "Have your details erased when we no longer need them, when you withdraw your consent, or when you object and no stronger reason to keep them remains.", law: "GDPR Art. 17 · Law 124/2024 Art. 15(2)" },
+          { term: "Portability", text: "Receive the details you gave us, under a contract or with your consent, in a common file that machines can read, or have them sent to someone else.", law: "GDPR Art. 20 · Law 124/2024 Art. 18" },
+          { term: "Restriction", text: "Have us pause the use of your details while a question about them is settled.", law: "GDPR Art. 18 · Law 124/2024 Art. 17" },
+          { term: "Automated decisions", text: "Not be subject to a decision that a machine takes alone and that affects you seriously. This website takes none.", law: "GDPR Art. 22 · Law 124/2024 Art. 20" },
         ],
-        text: ["We answer within 30 days. A complex request can take up to 60, and we will tell you why within the first 30. We may ask you to confirm who you are. If our answer does not satisfy you, you can complain to the Commissioner for the Right to Information and Personal Data Protection in Tirana ({authority}) or, in the European Union, to the data protection authority where you live."],
+        text: ["We answer within 30 days. A complex request can take up to 60, and we will tell you why within the first 30. We may ask you to confirm who you are. You can complain to the Commissioner for the Right to Information and Personal Data Protection in Tirana ({authority}). In the European Union, you can complain to the data protection authority where you live, where you work or where you think the rules were broken. You can also go to court (GDPR Arts. 77 and 79, Law 124/2024 Arts. 86 and 88)."],
+      },
+      {
+        id: "objection",
+        title: "Your right to object",
+        gist: "You can object at any time to any use that rests on legitimate interest, and to direct marketing.",
+        text: [
+          "Against legitimate interest, tell us what in your situation speaks against the use. We stop, unless we have a compelling reason that weighs more. Against direct marketing you need no reason, and we always stop.",
+          "This right comes from GDPR Art. 21 and Law 124/2024 Art. 19.",
+        ],
       },
       {
         id: "contact",
@@ -923,6 +946,15 @@ export const en = {
         gist: "Two entries are in use today, and both are strictly necessary.",
         text: [
           "Square brackets mark what is not known yet: no analytics or marketing service has been chosen. Its real names, provider and durations will stand here before it is switched on.",
+        ],
+      },
+      {
+        id: "rules",
+        title: "The rules we follow",
+        gist: "What a site needs in order to run may be kept without asking. Everything else waits for your yes.",
+        text: [
+          "So say Art. 5(3) of the EU ePrivacy Directive (2002/58/EC) and Art. 158 of Albanian Law No. 54/2024 on Electronic Communications.",
+          "Your yes is consent under the GDPR (Arts. 6(1)(a) and 7) and Law No. 124/2024 (Arts. 7(1)(a) and 8). You can withdraw it at any time, as easily as you gave it.",
         ],
       },
       {

@@ -50,6 +50,10 @@ type SiteConfig = {
     inquiryProvider: string;
     /** How long an inquiry is kept after the last exchange, in months. */
     retentionMonths: string;
+    /** Who answers for the company in the EU, with an address there (GDPR Art. 27). */
+    euRepresentative: string;
+    /** Whether a licensed attorney has approved the legal pages. Until then they say they are a draft. */
+    reviewed: boolean;
   };
   verification: { google: string; bing: string };
   /** Pages for the sitemap: "/", "/residences". No trailing slash. */
@@ -102,6 +106,8 @@ export const siteConfig: SiteConfig = {
     phone: "[PHONE_NUMBER]",
     inquiryProvider: "[INQUIRY_PROVIDER]",
     retentionMonths: "[RETENTION_MONTHS]",
+    euRepresentative: "[EU_REPRESENTATIVE]",
+    reviewed: false,
   },
 
   // Set in the environment, see `.env.example`.

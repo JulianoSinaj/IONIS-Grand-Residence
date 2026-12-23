@@ -445,7 +445,7 @@ export const it: Copy = {
     interest: "Mi interessa",
     message: "Messaggio",
     optional: "facoltativo",
-    consent: "Accetto l’{privacy} e i {terms}",
+    consent: "Ho letto l’{privacy} e accetto i {terms}",
     privacy: "Informativa sulla privacy",
     terms: "Termini e condizioni",
     send: "Inviate la richiesta",
@@ -625,6 +625,7 @@ export const it: Copy = {
     updated: "Ultimo aggiornamento: {date}",
     contents: "Indice",
     ask: "C’è qualcosa di poco chiaro?",
+    draft: "Bozza modello: prima della messa online il testo deve essere rivisto da un avvocato abilitato.",
   },
 
   /** The heading of an address that leads nowhere. */
@@ -750,12 +751,22 @@ export const it: Copy = {
         ],
       },
       {
+        id: "consumers",
+        title: "I vostri diritti di consumatori",
+        gist: "Se vi rivolgete a noi come privati, vi tutela la legge sui consumatori, e nulla in questa pagina vi toglie questa tutela.",
+        text: [
+          "In Albania è la legge n. 9902/2008 sulla tutela dei consumatori, e successive modifiche. A maggio 2027 la sostituisce la legge n. 116/2026.",
+          "Se una di queste condizioni non è chiara, vale la lettura a voi più favorevole.",
+          "Potete inviarci un reclamo scritto, per email o per posta. Potete rivolgervi anche alla Commissione albanese per la tutela dei consumatori o, quando la nuova legge l’avrà istituita, all’Agenzia nazionale per la tutela del consumatore.",
+        ],
+      },
+      {
         id: "law",
         title: "Legge applicabile",
         gist: "Queste condizioni sono regolate dalla legge della Repubblica d’Albania.",
         text: [
           "Se qualcosa non va, scriveteci prima di tutto, così possiamo cercare di risolverlo insieme. Ciò che non riusciamo a risolvere spetta ai tribunali competenti della Repubblica d’Albania.",
-          "Se siete consumatori e vivete in un altro Paese, conservate la tutela che la sua legge vi riconosce e che nessun contratto può togliervi.",
+          "Se siete consumatori e vivete in un altro Paese, conservate la tutela che la sua legge vi riconosce e che nessun contratto può togliervi. Nell’Unione europea, questo può comprendere il diritto di rivolgervi ai tribunali del luogo in cui vivete.",
         ],
       },
       {
@@ -780,7 +791,10 @@ export const it: Copy = {
         id: "controller",
         title: "Chi è responsabile",
         gist: "{entity} decide come vengono usati i dati che ci affidate attraverso questo sito e ne risponde. Ufficio vendite: {address}.",
-        text: ["Questa informativa riguarda questo sito. Segue il Regolamento generale dell’UE sulla protezione dei dati (GDPR) e la legge albanese n. 124/2024 sulla protezione dei dati personali, che ha sostituito la legge n. 9887/2008."],
+        text: [
+          "Questa informativa riguarda questo sito. Segue la legge albanese n. 124/2024 sulla protezione dei dati personali, che ha sostituito la legge n. 9887/2008. Segue anche il Regolamento generale dell’UE sulla protezione dei dati (GDPR), che si applica quando offriamo case o soggiorni a persone che si trovano nell’Unione europea (art. 3(2)).",
+          "Il nostro rappresentante nell’Unione europea, ai sensi dell’art. 27 del GDPR: {representative}",
+        ],
       },
       {
         id: "collect",
@@ -839,21 +853,30 @@ export const it: Copy = {
           { term: "{provider}", text: "Riceve le richieste dal modulo di contatto e le consegna al team residenze." },
           { term: "WhatsApp e Instagram", text: "Solo se scegliete di scriverci lì. Entrambi sono gestiti da Meta, che tratta i messaggi secondo la propria informativa e non secondo le nostre istruzioni." },
         ],
-        text: ["Alcune di queste società lavorano fuori dall’Albania e dallo Spazio economico europeo. I vostri dati vi arrivano solo con garanzie ammesse dalla legge, come una decisione di adeguatezza o clausole contrattuali tipo. Scriveteci per averne una copia."],
+        text: ["Alcune di queste società lavorano fuori dall’Albania e dallo Spazio economico europeo. I vostri dati vi arrivano solo con garanzie ammesse dalla legge, come una decisione di adeguatezza o clausole contrattuali tipo (GDPR artt. 45 e 46, Legge 124/2024 artt. 40 e 41). Scriveteci per averne una copia."],
       },
       {
         id: "rights",
         title: "I vostri diritti",
         gist: "Entrambe le leggi vi danno questi diritti sui vostri dati. Esercitarli è gratuito.",
         rows: [
-          { term: "Accesso", text: "Chiedere se abbiamo dati che vi riguardano e riceverne una copia." },
-          { term: "Rettifica", text: "Far correggere i dati sbagliati e completare quelli mancanti." },
-          { term: "Cancellazione", text: "Far cancellare i dati quando non ci servono più, quando revocate il consenso o quando vi opponete e non resta un motivo più forte per conservarli." },
-          { term: "Portabilità", text: "Ricevere i dati che ci avete fornito, per un contratto o con il vostro consenso, in un file comune e leggibile da un computer, o farli inviare a qualcun altro." },
-          { term: "Limitazione", text: "Farci sospendere l’uso dei dati mentre si chiarisce una questione che li riguarda." },
-          { term: "Opposizione", text: "Opporvi a ogni uso fondato sull’interesse legittimo e, in qualsiasi momento e senza motivo, al marketing diretto." },
+          { term: "Accesso", text: "Chiedere se abbiamo dati che vi riguardano e riceverne una copia.", law: "GDPR art. 15 · Legge 124/2024 art. 14" },
+          { term: "Rettifica", text: "Far correggere i dati sbagliati e completare quelli mancanti.", law: "GDPR art. 16 · Legge 124/2024 art. 15(1)" },
+          { term: "Cancellazione", text: "Far cancellare i dati quando non ci servono più, quando revocate il consenso o quando vi opponete e non resta un motivo più forte per conservarli.", law: "GDPR art. 17 · Legge 124/2024 art. 15(2)" },
+          { term: "Portabilità", text: "Ricevere i dati che ci avete fornito, per un contratto o con il vostro consenso, in un file comune e leggibile da un computer, o farli inviare a qualcun altro.", law: "GDPR art. 20 · Legge 124/2024 art. 18" },
+          { term: "Limitazione", text: "Farci sospendere l’uso dei dati mentre si chiarisce una questione che li riguarda.", law: "GDPR art. 18 · Legge 124/2024 art. 17" },
+          { term: "Decisioni automatizzate", text: "Non essere sottoposti a una decisione presa solo da una macchina che incida su di voi in modo serio. Questo sito non ne prende.", law: "GDPR art. 22 · Legge 124/2024 art. 20" },
         ],
-        text: ["Rispondiamo entro 30 giorni. Una richiesta complessa può richiederne fino a 60, e vi diremo perché entro i primi 30. Potremmo chiedervi di confermare la vostra identità. Se la risposta non vi soddisfa, potete presentare un reclamo al Commissario per il diritto all’informazione e la protezione dei dati personali a Tirana ({authority}) o, nell’Unione europea, all’autorità per la protezione dei dati del luogo in cui vivete."],
+        text: ["Rispondiamo entro 30 giorni. Una richiesta complessa può richiederne fino a 60, e vi diremo perché entro i primi 30. Potremmo chiedervi di confermare la vostra identità. Potete presentare un reclamo al Commissario per il diritto all’informazione e la protezione dei dati personali a Tirana ({authority}). Nell’Unione europea potete rivolgervi all’autorità per la protezione dei dati del luogo in cui vivete, in cui lavorate o in cui ritenete che le regole siano state violate. Potete anche rivolgervi a un giudice (GDPR artt. 77 e 79, Legge 124/2024 artt. 86 e 88)."],
+      },
+      {
+        id: "objection",
+        title: "Il vostro diritto di opposizione",
+        gist: "Potete opporvi in qualsiasi momento a ogni uso fondato sull’interesse legittimo e al marketing diretto.",
+        text: [
+          "Contro l’interesse legittimo, diteci che cosa, nella vostra situazione, si oppone all’uso. Ci fermiamo, salvo un motivo cogente che pesi di più. Contro il marketing diretto non serve un motivo, e ci fermiamo sempre.",
+          "Questo diritto deriva dall’art. 21 del GDPR e dall’art. 19 della legge 124/2024.",
+        ],
       },
       {
         id: "contact",
@@ -884,6 +907,15 @@ export const it: Copy = {
         gist: "Oggi sono in uso due voci, entrambe strettamente necessarie.",
         text: [
           "Le parentesi quadre indicano ciò che non si sa ancora: nessun servizio analitico o di marketing è stato scelto. I nomi reali, il fornitore e la durata saranno scritti qui prima di attivarlo.",
+        ],
+      },
+      {
+        id: "rules",
+        title: "Le regole che seguiamo",
+        gist: "Ciò che serve a un sito per funzionare si può conservare senza chiedere. Tutto il resto aspetta il vostro sì.",
+        text: [
+          "Lo stabiliscono l’art. 5(3) della direttiva ePrivacy dell’UE (2002/58/CE) e l’art. 158 della legge albanese n. 54/2024 sulle comunicazioni elettroniche.",
+          "Il vostro sì è un consenso ai sensi del GDPR (artt. 6(1)(a) e 7) e della legge n. 124/2024 (artt. 7(1)(a) e 8). Potete revocarlo in qualsiasi momento, con la stessa facilità con cui lo avete dato.",
         ],
       },
       {

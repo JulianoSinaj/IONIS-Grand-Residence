@@ -349,13 +349,13 @@ Approved 2026-12-22. The building told as one day; white until noon, the spa as 
 ### `/terms-and-conditions`
 Linked from the footer and the contact form, not from the nav. One quiet page, no gallery or `Vista`.
 1. Hero "Terms *and conditions*", still `vlora-night` (position `62% 45%`, which lays the title along the sea horizon, above the city lights). The eyebrow is the date of the last change: change `updated` in the page whenever the text changes.
-2. `legal-doc` (light, follows its content): "What you see here, *and what you sign.*" Nine clauses: business details (`BusinessDetails`, through `parts`), use, intellectual property, renders and plans, prices and availability, inquiries and reservations, liability, governing law (Republic of Albania), changes and languages. The first sentence of each (`gist`) is set larger and carries the point. Contents stay in view from 64rem; a gold rule marks the clause being read.
+2. `legal-doc` (light, follows its content): "What you see here, *and what you sign.*" Ten clauses: business details (`BusinessDetails`, through `parts`), use, intellectual property, renders and plans, prices and availability, inquiries and reservations, liability, consumer rights, governing law (Republic of Albania), changes and languages. The first sentence of each (`gist`) is set larger and carries the point. Contents stay in view from 64rem; a gold rule marks the clause being read.
 3. Curtain.
 
 ### `/privacy-policy`
 Linked from the footer and the contact form's consent box.
 1. Hero "Privacy *policy*", still `promenade-night` (position `100% 28%`, so the title lies on open sky). The eyebrow is the date of the last change: move `UPDATED` in the page whenever the text changes.
-2. `LegalPage` "What we ask, *and why.*": eight clauses: who is responsible, what is collected, purpose, legal basis (GDPR and Albanian Law No. 124/2024, which replaced Law 9887/2008), retention, processors, rights, contact. Lists of facts are `rows` on a clause (`.legal-rows`): term, text, and the article it rests on.
+2. `LegalPage` "What we ask, *and why.*": nine clauses: who is responsible, what is collected, purpose, legal basis (GDPR and Albanian Law No. 124/2024, which replaced Law 9887/2008), retention, processors, rights, the right to object (its own clause, because both laws ask for it to stand apart), contact. Lists of facts are `rows` on a clause (`.legal-rows`): term, text, and the article it rests on.
 3. Curtain.
 
 It describes what the site does today: the inquiry form, `ionis-lang`, `ionis-consent`, hosting. A new form field, script or processor changes this page in the same commit.
@@ -370,7 +370,7 @@ Its eleven figures live in `lib/refund.ts`, once for all languages. While any is
 ### `/cookie-policy`
 Linked from the footer, the consent band and its settings.
 1. Hero "Cookie *policy*", still `wardrobe` (things kept, in order, behind clear glass) at `50% 84%`, so the title lies on the dark drawers. Its own `.hero-light` holds the white shirts back on phones.
-2. `LegalPage` "What we keep, *and why.*": what a cookie is, what this site uses, changing the choice, the browser's own settings, links to other sites, changes. Two clauses carry more than words, through `parts`:
+2. `LegalPage` "What we keep, *and why.*": what a cookie is, what this site uses, the rules behind it, changing the choice, the browser's own settings, links to other sites, changes. Two clauses carry more than words, through `parts`:
    - **Table** (`CookieTable`): one table, three groups (Strictly necessary, Analytics, Marketing) with name, purpose, provider and duration. Below 48rem each row becomes a small block with its column names beside it.
    - **Choice** (`CookieChoice`): what this browser has been told, updated live, and the button that opens the settings.
 3. Curtain.
@@ -537,7 +537,7 @@ No Lenis, no films (not even downloaded), no scrub, no line reveals. Pictures st
 - `/api/contact` posts to `REQUEST_WEBHOOK_URL` and answers ok only if the webhook accepts; without it the form says enquiries are not open. Hidden `website` field traps bots. Body limit 6000 characters.
 - Required: name, email, "I am interested in", and the consent box below. Optional, and marked so: surname, phone, country of residence, message (data-minimisation review, 2026-12-23; replaces the same day's rule that only the message was optional). A phone number needs its prefix; a prefix without a number is not sent. Optional drop-downs offer "Leave empty". The form and `/api/contact` check the same rules.
 - Nothing typed into the form is kept in the browser. The site stores only the language picked by hand (a cookie, one year) and the cookie choice (`ionis-consent` in localStorage: yes or no per category).
-- Consent (client, 2026-12-23): a required box, never pre-ticked, after the message: "I agree to the Privacy Policy and Terms & Conditions". It links to `/privacy-policy` and `/terms-and-conditions` in a new tab, so the form keeps what was typed.
+- Consent (client, 2026-12-23): a required box, never pre-ticked, after the message: "I have read the Privacy Policy and agree to the Terms & Conditions". The policy is read, not agreed to: inquiries do not rest on consent, and both the GDPR and Law 124/2024 want consent kept apart from other terms. It links to `/privacy-policy` and `/terms-and-conditions` in a new tab, so the form keeps what was typed.
 - Choices: interest (`Residence`, `Hotel suite`, `Investment`, `Something else`, none preselected except from a residence dossier), in `lib/contact.ts`; the team always receives these English words, plus the visitor's `language`. No "Reply by", and every field is empty, with no example text (client, 2026-12-23). Countries and prefixes in `lib/countries.ts`, their translated names in `lib/copy/countries.ts` (`npm run countries`), flags (SVG, from `country-flag-icons`, MIT) in `public/flags`; drop-downs in `components/ui/pickers.tsx`.
 - The old request dialog and `/api/request` were removed; the contact page is the one way in.
 
@@ -621,9 +621,13 @@ public/         images/, images/renders/, video/, brand/, icons/
 
 - **Massing:** the deck draws a 28-level single wavy tower (`LEVELS = 28`) while the building is 29 floors (`STORIES`) and three towers. Three redesigns sit in `app/lab/altitude`; the client has not picked. So the deck says 28 where the site says 29.
 - **Cookie policy:** written by Claude, not by a lawyer; needs the same legal reading. `[ANALYTICS_COOKIE_ID]`, `[MARKETING_COOKIE_ID]`, their providers and durations wait for the client's choice of services.
+- **Legal references** (checked against the official texts, 2026-12-23):
+  - Data: GDPR and Law 124/2024. Cookies: ePrivacy Directive Art. 5(3) and Law 54/2024 Art. 158(6).
+  - Consumers: Law 9902/2008 until Law 116/2026 enters into force, six months after its publication in Official Gazette 244 of November 2026. **In May 2027 change the `consumers` clause of the terms in all five languages.**
+- **Draft notice:** the privacy policy, terms and cookie policy say under their lead that they are a draft template for a licensed attorney to review. Set `legal.reviewed` to `true` in `site-config.ts` once one has approved them; the notice then goes from all three.
 - **Legal pages:** the contact form's consent box links to `/privacy-policy` and `/terms-and-conditions`. The client must approve both texts before the form opens.
 - **Terms:** written by Claude, not by a lawyer. Before launch an Albanian lawyer must read them, and the five company details in `legal` in `site-config.ts` need their real values (marked gaps show at the foot of every page until then). They state that the Albanian text prevails over the translations: confirm.
-- **Privacy policy:** written by Claude, not by a lawyer; needs the same legal reading, including whether an EU representative is required. `inquiryProvider` and `retentionMonths` in `legal` in `site-config.ts` wait for the client.
+- **Privacy policy:** written by Claude, not by a lawyer; needs the same legal reading, including whether an EU representative is required. `inquiryProvider`, `retentionMonths` and `euRepresentative` (GDPR Art. 27) in `legal` in `site-config.ts` wait for the client.
 - **Refund policy:** eleven figures in `lib/refund.ts` wait for the client. The rules around them (deposit comes off the bill, move a deposit to another residence, deposit lost if the hold runs out) are Claude's draft, not confirmed facts: the client and a lawyer must approve them.
 - **Domain:** not set; canonical links point to `https://example.com` until `NEXT_PUBLIC_SITE_URL`.
 - **Launch details:** confirm the contact details in `site-config.ts` are the final ones; plot coordinates are rounded.

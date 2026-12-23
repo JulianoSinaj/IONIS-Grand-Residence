@@ -445,7 +445,7 @@ export const es: Copy = {
     interest: "Me interesa",
     message: "Mensaje",
     optional: "opcional",
-    consent: "Acepto la {privacy} y los {terms}",
+    consent: "He leído la {privacy} y acepto los {terms}",
     privacy: "Política de privacidad",
     terms: "Términos y condiciones",
     send: "Enviar la consulta",
@@ -625,6 +625,7 @@ export const es: Copy = {
     updated: "Última actualización: {date}",
     contents: "Índice",
     ask: "¿Hay algo que no quede claro?",
+    draft: "Borrador de modelo: un abogado colegiado debe revisar este texto antes de la publicación.",
   },
 
   /** The heading of an address that leads nowhere. */
@@ -750,12 +751,22 @@ export const es: Copy = {
         ],
       },
       {
+        id: "consumers",
+        title: "Sus derechos como consumidor",
+        gist: "Si trata con nosotros como particular, le protege la ley de consumo, y nada en esta página le quita esa protección.",
+        text: [
+          "En Albania es la Ley n.º 9902/2008 de protección de los consumidores, con sus modificaciones. En mayo de 2027 la sustituye la Ley n.º 116/2026.",
+          "Si una de estas condiciones no está clara, se aplica la lectura que le favorezca.",
+          "Puede enviarnos una reclamación por escrito, por correo electrónico o postal. También puede acudir a la Comisión albanesa de Protección de los Consumidores o, cuando la nueva ley la haya creado, a la Agencia Nacional para la Protección del Consumidor.",
+        ],
+      },
+      {
         id: "law",
         title: "Ley aplicable",
         gist: "Estas condiciones se rigen por la ley de la República de Albania.",
         text: [
           "Si algo va mal, escríbanos primero, para que intentemos resolverlo juntos. Lo que no podamos resolver corresponde a los tribunales competentes de la República de Albania.",
-          "Si es consumidor y vive en otro país, conserva la protección que le da la ley de ese país y que ningún contrato puede quitarle.",
+          "Si es consumidor y vive en otro país, conserva la protección que le da la ley de ese país y que ningún contrato puede quitarle. En la Unión Europea, esto puede incluir el derecho a acudir a los tribunales del lugar donde vive.",
         ],
       },
       {
@@ -780,7 +791,10 @@ export const es: Copy = {
         id: "controller",
         title: "Quién es responsable",
         gist: "{entity} decide cómo se usan los datos que usted comparte a través de este sitio y responde de ellos. Oficina de ventas: {address}.",
-        text: ["Esta política se aplica a este sitio. Sigue el Reglamento General de Protección de Datos de la UE (RGPD) y la Ley albanesa n.º 124/2024 de protección de datos personales, que sustituyó a la Ley n.º 9887/2008."],
+        text: [
+          "Esta política se aplica a este sitio. Sigue la Ley albanesa n.º 124/2024 de protección de datos personales, que sustituyó a la Ley n.º 9887/2008. Sigue también el Reglamento General de Protección de Datos de la UE (RGPD), que se aplica cuando ofrecemos viviendas o estancias a personas que se encuentran en la Unión Europea (art. 3(2)).",
+          "Nuestro representante en la Unión Europea, conforme al art. 27 del RGPD: {representative}",
+        ],
       },
       {
         id: "collect",
@@ -839,21 +853,30 @@ export const es: Copy = {
           { term: "{provider}", text: "Recibe las consultas del formulario de contacto y las entrega al equipo de residencias." },
           { term: "WhatsApp e Instagram", text: "Solo si decide escribirnos allí. Meta gestiona ambos y trata sus mensajes según su propia política de privacidad, no según nuestras instrucciones." },
         ],
-        text: ["Algunas de estas empresas trabajan fuera de Albania y del Espacio Económico Europeo. Sus datos llegan allí solo con garantías que la ley admite, como una decisión de adecuación o cláusulas contractuales tipo. Escríbanos para obtener una copia."],
+        text: ["Algunas de estas empresas trabajan fuera de Albania y del Espacio Económico Europeo. Sus datos llegan allí solo con garantías que la ley admite, como una decisión de adecuación o cláusulas contractuales tipo (RGPD arts. 45 y 46, Ley 124/2024 arts. 40 y 41). Escríbanos para obtener una copia."],
       },
       {
         id: "rights",
         title: "Sus derechos",
         gist: "Ambas leyes le dan estos derechos sobre sus datos. Ejercerlos es gratis.",
         rows: [
-          { term: "Acceso", text: "Preguntar si tenemos datos sobre usted y recibir una copia." },
-          { term: "Rectificación", text: "Hacer que se corrijan los datos erróneos y se completen los que falten." },
-          { term: "Supresión", text: "Hacer que se borren sus datos cuando ya no los necesitemos, cuando retire su consentimiento o cuando se oponga y no quede un motivo de más peso para conservarlos." },
-          { term: "Portabilidad", text: "Recibir los datos que nos dio, para un contrato o con su consentimiento, en un archivo común que pueda leer una máquina, o hacer que se envíen a otra persona o empresa." },
-          { term: "Limitación", text: "Hacer que suspendamos el uso de sus datos mientras se resuelve una cuestión sobre ellos." },
-          { term: "Oposición", text: "Oponerse a cualquier uso basado en el interés legítimo y, en todo momento y sin dar motivos, al marketing directo." },
+          { term: "Acceso", text: "Preguntar si tenemos datos sobre usted y recibir una copia.", law: "RGPD art. 15 · Ley 124/2024 art. 14" },
+          { term: "Rectificación", text: "Hacer que se corrijan los datos erróneos y se completen los que falten.", law: "RGPD art. 16 · Ley 124/2024 art. 15(1)" },
+          { term: "Supresión", text: "Hacer que se borren sus datos cuando ya no los necesitemos, cuando retire su consentimiento o cuando se oponga y no quede un motivo de más peso para conservarlos.", law: "RGPD art. 17 · Ley 124/2024 art. 15(2)" },
+          { term: "Portabilidad", text: "Recibir los datos que nos dio, para un contrato o con su consentimiento, en un archivo común que pueda leer una máquina, o hacer que se envíen a otra persona o empresa.", law: "RGPD art. 20 · Ley 124/2024 art. 18" },
+          { term: "Limitación", text: "Hacer que suspendamos el uso de sus datos mientras se resuelve una cuestión sobre ellos.", law: "RGPD art. 18 · Ley 124/2024 art. 17" },
+          { term: "Decisiones automatizadas", text: "No ser objeto de una decisión que tome solo una máquina y que le afecte gravemente. Este sitio no toma ninguna.", law: "RGPD art. 22 · Ley 124/2024 art. 20" },
         ],
-        text: ["Respondemos en un plazo de 30 días. Una solicitud compleja puede tardar hasta 60, y le diremos por qué dentro de los 30 primeros. Podemos pedirle que confirme su identidad. Si nuestra respuesta no le satisface, puede reclamar ante el Comisionado para el Derecho a la Información y la Protección de Datos Personales en Tirana ({authority}) o, en la Unión Europea, ante la autoridad de protección de datos del lugar donde vive."],
+        text: ["Respondemos en un plazo de 30 días. Una solicitud compleja puede tardar hasta 60, y le diremos por qué dentro de los 30 primeros. Podemos pedirle que confirme su identidad. Puede reclamar ante el Comisionado para el Derecho a la Información y la Protección de Datos Personales en Tirana ({authority}). En la Unión Europea puede reclamar ante la autoridad de protección de datos del lugar donde vive, donde trabaja o donde crea que se han incumplido las normas. También puede acudir a los tribunales (RGPD arts. 77 y 79, Ley 124/2024 arts. 86 y 88)."],
+      },
+      {
+        id: "objection",
+        title: "Su derecho de oposición",
+        gist: "Puede oponerse en todo momento a cualquier uso basado en el interés legítimo y al marketing directo.",
+        text: [
+          "Frente al interés legítimo, díganos qué circunstancia suya se opone a ese uso. Dejaremos de hacerlo, salvo que tengamos un motivo imperioso de más peso. Frente al marketing directo no necesita motivo, y siempre dejaremos de hacerlo.",
+          "Este derecho procede del art. 21 del RGPD y del art. 19 de la Ley 124/2024.",
+        ],
       },
       {
         id: "contact",
@@ -884,6 +907,15 @@ export const es: Copy = {
         gist: "Hoy se usan dos elementos, ambos estrictamente necesarios.",
         text: [
           "Los corchetes señalan lo que aún no se sabe: no se ha elegido ningún servicio de analítica ni de marketing. Sus nombres reales, el proveedor y la duración figurarán aquí antes de activarlo.",
+        ],
+      },
+      {
+        id: "rules",
+        title: "Las normas que seguimos",
+        gist: "Lo que un sitio necesita para funcionar puede guardarse sin preguntar. Todo lo demás espera su sí.",
+        text: [
+          "Así lo disponen el art. 5(3) de la Directiva ePrivacy de la UE (2002/58/CE) y el art. 158 de la Ley albanesa n.º 54/2024 de comunicaciones electrónicas.",
+          "Su sí es un consentimiento conforme al RGPD (arts. 6(1)(a) y 7) y a la Ley n.º 124/2024 (arts. 7(1)(a) y 8). Puede retirarlo en cualquier momento, con la misma facilidad con que lo dio.",
         ],
       },
       {

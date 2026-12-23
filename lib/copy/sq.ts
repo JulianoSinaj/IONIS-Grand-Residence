@@ -446,7 +446,7 @@ export const sq: Copy = {
     interest: "Më intereson",
     message: "Mesazhi",
     optional: "opsional",
-    consent: "Pranoj {privacy} dhe {terms}",
+    consent: "Kam lexuar {privacy} dhe pranoj {terms}",
     privacy: "Politikën e privatësisë",
     terms: "Termat dhe kushtet",
     send: "Dërgoni kërkesën",
@@ -626,6 +626,7 @@ export const sq: Copy = {
     updated: "Përditësuar më {date}",
     contents: "Përmbajtja",
     ask: "Diçka nuk është e qartë?",
+    draft: "Tekst model, ende draft: para hapjes së faqes duhet ta shqyrtojë një avokat i licencuar.",
   },
 
   /** The heading of an address that leads nowhere. */
@@ -751,12 +752,22 @@ export const sq: Copy = {
         ],
       },
       {
+        id: "consumers",
+        title: "Të drejtat tuaja si konsumator",
+        gist: "Nëse na drejtoheni si person privat, ju mbron ligji për konsumatorët, dhe asgjë në këtë faqe nuk jua heq këtë mbrojtje.",
+        text: [
+          "Në Shqipëri ky është ligji nr. 9902/2008 “Për mbrojtjen e konsumatorëve”, i ndryshuar. Në maj 2027 vendin e tij e merr ligji nr. 116/2026 “Për mbrojtjen e konsumatorit”.",
+          "Nëse një nga këto kushte është i paqartë, vlen kuptimi që ju favorizon ju.",
+          "Mund të na dërgoni një ankesë me shkrim, me email ose me postë. Mund t’i drejtoheni edhe Komisionit të Mbrojtjes së Konsumatorëve ose, pasi ta ketë krijuar ligji i ri, Agjencisë Kombëtare për Mbrojtjen e Konsumatorit.",
+        ],
+      },
+      {
         id: "law",
         title: "Ligji i zbatueshëm",
         gist: "Këto kushte rregullohen nga ligji i Republikës së Shqipërisë.",
         text: [
           "Nëse diçka nuk shkon, na shkruani në fillim ne, që të përpiqemi ta zgjidhim bashkë. Çfarë nuk e zgjidhim dot, u takon gjykatave kompetente të Republikës së Shqipërisë.",
-          "Nëse jeni konsumator dhe jetoni në një shtet tjetër, ruani mbrojtjen që ju jep ligji i atij shteti dhe që asnjë kontratë nuk mund t’jua heqë.",
+          "Nëse jeni konsumator dhe jetoni në një shtet tjetër, ruani mbrojtjen që ju jep ligji i atij shteti dhe që asnjë kontratë nuk mund t’jua heqë. Në Bashkimin Evropian, kjo mund të përfshijë të drejtën për ta çuar çështjen në gjykatat e vendit ku jetoni.",
         ],
       },
       {
@@ -781,7 +792,10 @@ export const sq: Copy = {
         id: "controller",
         title: "Kush përgjigjet",
         gist: "{entity} vendos si përdoren të dhënat që na jepni përmes kësaj faqeje dhe mban përgjegjësi për to. Zyra e shitjeve: {address}.",
-        text: ["Kjo politikë vlen për këtë faqe interneti. Ajo ndjek Rregulloren e Përgjithshme të BE-së për Mbrojtjen e të Dhënave (GDPR) dhe ligjin nr. 124/2024 “Për mbrojtjen e të dhënave personale”, që zëvendësoi ligjin nr. 9887/2008."],
+        text: [
+          "Kjo politikë vlen për këtë faqe interneti. Ajo ndjek ligjin nr. 124/2024 “Për mbrojtjen e të dhënave personale”, që zëvendësoi ligjin nr. 9887/2008. Ndjek edhe Rregulloren e Përgjithshme të BE-së për Mbrojtjen e të Dhënave (GDPR), që zbatohet kur u ofrojmë shtëpi ose qëndrime personave që ndodhen në Bashkimin Evropian (neni 3(2)).",
+          "Përfaqësuesi ynë në Bashkimin Evropian, sipas nenit 27 të GDPR-së: {representative}",
+        ],
       },
       {
         id: "collect",
@@ -840,21 +854,30 @@ export const sq: Copy = {
           { term: "{provider}", text: "Merr kërkesat nga formulari i kontaktit dhe ia dërgon ekipit të rezidencave." },
           { term: "WhatsApp dhe Instagram", text: "Vetëm nëse zgjidhni të na shkruani atje. Të dyja i drejton Meta, që i trajton mesazhet sipas politikës së vet të privatësisë, jo sipas udhëzimeve tona." },
         ],
-        text: ["Disa nga këto kompani punojnë jashtë Shqipërisë dhe Zonës Ekonomike Evropiane. Të dhënat tuaja shkojnë atje vetëm me masa mbrojtëse që ligji i pranon, si një vendim përshtatshmërie ose klauzola kontraktuale standarde. Na shkruani për një kopje të tyre."],
+        text: ["Disa nga këto kompani punojnë jashtë Shqipërisë dhe Zonës Ekonomike Evropiane. Të dhënat tuaja shkojnë atje vetëm me masa mbrojtëse që ligji i pranon, si një vendim përshtatshmërie ose klauzola kontraktuale standarde (GDPR nenet 45 dhe 46, Ligji 124/2024 nenet 40 dhe 41). Na shkruani për një kopje të tyre."],
       },
       {
         id: "rights",
         title: "Të drejtat tuaja",
         gist: "Të dy ligjet ju japin këto të drejta mbi të dhënat tuaja. Ushtrimi i tyre është falas.",
         rows: [
-          { term: "Aksesi", text: "Të pyesni nëse kemi të dhëna për ju dhe të merrni një kopje të tyre." },
-          { term: "Korrigjimi", text: "Të kërkoni të ndreqim të dhënat e gabuara dhe të plotësojmë ato që mungojnë." },
-          { term: "Fshirja", text: "Të kërkoni fshirjen e të dhënave kur nuk na duhen më, kur tërhiqni pëlqimin ose kur kundërshtoni dhe nuk mbetet arsye më e fortë për t’i ruajtur." },
-          { term: "Transferueshmëria", text: "Të merrni të dhënat që na keni dhënë, për një kontratë ose me pëlqimin tuaj, në një skedar të zakonshëm që lexohet nga pajisjet, ose t’i dërgojmë te dikush tjetër." },
-          { term: "Kufizimi", text: "Të kërkoni ta ndalim përkohësisht përdorimin e të dhënave derisa të zgjidhet një çështje rreth tyre." },
-          { term: "Kundërshtimi", text: "Të kundërshtoni çdo përdorim që mbështetet te interesi i ligjshëm dhe, në çdo kohë e pa dhënë arsye, marketingun e drejtpërdrejtë." },
+          { term: "Aksesi", text: "Të pyesni nëse kemi të dhëna për ju dhe të merrni një kopje të tyre.", law: "GDPR neni 15 · Ligji 124/2024 neni 14" },
+          { term: "Korrigjimi", text: "Të kërkoni të ndreqim të dhënat e gabuara dhe të plotësojmë ato që mungojnë.", law: "GDPR neni 16 · Ligji 124/2024 neni 15(1)" },
+          { term: "Fshirja", text: "Të kërkoni fshirjen e të dhënave kur nuk na duhen më, kur tërhiqni pëlqimin ose kur kundërshtoni dhe nuk mbetet arsye më e fortë për t’i ruajtur.", law: "GDPR neni 17 · Ligji 124/2024 neni 15(2)" },
+          { term: "Transferueshmëria", text: "Të merrni të dhënat që na keni dhënë, për një kontratë ose me pëlqimin tuaj, në një skedar të zakonshëm që lexohet nga pajisjet, ose t’i dërgojmë te dikush tjetër.", law: "GDPR neni 20 · Ligji 124/2024 neni 18" },
+          { term: "Kufizimi", text: "Të kërkoni ta ndalim përkohësisht përdorimin e të dhënave derisa të zgjidhet një çështje rreth tyre.", law: "GDPR neni 18 · Ligji 124/2024 neni 17" },
+          { term: "Vendimet automatike", text: "Të mos i nënshtroheni një vendimi që e merr vetëm një makinë dhe që ju prek rëndë. Kjo faqe nuk merr asnjë të tillë.", law: "GDPR neni 22 · Ligji 124/2024 neni 20" },
         ],
-        text: ["Përgjigjemi brenda 30 ditëve. Një kërkesë e ndërlikuar mund të zgjasë deri në 60 ditë dhe arsyen do t’jua themi brenda 30 ditëve të para. Mund t’ju kërkojmë të vërtetoni kush jeni. Nëse përgjigjja jonë nuk ju kënaq, mund të ankoheni te Komisioneri për të Drejtën e Informimit dhe Mbrojtjen e të Dhënave Personale në Tiranë ({authority}) ose, në Bashkimin Evropian, tek autoriteti për mbrojtjen e të dhënave në vendin ku jetoni."],
+        text: ["Përgjigjemi brenda 30 ditëve. Një kërkesë e ndërlikuar mund të zgjasë deri në 60 ditë dhe arsyen do t’jua themi brenda 30 ditëve të para. Mund t’ju kërkojmë të vërtetoni kush jeni. Mund të ankoheni te Komisioneri për të Drejtën e Informimit dhe Mbrojtjen e të Dhënave Personale në Tiranë ({authority}). Në Bashkimin Evropian mund të ankoheni tek autoriteti për mbrojtjen e të dhënave në vendin ku jetoni, ku punoni ose ku mendoni se u shkelën rregullat. Mund t’i drejtoheni edhe gjykatës (GDPR nenet 77 dhe 79, Ligji 124/2024 nenet 86 dhe 88)."],
+      },
+      {
+        id: "objection",
+        title: "E drejta juaj për të kundërshtuar",
+        gist: "Mund të kundërshtoni në çdo kohë çdo përdorim që mbështetet te interesi i ligjshëm, si dhe marketingun e drejtpërdrejtë.",
+        text: [
+          "Kundër interesit të ligjshëm, na tregoni çfarë në situatën tuaj flet kundër përdorimit. Ne e ndalim, përveçse kur kemi një arsye bindëse që peshon më shumë. Kundër marketingut të drejtpërdrejtë nuk duhet arsye, dhe ne ndalim gjithmonë.",
+          "Kjo e drejtë vjen nga neni 21 i GDPR-së dhe neni 19 i ligjit nr. 124/2024.",
+        ],
       },
       {
         id: "contact",
@@ -885,6 +908,15 @@ export const sq: Copy = {
         gist: "Sot përdoren dy, dhe të dyja janë rreptësisht të domosdoshme.",
         text: [
           "Kllapat katrore shënojnë atë që nuk dihet ende: nuk është zgjedhur asnjë shërbim analitik apo marketingu. Emrat e vërtetë, ofruesi dhe kohëzgjatja do të shkruhen këtu para se shërbimi të aktivizohet.",
+        ],
+      },
+      {
+        id: "rules",
+        title: "Rregullat që ndjekim",
+        gist: "Çfarë i duhet një faqeje për të funksionuar mund të ruhet pa pyetur. Gjithçka tjetër pret një “po” nga ju.",
+        text: [
+          "Kështu thonë neni 5(3) i Direktivës së BE-së për privatësinë elektronike (2002/58/KE) dhe neni 158 i ligjit nr. 54/2024 “Për komunikimet elektronike në Republikën e Shqipërisë”.",
+          "“Po”-ja juaj është pëlqim sipas GDPR-së (nenet 6(1)(a) dhe 7) dhe ligjit nr. 124/2024 (nenet 7(1)(a) dhe 8). Mund ta tërhiqni në çdo kohë, po aq lehtë sa e dhatë.",
         ],
       },
       {
