@@ -16,7 +16,7 @@ export default async function AccessibilityPage() {
       id="accessibility"
       words={accessibility}
       updated={CHECKED}
-      photo={{ src: "/images/renders/bay-dusk.webp", position: "50% 60%" }}
+      photo={{ src: "/images/renders/garden-water.webp", position: "50% 55%" }}
       values={{
         email: <a href={`mailto:${email}`}>{email}</a>,
         phone: (

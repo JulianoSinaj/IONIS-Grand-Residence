@@ -3,7 +3,7 @@ import type { Copy } from "./en";
 /** Albanian, the main language. The reader is addressed as "ju". */
 export const sq: Copy = {
   meta: {
-    title: "The Ionis Grand | Rezidenca luksoze 29-katëshe dhe hotel buzë detit në Vlorë",
+    title: "The Ionis Grand",
     description:
       "The Ionis Grand nga XDGA: rezidenca dhe një hotel me pesë yje në 29 kate buzë detit në Vlorë, mes marinës dhe Parkut të Plazhit të Vjetër.",
     building:
@@ -85,7 +85,6 @@ export const sq: Copy = {
     accessibility: "Aksesueshmëria",
     illustrative:
       "Pamjet, filmat, planet, sipërfaqet dhe disponueshmëria në këtë faqe janë ilustruese, dhe projekti e shërbimet mund të ndryshojnë. Detyruese është vetëm kontrata e nënshkruar.",
-    impression: "Pamje ilustruese",
     rights: "Të gjitha të drejtat e rezervuara.",
     company: {
       title: "Të dhënat e shoqërisë",
@@ -196,13 +195,11 @@ export const sq: Copy = {
     night: "Natë",
     pool: {
       name: "Pishina & marina",
-      place: "Tarraca në katin 02",
       day: "Pishina infinity e The Ionis Grand në dritën e ditës: një notar te buza e xhamit, një kabanë me perde dhe Deti Jon i hapur",
       night: "E njëjta tarracë pas errësimit: të ftuar në një kabanë të ndriçuar pranë pishinës që shndrit, me jahtet pas",
     },
     promenade: {
       name: "Shëtitorja",
-      place: "Bregdeti i Vlorës",
       day: "Shëtitorja e bregdetit të Vlorës në mesditë, që gjarpëron mes pishave dhe një plazhi të çelët",
       night: "Shëtitorja e bregdetit të Vlorës natën nën drapërin e hënës, me rrugën e ndriçuar nga llambat",
     },
@@ -380,7 +377,7 @@ export const sq: Copy = {
     },
     evening: {
       label: "Mbrëmja",
-      title: ["Pishina ", "pas errësimit."],
+      title: ["Pishina ", "në mbrëmje."],
       text: [
         "Dielli ikën dhe uji nis të shndrisë. Perdet bien, gotat trokasin dhe dritat e marinës ndizen një nga një, sikur t’ju kishin pritur ju.",
         "Në bar, nën qiellin e hapur, i gjithë qyteti është dritë. Qëndroni edhe për një gotë.",
@@ -401,11 +398,7 @@ export const sq: Copy = {
       fitness: { name: "Palestra", place: "Mbi marinë", about: "Zemra rreh fort, deti mban ritmin" },
       yachting: { name: "Jahte", place: "Vlora Marina", about: "Nga shtëpia në det, me pak hapa" },
       hotel: { name: "The Ionis Hotel", place: "Katet 3 deri në 8", about: "Pesë yje për miqtë që s’duan të ikin" },
-      lobby: { name: "Lobi", place: "Kati përdhe", about: "Arrë, mermer dhe një mirëseardhje" },
-      parking: { name: "Parkim i mbuluar", place: "Katet −1 deri në −3", about: "Nga makina në shtëpi, pa një pikë shi" },
       spa: { name: "Spa", place: "Kati −4", about: "Avull, masazhe dhe qetësi" },
-      housekeeping: { name: "Shërbim pastrimi", place: "Në shtëpinë tuaj", about: "Ktheheni dhe gjithçka shkëlqen" },
-      security: { name: "Siguri", place: "E gjithë ndërtesa", about: "Një qetësi që nuk fle kurrë" },
     },
     foot: "Fjalët arrijnë deri këtu, pjesa tjetër ndihet. Ju presim me takim, në zyrën e shitjeve në bregdetin e Vlorës.",
     more: "Caktoni një vizitë",
@@ -529,7 +522,7 @@ export const sq: Copy = {
 
   refund: {
     title: ["Nëse planet ", "ndryshojnë"],
-    alt: "Një grua pranë dritareve të larta të një salloni të ndriçuar në muzg, me jahtet e marinës poshtë",
+    alt: "Deti në perëndim me ngjyrë rozë, me dritat e qytetit përtej ujit",
     heading: ["Çfarë ju kthehet ", "dhe kur."],
     lead: "Depozitat janë dy: njëra mban qëndrimin në hotel, tjetra mban një rezidencë ndërsa ju vendosni. Dërgimi i një kërkese nuk kushton asgjë, dhe në këtë faqe nuk bëhen as rezervime, as pagesa.",
     draft: "Version paraprak. Shifrat në kllapa presin konfirmimin, dhe këto kushte nuk zbatohen derisa ato të caktohen.",
@@ -634,7 +627,7 @@ export const sq: Copy = {
 
   accessibility: {
     title: ["Deklarata e ", "aksesueshmërisë"],
-    alt: "Bregdeti i Vlorës në muzg, qyteti i ndriçuar nën male dhe dritat e tij mbi ujë",
+    alt: "Një rrugë guri përgjatë një kanali me ujë të kthjellët dhe gjelbërimi, që të çon te hyrja",
     heading: ["E njëjta pamje, ", "për të gjithë"],
     lead: "Duam që kushdo ta lexojë këtë faqe, të orientohet në të dhe të na shkruajë. Këtu thuhet çfarë funksionon sot, çfarë ende jo dhe si të na gjeni.",
     clauses: [

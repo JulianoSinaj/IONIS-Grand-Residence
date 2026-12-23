@@ -9,7 +9,6 @@ import { ContactForm } from "@/components/sections/contact-form";
 import { ContactChannels } from "@/components/ui/contact-channels";
 import { LocalTime } from "@/components/ui/local-time";
 import { MaskedHeading } from "@/components/ui/masked-heading";
-import { RenderNote } from "@/components/ui/render-note";
 import { contactChannels } from "@/src/lib/site-config";
 import { currentCopy, currentLang } from "@/lib/copy";
 import { COUNTRY_NAMES } from "@/lib/copy/countries";
@@ -62,7 +61,6 @@ export default async function ContactPage() {
                 quality={92}
                 sizes="(min-width: 64rem) 60vw, 100vw"
               />
-              <RenderNote />
             </figure>
 
             <div className="contact-sheet-body">

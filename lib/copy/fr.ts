@@ -3,7 +3,7 @@ import type { Copy } from "./en";
 /** French. The reader is addressed as "vous". Two-part signs (? ! : ;) keep a no-break space before them. */
 export const fr: Copy = {
   meta: {
-    title: "The Ionis Grand | Résidences de luxe et hôtel en bord de mer à Vlora, 29 étages",
+    title: "The Ionis Grand",
     description:
       "The Ionis Grand par XDGA : des résidences et un hôtel cinq étoiles sur 29 étages en bord de mer à Vlora, en Albanie, entre la marina et le parc de la Vieille Plage.",
     building:
@@ -85,7 +85,6 @@ export const fr: Copy = {
     accessibility: "Accessibilité",
     illustrative:
       "Les images, films, plans, surfaces, vues et disponibilités présentés sur ce site sont donnés à titre indicatif, et le projet comme ses services peuvent évoluer. Seul le contrat signé nous engage.",
-    impression: "Vue d’artiste",
     rights: "Tous droits réservés.",
     company: {
       title: "Informations sur la société",
@@ -196,13 +195,11 @@ export const fr: Copy = {
     night: "Nuit",
     pool: {
       name: "Piscine et marina",
-      place: "Terrasse du niveau 02",
       day: "La piscine à débordement de The Ionis Grand en plein jour : un nageur au bord de verre, une cabana à rideaux et la mer Ionienne au large",
       night: "La même terrasse à la nuit tombée : des invités dans une cabana éclairée près de la piscine lumineuse, des yachts derrière",
     },
     promenade: {
       name: "Promenade",
-      place: "Front de mer de Vlora",
       day: "La promenade du front de mer de Vlora à midi, entre les pins et une plage claire",
       night: "La promenade du front de mer de Vlora la nuit sous un croissant de lune, éclairée par les lampadaires",
     },
@@ -380,7 +377,7 @@ export const fr: Copy = {
     },
     evening: {
       label: "Soir",
-      title: ["La piscine ", "à la nuit tombée."],
+      title: ["La piscine ", "en soirée."],
       text: [
         "Le soleil s’en va, et l’eau se met à luire. Les rideaux tombent, les verres tintent, et les lampes de la marina s’allument une à une, comme si elles vous attendaient.",
         "Au bar, à ciel ouvert, toute la ville est lumière. Restez pour un dernier verre.",
@@ -401,11 +398,7 @@ export const fr: Copy = {
       fitness: { name: "Salle de sport", place: "Sur la marina", about: "Le cœur s’emballe, la mer bat la mesure" },
       yachting: { name: "Yachting", place: "Vlora Marina", about: "De chez vous au large, en quelques pas" },
       hotel: { name: "The Ionis Hotel", place: "Niveaux 3 à 8", about: "Cinq étoiles que l’on quitte à regret" },
-      lobby: { name: "Hall", place: "Rez-de-chaussée", about: "Le noyer, le marbre et un accueil chaleureux" },
-      parking: { name: "Parking couvert", place: "Niveaux −1 à −3", about: "De la voiture au salon, toujours au sec" },
       spa: { name: "Spa", place: "Niveau −4", about: "Vapeur, massages et calme" },
-      housekeeping: { name: "Service de ménage", place: "Chez vous", about: "Vous rentrez, et tout resplendit" },
-      security: { name: "Sécurité", place: "Tout l’immeuble", about: "Une tranquillité qui ne dort jamais" },
     },
     foot: "Les mots s’arrêtent ici, le reste se ressent sur place. Nous vous recevons sur rendez-vous, au bureau de vente sur le front de mer de Vlora.",
     more: "Organiser une visite",
@@ -528,7 +521,7 @@ export const fr: Copy = {
 
   refund: {
     title: ["Si vos projets ", "changent"],
-    alt: "Une femme devant les hautes baies d’un salon éclairé au crépuscule, au-dessus des yachts de la marina",
+    alt: "La mer qui rosit au couchant, les lumières de la ville de l’autre côté de l’eau",
     heading: ["Ce qui vous revient, ", "et quand."],
     lead: "Il y a deux dépôts : l’un garantit un séjour à l’hôtel, l’autre retient une résidence pendant que vous décidez. Envoyer une demande ne coûte rien, et ce site ne prend ni réservation ni paiement.",
     draft: "Document provisoire. Les chiffres entre crochets attendent confirmation, et ces conditions ne s’appliquent pas tant qu’ils ne sont pas fixés.",
@@ -633,7 +626,7 @@ export const fr: Copy = {
 
   accessibility: {
     title: ["Déclaration ", "d’accessibilité"],
-    alt: "Le rivage de Vlora au crépuscule, la ville éclairée au pied des montagnes et ses lumières sur l’eau",
+    alt: "Une allée de pierre le long d’un canal d’eau claire et de verdure, qui mène à l’entrée",
     heading: ["La même vue, ", "pour tous"],
     lead: "Nous voulons que chacun puisse lire ce site, s’y repérer et nous écrire. Cette page dit ce qui fonctionne aujourd’hui, ce qui ne fonctionne pas encore et comment nous joindre.",
     clauses: [

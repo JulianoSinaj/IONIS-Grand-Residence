@@ -3,7 +3,7 @@ import type { Copy } from "./en";
 /** Italian. The reader is addressed as "voi". Vlora is Valona. */
 export const it: Copy = {
   meta: {
-    title: "The Ionis Grand | Residenze di lusso e hotel sul mare a Valona, 29 piani",
+    title: "The Ionis Grand",
     description:
       "The Ionis Grand di XDGA: residenze e un hotel a cinque stelle in 29 piani sul mare di Valona, in Albania, tra la marina e il Parco della Spiaggia Vecchia.",
     building:
@@ -85,7 +85,6 @@ export const it: Copy = {
     accessibility: "Accessibilità",
     illustrative:
       "Immagini, filmati, piante, superfici, viste e disponibilità di questo sito sono indicativi, e il progetto e i servizi possono cambiare. È vincolante solo il contratto firmato.",
-    impression: "Rendering illustrativo",
     rights: "Tutti i diritti riservati.",
     company: {
       title: "Dati della società",
@@ -196,13 +195,11 @@ export const it: Copy = {
     night: "Notte",
     pool: {
       name: "Piscina e marina",
-      place: "Terrazza al piano 02",
       day: "La piscina a sfioro di The Ionis Grand alla luce del giorno: un nuotatore sul bordo di vetro, un gazebo con le tende e il Mar Ionio aperto",
       night: "La stessa terrazza dopo il tramonto: ospiti in un gazebo illuminato accanto alla piscina luminosa, con gli yacht alle spalle",
     },
     promenade: {
       name: "Passeggiata",
-      place: "Lungomare di Valona",
       day: "La passeggiata sul lungomare di Valona a mezzogiorno, tra i pini e una spiaggia chiara",
       night: "La passeggiata sul lungomare di Valona di notte sotto una falce di luna, illuminata dai lampioni",
     },
@@ -380,7 +377,7 @@ export const it: Copy = {
     },
     evening: {
       label: "Sera",
-      title: ["La piscina ", "dopo il tramonto."],
+      title: ["La piscina ", "di sera."],
       text: [
         "Il sole se ne va, e l’acqua comincia a brillare. Le tende scendono, i calici si sfiorano, e le luci della marina si accendono una a una, come se vi stessero aspettando.",
         "Al bar, a cielo aperto, tutta la città è luce. Restate per un altro bicchiere.",
@@ -401,11 +398,7 @@ export const it: Copy = {
       fitness: { name: "Sala fitness", place: "Sopra la marina", about: "Il cuore accelera, il mare dà il ritmo" },
       yachting: { name: "Yachting", place: "Vlora Marina", about: "Da casa al mare aperto, in pochi passi" },
       hotel: { name: "The Ionis Hotel", place: "Piani da 3 a 8", about: "Cinque stelle, per chi non vorrà ripartire" },
-      lobby: { name: "Lobby", place: "Piano terra", about: "Noce, marmo e un caldo benvenuto" },
-      parking: { name: "Parcheggio coperto", place: "Piani da −1 a −3", about: "Dall’auto a casa, senza una goccia di pioggia" },
       spa: { name: "Spa", place: "Piano −4", about: "Vapore, massaggi e quiete" },
-      housekeeping: { name: "Cura della casa", place: "A casa vostra", about: "Rientrate, e tutto splende" },
-      security: { name: "Sorveglianza", place: "Tutto l’edificio", about: "Una quiete che non dorme mai" },
     },
     foot: "Le parole arrivano fin qui, il resto va vissuto. Vi aspettiamo su appuntamento, all’ufficio vendite sul lungomare di Valona.",
     more: "Fissate una visita",
@@ -528,7 +521,7 @@ export const it: Copy = {
 
   refund: {
     title: ["Se i programmi ", "cambiano"],
-    alt: "Una donna alle grandi vetrate di un salotto illuminato al crepuscolo, sopra gli yacht della marina",
+    alt: "Il mare che si tinge di rosa al tramonto, con le luci della città oltre l’acqua",
     heading: ["Che cosa vi torna, ", "e quando."],
     lead: "I depositi sono due: uno blocca un soggiorno in hotel, l’altro blocca una residenza mentre decidete. Inviare una richiesta non costa nulla, e su questo sito non si prenota e non si paga.",
     draft: "Bozza. Le cifre tra parentesi sono in attesa di conferma, e queste condizioni non si applicano finché non saranno definite.",
@@ -633,7 +626,7 @@ export const it: Copy = {
 
   accessibility: {
     title: ["Dichiarazione di ", "accessibilità"],
-    alt: "La costa di Valona al crepuscolo, la città illuminata sotto le montagne e le sue luci sull’acqua",
+    alt: "Un vialetto di pietra lungo un canale d’acqua limpida tra il verde, che porta all’ingresso",
     heading: ["La stessa vista, ", "per tutti"],
     lead: "Vogliamo che chiunque possa leggere questo sito, orientarsi al suo interno e scriverci. Qui trovate che cosa funziona oggi, che cosa non ancora e come raggiungerci.",
     clauses: [

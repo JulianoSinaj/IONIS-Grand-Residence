@@ -6,7 +6,6 @@ import { type ReactNode, useEffect, useState } from "react";
 import { useCopy } from "@/components/copy/copy-provider";
 import { LocalLink } from "@/components/ui/local-link";
 import { MaskedHeading } from "@/components/ui/masked-heading";
-import { RenderNote } from "@/components/ui/render-note";
 import { duration } from "@/lib/motion";
 
 export type GalleryShot = {
@@ -85,7 +84,6 @@ export function Gallery({ id, eyebrow, title, lead, tone, side = "right", shots,
               quality={92}
             />
           ))}
-          <RenderNote top />
         </div>
         <figcaption>
           <span className="gallery-name">{shot.name}</span>

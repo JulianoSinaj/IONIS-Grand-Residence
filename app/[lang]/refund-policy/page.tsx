@@ -31,7 +31,7 @@ export default async function RefundPolicyPage() {
       words={refund}
       values={figures}
       note={REFUND_CONFIRMED ? undefined : refund.draft}
-      photo={{ src: "/images/renders/penthouse-evening.webp", position: "36% 50%" }}
+      photo={{ src: "/images/renders/bay-glow.webp", position: "50% 30%" }}
     />
   );
 }

@@ -4,7 +4,6 @@ import { HeroFilm } from "@/components/sections/hero-film";
 import { Title } from "@/lib/copy/words";
 import { currentCopy } from "@/lib/copy";
 import { Monogram } from "@/components/ui/monogram";
-import { RenderNote } from "@/components/ui/render-note";
 
 type HeroPhoto = { src: string; alt: string; position?: string };
 
@@ -89,7 +88,6 @@ export async function Hero({
           </>
         )}
       </div>
-      <RenderNote />
     </section>
   );
 }

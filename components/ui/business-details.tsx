@@ -19,13 +19,19 @@ export function LegalDetail({ value, href }: { value: string; href?: string }): 
 /**
  * The company behind the site: name, tax number, registered address, email and
  * phone. Every value comes from `siteConfig.legal`; one left empty has no row.
+ * `contactOnly` leaves out the name and tax number (the foot of the page; the
+ * terms and privacy pages show all five).
  */
-export function BusinessDetails({ className }: { className: string }) {
+export function BusinessDetails({ className, contactOnly = false }: { className: string; contactOnly?: boolean }) {
   const { company } = useCopy("shell");
   const { entity, taxId, address, email, phone } = siteConfig.legal;
   const rows = [
-    { term: company.name, value: entity },
-    { term: company.taxId, value: taxId },
+    ...(contactOnly
+      ? []
+      : [
+          { term: company.name, value: entity },
+          { term: company.taxId, value: taxId },
+        ]),
     { term: company.address, value: address },
     { term: company.email, value: email, href: `mailto:${email}` },
     { term: company.phone, value: phone, href: phoneUrl(phone) },

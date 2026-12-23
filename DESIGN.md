@@ -209,9 +209,8 @@ New chapters use `var(--chapter-h)`, never their own height. On the home page th
 | Page opening | `Hero` | §8. Never invent another |
 | Page close | `Curtain` | "The Ionis Grand · Vlora Waterfront · Ionian Sea", light tone, last child of `main` |
 | Legal document | `LegalPage` | Hero, then numbered clauses beside contents that follow the reader. Words are a `Legal` in `lib/copy`; `values` fills `{names}`; an unconfirmed detail shows as `.legal-gap` |
-| Company details | `BusinessDetails`, `LegalDetail` | Name, NIPT, registered address, legal email, phone, all from `siteConfig.legal`; labels in `shell.company`. At the foot of every page, in the terms and in the privacy policy. Never write one of these values anywhere else |
+| Company details | `BusinessDetails`, `LegalDetail` | Name, NIPT, registered address, legal email, phone, all from `siteConfig.legal`; labels in `shell.company`. At the foot of every page, in the terms and in the privacy policy. Never write one of these values anywhere else At the foot, name and NIPT are left out (`contactOnly`, client 2026-12-23); terms and privacy show all five. |
 | Policy links at the foot | `LegalLinks` | A real `<footer>` after `main`, mounted once in the layout. A new policy: one line in `POLICIES`, its word in `shell` |
-| Render label | `RenderNote` | "Artist’s impression" in the corner of every picture of the building, films and the deck's tower included. Goes inside the positioned frame; `top` where a caption or another picture covers the foot. Word: `shell.impression` |
 | Refund note by a button | `RefundLink` | Under every button that starts an inquiry: form, dossier, amenities, questions. `newTab` beside a form being filled |
 | First-visit reset | `Fresh` | Wrap every page. Next (`cacheComponents`) keeps left pages alive; this remounts them |
 | Heading with line reveal | `MaskedHeading` (`id`, `start`, `as`) | Default `start="top 80%"`; chapters use `85–90%` |
@@ -337,8 +336,8 @@ Approved 2026-12-22. The building told as one day; white until noon, the spa as 
 | Morning "Run beside *the water.*" | light | gym bleeds right, yacht view a low strip to the left edge |
 | Noon "Lunch, *then the roof.*" | light | restaurant hangs from the top, roof lounge stands on the bottom |
 | Afternoon "Four levels down, *still water.*" | dark | spa on the right 64vw, held still, under one long even fade from the blue to the far edge (client, 2026-12-23). Title on one line from 100rem, two below. Phone: `--still-h`, words at its head, clear of the guest |
-| Evening "The pool *after dark.*" | dark | champagne cabana bleeds right, lit water overlaps lower left |
-| Directory "Everything here, *and where.*" | light | lobby board of twelve lines + "Arrange a viewing". Phone: name and place only |
+| Evening "The pool *by evening.*" | dark | champagne cabana bleeds right, lit water overlaps lower left |
+| Directory "Everything here, *and where.*" | light | lobby board of eight lines (lobby, parking, housekeeping and security left out as expected of any residence, client 2026-12-23) + "Arrange a viewing". Phone: name and place only |
 | `Vista` `pool-deck-wide` "The day ends here *between the bar and the pool*", `Curtain` | | |
 
 `pool-deck-wide` is `4.png` + `4.1.png`, two halves of one render, joined 829px apart (3830 × 2896).
@@ -370,7 +369,7 @@ Linked from the footer and the contact form's consent box.
 It describes what the site does today: the inquiry form, `ionis-lang`, `ionis-consent`, hosting. A new form field, script or processor changes this page in the same commit.
 
 ### `/refund-policy`
-1. Hero "If your plans *change*", `penthouse-evening`; on wide screens drawn in from the left so the guest stands clear of the title.
+1. Hero "If your plans *change*", `bay-glow` (position `50% 30%`; client, 2026-12-23: a render used nowhere else).
 2. `LegalPage` "What comes back, *and when.*": four clauses for hotel stays, four for residences (deposit, cancelling, changing, not refunded), one on how a refund is paid.
 3. Curtain.
 
@@ -388,7 +387,7 @@ The rows come from `lib/cookies.ts`, their words from `cookiePolicy` in `lib/cop
 
 ### `/accessibility`
 Linked from the footer.
-1. Hero "Accessibility *statement*", still `bay-dusk` (position `50% 60%`), its light deepened in `styles/accessibility.css`. The eyebrow is `CHECKED` in the page: the day of the last check, not of the last edit.
+1. Hero "Accessibility *statement*", still `garden-water` (position `50% 55%`; client, 2026-12-23: a render used nowhere else), its light deepened in `styles/accessibility.css`. The eyebrow is `CHECKED` in the page: the day of the last check, not of the last edit.
 2. `LegalPage` "The same view, *for everyone*": five clauses: standard, what works, what does not yet, how we checked, contact.
 3. Curtain.
 
@@ -523,6 +522,7 @@ No Lenis, no films (not even downloaded), no scrub, no line reveals. Pictures st
 | `/faq` bay | `bay-soft-wide.mp4` (2560 × 1440), `bay-soft-tall.mp4` (1080 × 1920, to 9:16) | 6s, 30fps, slowed to 0.625. Only the water moves; the shore is one clean picture averaged from the film's frames, its magenta eased. The last 1.2s of water dissolve into the start. Softened on 2026-12-23: the earlier cut was over-sharpened, do not sharpen it again |
 | `/amenities` water | `pool-sunset.mp4` (1440 × 768), `-mobile.mp4` (1080 × 576, ≤40rem), `-wide.mp4` (1280 × 192, from 64rem and 5:4) | only the water moves, cut by `clip-path` in `amenities.css`. `PoolWater` and the CSS use the same media query: change both |
 
+- **`vlora-night-soft.webp`** (terms page): from the original with a median, mitchell upscale and light blur, client 2026-12-23. Do not sharpen it.
 - **Vista crops:** `shore-dusk-centre` (landscape) and `shore-dusk-tall` (upright), towers on the centre line. `terrace-soft.webp` (2880 × 3840, softened from the over-sharp `terrace-day`, 2026-12-23; do not sharpen again) keeps full width; on phones it fills the screen like the others.
 - `app/icon.svg` is the monogram; `npm run icons` draws favicon, Apple and manifest icons. The share pictures (§15) are the tower at night.
 
@@ -545,7 +545,7 @@ No Lenis, no films (not even downloaded), no scrub, no line reveals. Pictures st
 - No absolutes about space, views, answers or finish ("no limits", "every question", "down to the last detail"). No "private waterfront": the shore is not confirmed as private.
 - What a residence includes is "planned", and only the signed contract sets it: never "comes with", never "final" for the dossier.
 - Horizon distances and view angles say "about". Dates are estimates. The hotel's stars are "planned, subject to official classification" wherever the hotel is explained.
-- `shell.illustrative` stands at the foot of every page and covers pictures, plans, areas, views and availability.
+- `shell.illustrative` stands at the foot of every page and covers pictures, plans, areas, views and availability. It is the only place outside the terms that says so for the pictures: the "Artist’s impression" mark on them was removed (client, 2026-12-23). Do not bring it back.
 
 **Illustrative:** layouts, areas, availability. Labelled so in the deck, the homes intro and the FAQ. "Sample availability" (`deck.sample`) stands beside every available, reserved or sold mark; remove it only when `LEDGER` in `lib/building.ts` holds real sales data. Prices and the completion date are not published.
 

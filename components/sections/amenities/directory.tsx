@@ -19,11 +19,7 @@ const ENTRIES: readonly Entry[] = [
   { id: "fitness", moment: "morning" },
   { id: "yachting", moment: "morning" },
   { id: "hotel" },
-  { id: "lobby", moment: "arrival" },
-  { id: "parking", moment: "arrival" },
   { id: "spa", moment: "afternoon" },
-  { id: "housekeeping", moment: "arrival" },
-  { id: "security" },
 ];
 
 /** The board in the lobby: what there is, and where. */

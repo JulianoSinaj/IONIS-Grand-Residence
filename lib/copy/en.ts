@@ -25,7 +25,7 @@ const halves = (roman: string, italic: string): Halves => [roman, italic];
 
 export const en = {
   meta: {
-    title: "The Ionis Grand | 29-Story Luxury Waterfront Residences & Hotel in Vlora",
+    title: "The Ionis Grand",
     description:
       "The Ionis Grand by XDGA: residences and a five-star hotel in 29 stories by the sea in Vlora, Albania, between the marina and the Old Beach Park.",
     building:
@@ -109,8 +109,6 @@ export const en = {
     /** At the foot of every page. What it means in full: the terms. */
     illustrative:
       "Pictures, films, plans, areas, views and availability on this site are illustrative, and the project and its services may change. Only a signed contract is binding.",
-    /** On every picture of the building: `RenderNote`. */
-    impression: "Artist’s impression",
     /** The company's registered details. The values are in `siteConfig.legal`. */
     rights: "All rights reserved.",
     company: {
@@ -224,13 +222,11 @@ export const en = {
     night: "Midnight",
     pool: {
       name: "Pool & marina",
-      place: "Level 02 terrace",
       day: "The infinity pool of The Ionis Grand in daylight: a swimmer at the glass edge, a curtained cabana and the open Ionian Sea",
       night: "The same terrace after dark: guests in a lit cabana beside the glowing pool, yachts behind",
     },
     promenade: {
       name: "Promenade",
-      place: "Vlora waterfront",
       day: "The Vlora waterfront promenade at midday, curving between pines and a pale beach",
       night: "The Vlora waterfront promenade at night under a crescent moon, its path lit from the lamps",
     },
@@ -414,7 +410,7 @@ export const en = {
     },
     evening: {
       label: "Evening",
-      title: halves("The pool ", "after dark."),
+      title: halves("The pool ", "by evening."),
       text: [
         "The sun goes, and the water begins to glow. Curtains fall, glasses meet, and the lamps of the marina come on one by one, as if they had been waiting for you.",
         "At the bar, under the open sky, the whole city is lights. Stay for one more.",
@@ -436,11 +432,7 @@ export const en = {
       fitness: { name: "Fitness room", place: "Over the marina", about: "Your heart races, the sea keeps time" },
       yachting: { name: "Yachting", place: "Vlora Marina", about: "From home to open water in a few steps" },
       hotel: { name: "The Ionis Hotel", place: "Levels 3 to 8", about: "Five stars, for guests who never want to leave" },
-      lobby: { name: "Lobby", place: "Ground floor", about: "Walnut, marble and a warm welcome" },
-      parking: { name: "Covered parking", place: "Levels −1 to −3", about: "From car to home, not a drop of rain" },
       spa: { name: "Spa", place: "Level −4", about: "Steam, massages and quiet" },
-      housekeeping: { name: "Housekeeping", place: "Your home", about: "Come home to everything gleaming" },
-      security: { name: "Security", place: "Whole building", about: "A calm that never sleeps" },
     } satisfies Record<string, Item>,
     foot: "Words only go so far. Come and feel the rest: viewings are by appointment, at the sales gallery on the Vlora waterfront.",
     more: "Arrange a viewing",
@@ -565,7 +557,7 @@ export const en = {
   /** /refund-policy. The figures in braces live in lib/refund.ts. */
   refund: {
     title: halves("If your plans ", "change"),
-    alt: "A guest at the tall windows of a lit salon at dusk, looking out over the yachts in the marina",
+    alt: "The sea turning pink at sunset, the lights of the city across the water",
     heading: halves("What comes back, ", "and when."),
     lead: "There are two deposits: one holds a hotel stay, the other holds a residence while you decide. Sending an inquiry costs nothing, and this site takes no bookings or payments.",
     draft: "Draft. The figures in brackets are awaiting confirmation, and these terms do not apply until they are set.",
@@ -671,7 +663,7 @@ export const en = {
 
   accessibility: {
     title: halves("Accessibility ", "statement"),
-    alt: "The shore of Vlora at dusk, the lit city under the mountains and its lights on the water",
+    alt: "A stone path beside a channel of clear water and planting, leading to the entrance",
     heading: halves("The same view, ", "for everyone"),
     lead: "We want everyone to be able to read this website, find their way through it and write to us. This page says what works today, what does not yet, and how to reach us.",
     clauses: [

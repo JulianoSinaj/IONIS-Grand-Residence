@@ -4,7 +4,6 @@ import Image from "next/image";
 import { type ReactNode, useRef } from "react";
 import { useCopy } from "@/components/copy/copy-provider";
 import { MaskedHeading } from "@/components/ui/masked-heading";
-import { RenderNote } from "@/components/ui/render-note";
 import { fill, Title } from "@/lib/copy/words";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { query, scrub } from "@/lib/motion";
@@ -41,8 +40,6 @@ function Frame({ file, alt, near = false, drifts = false, held = false, position
             style={{ objectPosition: position }}
           />
         </div>
-        {/* A near frame may cover the foot of the far one; the held one has words at its head. */}
-        <RenderNote top={!held} />
       </div>
     </figure>
   );

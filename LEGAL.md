@@ -43,7 +43,7 @@ Rregulla për depozitat, anulimet, ndryshimet dhe çfarë nuk rimbursohet, për 
 - Tri faqet (privatësia, termat, cookie-t) shfaqin shënimin “Tekst model, ende draft”.
 
 **6. Të dhënat e shoqërisë**
-Emri, NIPT-i, adresa, emaili ligjor dhe telefoni shfaqen në fund të çdo faqeje, te termat dhe te privatësia. Plotësohen një herë të vetme, te `legal` në `src/lib/site-config.ts`. Vlerat që mungojnë shfaqen si vende të shënuara.
+Adresa, emaili ligjor dhe telefoni shfaqen në fund të çdo faqeje; emri dhe NIPT-i vetëm te termat dhe te privatësia (hequr nga fundi i faqes me kërkesë të klientit, 2026-12-23; avokati ta konfirmojë, se ligji për tregtinë elektronike i do lehtësisht të gjetshëm). Plotësohen një herë të vetme, te `legal` në `src/lib/site-config.ts`. Vlerat që mungojnë shfaqen si vende të shënuara.
 
 ### Cookie-t dhe gjurmimi
 
@@ -94,7 +94,7 @@ U kontrolluan të gjitha fotografitë, kurse nga filmat vetëm disa kuadro. Asnj
 - Nuk u gjetën çelësa sekretë në kod, në historikun e Git apo në skedarët e shfletuesit.
 - U shtua Content-Security-Policy. Header-at e tjerë të sigurisë ekzistonin.
 - Lidhjet e jashtme kanë `noopener noreferrer`.
-- Pamjet e ndërtesës, filmat dhe kulla mbajnë etiketën “Pamje ilustruese”.
+- Etiketa “Pamje ilustruese” mbi fotografi, filma dhe kullë u hoq me kërkesë të klientit (23 dhjetor 2026). Se pamjet janë ilustruese e thonë tani vetëm shënimi në fund të çdo faqeje dhe kushtet.
 
 ### Aksesueshmëria
 

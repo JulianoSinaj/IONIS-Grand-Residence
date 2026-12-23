@@ -240,14 +240,7 @@
   }
 }
 
-/* ── /refund-policy: drawn in from the left, so the guest stands clear of the title ── */
-@media (min-aspect-ratio: 1/1) {
-  #refund-top .hero-frame {
-    transform: scale(1.18);
-    transform-origin: 0% 45%;
-  }
-}
-/* Dusk gathers behind the title, over the lamp mirrored in the glass. */
+/* ── /refund-policy: dusk gathers behind the title, over the lights on the water ── */
 #refund-top .hero-light {
   background:
     linear-gradient(to bottom, oklch(0.172 0.045 259 / 0.78), oklch(0.172 0.045 259 / 0.45) 9%, transparent 26%),

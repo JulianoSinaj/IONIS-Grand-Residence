@@ -25,7 +25,7 @@ export function LegalLinks() {
         <h2 id="legal-company" className="legal-company-title">
           {copy.company.title}
         </h2>
-        <BusinessDetails className="legal-company" />
+        <BusinessDetails className="legal-company" contactOnly />
       </section>
       <nav aria-label={copy.legal}>
         <ul>

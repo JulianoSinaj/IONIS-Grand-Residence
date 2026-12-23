@@ -3,7 +3,7 @@ import type { Copy } from "./en";
 /** Spanish. The reader is addressed as "usted". */
 export const es: Copy = {
   meta: {
-    title: "The Ionis Grand | Residencias de lujo y hotel frente al mar en Vlora, 29 plantas",
+    title: "The Ionis Grand",
     description:
       "The Ionis Grand, de XDGA: residencias y un hotel de cinco estrellas en 29 plantas frente al mar en Vlora, Albania, entre la marina y el parque de la Playa Vieja.",
     building:
@@ -85,7 +85,6 @@ export const es: Copy = {
     accessibility: "Accesibilidad",
     illustrative:
       "Las imágenes, los vídeos, los planos, las superficies, las vistas y la disponibilidad de este sitio son orientativos, y el proyecto y sus servicios pueden cambiar. Solo es vinculante el contrato firmado.",
-    impression: "Recreación artística",
     rights: "Todos los derechos reservados.",
     company: {
       title: "Datos de la sociedad",
@@ -196,13 +195,11 @@ export const es: Copy = {
     night: "Noche",
     pool: {
       name: "Piscina y marina",
-      place: "Terraza de la planta 02",
       day: "La piscina infinita de The Ionis Grand a plena luz: un nadador en el borde de cristal, una cabaña con cortinas y el mar Jónico abierto",
       night: "La misma terraza ya de noche: huéspedes en una cabaña iluminada junto al resplandor de la piscina, con yates al fondo",
     },
     promenade: {
       name: "Paseo",
-      place: "Frente marítimo de Vlora",
       day: "El paseo marítimo de Vlora a mediodía, que serpentea entre pinos y una playa clara",
       night: "El paseo marítimo de Vlora de noche bajo una fina luna, iluminado por las farolas",
     },
@@ -380,7 +377,7 @@ export const es: Copy = {
     },
     evening: {
       label: "Noche",
-      title: ["La piscina ", "al caer la noche."],
+      title: ["La piscina ", "al anochecer."],
       text: [
         "El sol se va, y el agua empieza a brillar. Caen las cortinas, tintinean las copas, y las luces de la marina se encienden una a una, como si le hubieran estado esperando.",
         "En el bar, a cielo abierto, toda la ciudad es luz. Quédese a tomar otra.",
@@ -401,11 +398,7 @@ export const es: Copy = {
       fitness: { name: "Gimnasio", place: "Sobre la marina", about: "El corazón se acelera, el mar marca el ritmo" },
       yachting: { name: "Yates", place: "Vlora Marina", about: "De casa a mar abierto, en unos pasos" },
       hotel: { name: "The Ionis Hotel", place: "Plantas 3 a 8", about: "Cinco estrellas, para quien no querrá marcharse" },
-      lobby: { name: "Vestíbulo", place: "Planta baja", about: "Nogal, mármol y una cálida bienvenida" },
-      parking: { name: "Aparcamiento cubierto", place: "Plantas −1 a −3", about: "Del coche a casa, sin una gota de lluvia" },
       spa: { name: "Spa", place: "Planta −4", about: "Vapor, masajes y calma" },
-      housekeeping: { name: "Servicio de limpieza", place: "En su casa", about: "Vuelva a casa y encuentre todo reluciente" },
-      security: { name: "Seguridad", place: "Todo el edificio", about: "Una calma que nunca duerme" },
     },
     foot: "Las palabras llegan hasta aquí, el resto hay que sentirlo. Le esperamos con cita previa, en la oficina de ventas del paseo marítimo de Vlora.",
     more: "Concierte una visita",
@@ -528,7 +521,7 @@ export const es: Copy = {
 
   refund: {
     title: ["Si sus planes ", "cambian"],
-    alt: "Una mujer ante los ventanales de un salón iluminado al anochecer, sobre los yates de la marina",
+    alt: "El mar teñido de rosa al atardecer, con las luces de la ciudad al otro lado del agua",
     heading: ["Qué se le devuelve ", "y cuándo."],
     lead: "Hay dos depósitos: uno reserva una estancia en el hotel y el otro retiene una residencia mientras usted decide. Enviar una consulta no cuesta nada, y en este sitio no se hacen reservas ni pagos.",
     draft: "Borrador. Las cifras entre corchetes están pendientes de confirmación, y estas condiciones no se aplican hasta que se fijen.",
@@ -633,7 +626,7 @@ export const es: Copy = {
 
   accessibility: {
     title: ["Declaración de ", "accesibilidad"],
-    alt: "La costa de Vlora al anochecer, la ciudad iluminada bajo las montañas y sus luces sobre el agua",
+    alt: "Un sendero de piedra junto a un canal de agua clara y vegetación, que lleva a la entrada",
     heading: ["La misma vista, ", "para todos"],
     lead: "Queremos que cualquier persona pueda leer este sitio, orientarse en él y escribirnos. Esta página dice qué funciona hoy, qué no funciona todavía y cómo contactar con nosotros.",
     clauses: [

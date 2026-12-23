@@ -5,7 +5,6 @@ import { useRef } from "react";
 import { useCopy, useLang } from "@/components/copy/copy-provider";
 import { Strip } from "@/components/sections/strip";
 import { MaskedHeading } from "@/components/ui/masked-heading";
-import { RenderNote } from "@/components/ui/render-note";
 import { horizonOf, LEVELS, OPENING_LEVEL } from "@/lib/building";
 import { figure, fill, say, Title } from "@/lib/copy/words";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -79,7 +78,6 @@ export function Story() {
                 />
               </div>
             </div>
-            <RenderNote />
           </div>
         </figure>
 

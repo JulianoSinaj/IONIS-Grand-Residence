@@ -16,7 +16,7 @@ export default async function TermsPage() {
       note={siteConfig.legal.reviewed ? undefined : copy.legal.draft}
       values={{ entity: <LegalDetail value={siteConfig.legal.entity} /> }}
       parts={{ company: <BusinessDetails className="legal-rows" /> }}
-      photo={{ src: "/images/renders/vlora-night.webp", position: "62% 45%" }}
+      photo={{ src: "/images/renders/vlora-night-soft.webp", position: "62% 45%" }}
     />
   );
 }

@@ -9,7 +9,6 @@ import { type ReactNode, useState } from "react";
 import { useCopy, useLang } from "@/components/copy/copy-provider";
 import { LocalLink } from "@/components/ui/local-link";
 import { MaskedHeading } from "@/components/ui/masked-heading";
-import { RenderNote } from "@/components/ui/render-note";
 import { RefundLink } from "@/components/ui/refund-link";
 import { altitudeOf, horizonOf, LEVELS, OPENING_LEVEL, ZONES } from "@/lib/building";
 import { figure, fill, say, Title } from "@/lib/copy/words";
@@ -72,7 +71,6 @@ export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?:
             quality={92}
             sizes="(min-width: 64rem) 46vw, 100vw"
           />
-          <RenderNote />
         </figure>
 
         <div className="faq-head">
