@@ -671,7 +671,7 @@ export const sq: Copy = {
       {
         id: "tested",
         title: "Si e kontrolluam",
-        gist: "Çdo faqe e shqyrtuam vetë, në ekran të gjerë dhe në telefon: me një kontrollues automatik, axe-core, dhe me dorë, me tastierë.",
+        gist: "Çdo faqe e shqyrtuam vetë, në madhësinë e një ekrani të gjerë dhe të një telefoni: me një kontrollues automatik, axe-core, dhe duke lëvizur nëpër të vetëm me tastierë.",
         text: ["Asnjë organizatë e jashtme nuk e ka audituar faqen."],
       },
       {
@@ -804,7 +804,7 @@ export const sq: Copy = {
         rows: [
           { term: "Formulari i kontaktit", text: "Emri, adresa e emailit dhe çfarë ju intereson. Pa këto, kërkesa nuk mund të dërgohet. Mbiemri, numri i telefonit, shteti ku jetoni dhe mesazhi janë opsionale. Shtohen gjuha në të cilën po lexonit dhe ora e dërgimit." },
           { term: "Kontakti i drejtpërdrejtë", text: "Nëse na telefononi, na dërgoni email ose na shkruani në WhatsApp a Instagram: numri, adresa ose emri i profilit dhe ajo që na thoni." },
-          { term: "Cookies", text: "Vetëm një: {cookie}. Mban mend gjuhën që zgjidhni dhe vendoset vetëm kur e zgjidhni. Përgjigjja juaj për cookie-t ruhet në memorien e shfletuesit, me emrin {consent}. Të dyja janë të domosdoshme dhe mund t’i fshini në çdo kohë nga shfletuesi." },
+          { term: "Cookies", text: "Vetëm një: {cookie}. Mban mend gjuhën që zgjidhni dhe vendoset vetëm kur e zgjidhni. Përgjigjja juaj për cookie-t, bashkë me datën, ruhet në memorien e shfletuesit, me emrin {consent}. Të dyja janë të domosdoshme dhe mund t’i fshini në çdo kohë nga shfletuesi." },
           { term: "Regjistrimet e serverit", text: "Si çdo faqe interneti, edhe kjo merr adresën tuaj IP, llojin e shfletuesit dhe faqen që kërkoni. Adresa IP tregon edhe në cilin shtet jeni, që faqja të hapet në gjuhën tuaj. Këtë shtet nuk e ruajmë." },
           { term: "Analitika", text: "Asnjë për momentin. Në këtë faqe nuk ka mjete analitike, reklamash apo gjurmimi. Nëse shtohen, do ta shkruajmë më parë këtu, dhe secili hapet vetëm nëse e lejoni te cilësimet e cookie-ve në fund të çdo faqeje." },
         ],
@@ -960,7 +960,7 @@ export const sq: Copy = {
       kinds: { cookie: "Cookie", local: "Memorie lokale" },
       purposes: {
         language: "Mban mend gjuhën që zgjidhni.",
-        consent: "Mban mend zgjedhjen tuaj për cookie-t.",
+        consent: "Mban mend zgjedhjen tuaj për cookie-t dhe kur e bëtë.",
         analytics: "Numëron vizitat dhe tregon cilat faqe lexohen.",
         marketing: "Mat reklamat tona dhe ju tregon The Ionis Grand në faqe të tjera.",
       },

@@ -22,3 +22,9 @@
   top: 0.75rem;
   bottom: auto;
 }
+/* The tower's deck: above the phone's controls, on the ground from 72rem. */
+@media (max-width: 71.99rem) {
+  .elevation > .render-note {
+    bottom: calc(var(--controls) + 0.5rem);
+  }
+}

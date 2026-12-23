@@ -135,7 +135,7 @@
   font-style: italic;
   letter-spacing: 0.62px;
   fill: var(--plan-glass);
-  opacity: 0.42;
+  opacity: 0.72;
 }
 .ink-axis {
   stroke: var(--champagne-300);
@@ -243,6 +243,14 @@
   font-weight: 500;
   fill: var(--ivory);
 }
+/* The paper shows round every word, so walls and contours never cut a letter. */
+.ink-rooms text,
+.cone-marks text {
+  paint-order: stroke;
+  stroke: color-mix(in oklab, var(--plan-paper) 72%, transparent);
+  stroke-width: 0.2px;
+  stroke-linejoin: round;
+}
 
 /* The lit perimeter: three strokes instead of a blur, which would redraw on
    every frame of a zoom. */
@@ -317,6 +325,10 @@
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
+  text-shadow:
+    0 0 2px var(--plan-paper),
+    0 0 4px var(--plan-paper),
+    0 0 10px var(--plan-paper);
   transition: color var(--dur-hover) var(--ease-touch);
 }
 .tag[data-status="sold"],
@@ -773,7 +785,8 @@
   overscroll-behavior: contain;
   scrollbar-width: none;
   pointer-events: auto;
-  touch-action: none;
+  /* On a short phone the dossier is taller than the sheet: a finger scrolls it, and the drawer takes over at the top. */
+  touch-action: pan-y;
   transform: translateY(var(--drawer-swipe-movement-y, 0px));
   transition: transform 450ms var(--ease-silk);
 }

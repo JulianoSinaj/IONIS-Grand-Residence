@@ -19,6 +19,8 @@ const SPAN = 1 - (BANDS - 1) * LAG;
 
 type Layer = { el: HTMLElement; zoom: HTMLElement | null; top: number; height: number };
 type Ink = { el: HTMLElement; mid: number };
+/** Everything the light falls on, as last measured. `pitch` is the height of one louvre. */
+type Scene = { layers: readonly Layer[]; inks: readonly Ink[]; pitch: number };
 
 const inOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
@@ -43,6 +45,28 @@ function louvres(layer: Layer, pitch: number, p: number) {
     points.push(`0 ${y0.toFixed(1)}px`, `100% ${y0.toFixed(1)}px`, `100% ${y1.toFixed(1)}px`, `0 ${y1.toFixed(1)}px`);
   }
   return points.length ? `polygon(${points.join(",")})` : "inset(0 0 100% 0)";
+}
+
+/** Shows the scene at progress `p`. `still` fades the night in instead of closing the louvres. */
+function draw({ layers, inks, pitch }: Scene, p: number, still: boolean) {
+  for (const layer of layers) {
+    const { el, zoom } = layer;
+    if (still) {
+      el.style.clipPath = "none";
+      el.style.opacity = String(p);
+      continue;
+    }
+    el.style.opacity = "";
+    el.style.clipPath = louvres(layer, pitch, p);
+    /* The night settles into place as it arrives. */
+    if (zoom) zoom.style.transform = p > 0 && p < 1 ? `scale(${(1 + 0.06 * (1 - p)).toFixed(4)})` : "";
+  }
+  for (const { el, mid } of inks) {
+    const band = Math.min(BANDS - 1, Math.floor(mid / pitch));
+    const reached = still ? p >= 0.5 : fill(band, p) * pitch >= mid - band * pitch;
+    const tone = reached ? "night" : "day";
+    if (el.dataset.ink !== tone) el.dataset.ink = tone;
+  }
 }
 
 /**
@@ -83,26 +107,7 @@ export function useLight(sceneRef: RefObject<HTMLElement | null>): Light {
   }, [sceneRef]);
 
   const paint = useCallback(
-    (p: number) => {
-      for (const layer of layers.current) {
-        const { el, zoom } = layer;
-        if (still) {
-          el.style.clipPath = "none";
-          el.style.opacity = String(p);
-          continue;
-        }
-        el.style.opacity = "";
-        el.style.clipPath = louvres(layer, pitch.current, p);
-        /* The night settles into place as it arrives. */
-        if (zoom) zoom.style.transform = p > 0 && p < 1 ? `scale(${(1 + 0.06 * (1 - p)).toFixed(4)})` : "";
-      }
-      for (const { el, mid } of inks.current) {
-        const band = Math.min(BANDS - 1, Math.floor(mid / pitch.current));
-        const reached = still ? p >= 0.5 : fill(band, p) * pitch.current >= mid - band * pitch.current;
-        const tone = reached ? "night" : "day";
-        if (el.dataset.ink !== tone) el.dataset.ink = tone;
-      }
-    },
+    (p: number) => draw({ layers: layers.current, inks: inks.current, pitch: pitch.current }, p, still),
     [still],
   );
 

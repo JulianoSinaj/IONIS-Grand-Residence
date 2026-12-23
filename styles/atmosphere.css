@@ -37,6 +37,7 @@
   --accent: var(--brass-600);
   --line: oklch(0.165 0.034 261 / 0.16);
   --line-strong: oklch(0.165 0.034 261 / 0.34);
+  --line-field: oklch(0.165 0.034 261 / 0.5);
 }
 [data-ink="night"] {
   --ink: var(--ivory);
@@ -44,6 +45,7 @@
   --accent: var(--champagne-300);
   --line: oklch(0.955 0.012 75 / 0.16);
   --line-strong: oklch(0.955 0.012 75 / 0.34);
+  --line-field: oklch(0.955 0.012 75 / 0.5);
 }
 
 /* ── Head ──────────────────────────────────────────────────────── */
@@ -157,9 +159,17 @@
   background: linear-gradient(to bottom, oklch(0.84 0.055 228), oklch(0.93 0.035 82));
   box-shadow:
     inset 0 1px 3px oklch(0.165 0.034 261 / 0.25),
-    inset 0 0 0 1px oklch(0.165 0.034 261 / 0.1),
     0 1px 0 oklch(1 0 0 / 0.6);
   transition: transform var(--dur-press) var(--ease-touch);
+}
+/* The rail's edge, over both skies: 3:1 on the white ground and on the blue. */
+.light-switch-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line-field);
+  border-radius: inherit;
+  pointer-events: none;
 }
 .light-switch:active .light-switch-track {
   transform: scale(0.97);
@@ -259,7 +269,8 @@
   padding: 0.5rem 0.9rem;
   border-radius: var(--radius-pill);
   border: 1px solid oklch(0.955 0.012 75 / 0.18);
-  background: oklch(0.172 0.045 259 / 0.42);
+  /* Ivory at 12px over noon sky: this much blue holds 4.5:1 on pure white. */
+  background: oklch(0.172 0.045 259 / 0.68);
   backdrop-filter: blur(14px) saturate(1.2);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   font-family: var(--face-data);
@@ -276,7 +287,7 @@
   align-items: center;
   gap: 0.7rem;
   text-transform: uppercase;
-  color: var(--ivory-muted);
+  color: var(--ivory);
 }
 .world-clock-place::before {
   content: "";
@@ -470,9 +481,9 @@
 .legal-company > div {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  align-items: center;
+  align-items: baseline;
   gap: 1rem;
-  min-height: 2.75rem;
+  padding-block: 0.9rem;
 }
 .legal-company dt {
   color: var(--ink-muted);
@@ -481,10 +492,9 @@
   color: var(--ink);
   overflow-wrap: anywhere;
 }
+/* The padding fills the row, so a thumb has 44px. */
 .legal-company a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
+  padding-block: 0.9rem;
   text-decoration: underline;
   text-decoration-color: var(--line-strong);
   text-decoration-thickness: 1px;
@@ -505,10 +515,10 @@
   }
   .legal-company > div {
     display: block;
-    min-height: 0;
+    padding-block: 0;
   }
   .legal-company a {
-    min-height: 1.5rem;
+    padding-block: 0.25rem;
   }
 }
 .legal ul {

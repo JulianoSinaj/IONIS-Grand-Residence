@@ -84,6 +84,8 @@ export function useAltimeter(initial: number): Altimeter {
   const ascend = useCallback(
     (to: number) => {
       if (still) return place(to);
+      // A key pressed on the way up counts from the floor it is climbing to.
+      target.current = to;
       playing.current = animate(level, to, { duration: 2.3, ease: ease.curtainLift });
     },
     [level, place, still],

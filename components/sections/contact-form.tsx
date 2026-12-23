@@ -1,6 +1,6 @@
 "use client";
 
-import { type ChangeEvent, type FormEvent, useId, useRef, useState, useEffect } from "react";
+import { type ChangeEvent, type FormEvent, useId, useRef, useState, useEffect, useSyncExternalStore } from "react";
 import { useCopy, useLang } from "@/components/copy/copy-provider";
 import { LocalLink } from "@/components/ui/local-link";
 import { Magnetic } from "@/components/ui/magnetic";
@@ -19,6 +19,10 @@ type Phase =
 
 const isField = (value: unknown): value is Field => (FIELDS as readonly unknown[]).includes(value);
 
+/** False in the page as the server sent it, true once this form can answer for itself. */
+const never = () => () => {};
+const useReady = () => useSyncExternalStore(never, () => true, () => false);
+
 /** The send button leaves with the form, so focus moves to the answer. */
 const focusOnArrival = (node: HTMLElement | null) => node?.focus();
 
@@ -32,6 +36,7 @@ export function ContactForm({ countries }: { countries: CountryNames }) {
   const [country, setCountry] = useState("");
   const [interest, setInterest] = useState<Interest | "">("");
   const form = useRef<HTMLFormElement>(null);
+  const ready = useReady();
   const id = useId();
   const problem = phase.name === "writing" ? phase : undefined;
 
@@ -125,6 +130,13 @@ export function ContactForm({ countries }: { countries: CountryNames }) {
     "aria-invalid": problem?.field === field || undefined,
     "aria-describedby": flagged(field).describedBy,
   });
+  /** Under the field it is about, where `aria-describedby` points. */
+  const note = (...fields: Field[]) =>
+    problem?.field && fields.includes(problem.field) ? (
+      <p id={`${id}-problem`} className="enquiry-note" role="alert">
+        {problem.problem}
+      </p>
+    ) : null;
   const choose = (field: string, set: (value: string) => void) => (value: string) => {
     set(value);
     clear(field);
@@ -138,21 +150,22 @@ export function ContactForm({ countries }: { countries: CountryNames }) {
   return (
     <form ref={form} className="enquiry" onSubmit={send} onChange={edit} noValidate>
       <div className="enquiry-row">
-        <label className="enquiry-field" htmlFor={`${id}-name`}>
-          <span>{copy.name}</span>
+        <div className="enquiry-field">
+          <label htmlFor={`${id}-name`}>{copy.name}</label>
           <input {...input("name")} required autoComplete="given-name" maxLength={60} />
-        </label>
-        <label className="enquiry-field" htmlFor={`${id}-surname`}>
-          <span>
+          {note("name")}
+        </div>
+        <div className="enquiry-field">
+          <label htmlFor={`${id}-surname`}>
             {copy.surname} <em>{copy.optional}</em>
-          </span>
+          </label>
           <input id={`${id}-surname`} name="surname" autoComplete="family-name" maxLength={60} />
-        </label>
+        </div>
       </div>
 
       <div className="enquiry-row">
-        <label className="enquiry-field" htmlFor={`${id}-email`}>
-          <span>{copy.email}</span>
+        <div className="enquiry-field">
+          <label htmlFor={`${id}-email`}>{copy.email}</label>
           <input
             {...input("email")}
             required
@@ -163,7 +176,8 @@ export function ContactForm({ countries }: { countries: CountryNames }) {
             spellCheck={false}
             maxLength={254}
           />
-        </label>
+          {note("email")}
+        </div>
         <div className="enquiry-field">
           <label htmlFor={`${id}-phone`}>
             {copy.phone} <em>{copy.optional}</em>
@@ -187,6 +201,7 @@ export function ContactForm({ countries }: { countries: CountryNames }) {
               maxLength={20}
             />
           </div>
+          {note("prefix", "phone")}
         </div>
       </div>
 
@@ -218,44 +233,56 @@ export function ContactForm({ countries }: { countries: CountryNames }) {
             onChange={choose("interest", (value) => setInterest(value as Interest))}
             {...flagged("interest")}
           />
+          {note("interest")}
         </div>
       </div>
 
-      <label className="enquiry-field" htmlFor={`${id}-message`}>
-        <span>
+      <div className="enquiry-field">
+        <label htmlFor={`${id}-message`}>
           {copy.message} <em>{copy.optional}</em>
-        </span>
+        </label>
         <textarea id={`${id}-message`} name="message" rows={4} maxLength={2000} />
-      </label>
+      </div>
 
       {/* The documents open in a new tab: leaving this page would empty the form. */}
-      <label className="enquiry-consent" htmlFor={`${id}-consent`}>
-        <input {...input("consent")} required type="checkbox" />
-        <span>
-          {fill(copy.consent, {
-            privacy: (
-              <LocalLink href="/privacy-policy" target="_blank" prefetch={false}>
-                {copy.privacy}
-              </LocalLink>
-            ),
-            terms: (
-              <LocalLink href="/terms-and-conditions" target="_blank" prefetch={false}>
-                {copy.terms}
-              </LocalLink>
-            ),
-          })}
-        </span>
-      </label>
+      <div className="enquiry-agree">
+        <label className="enquiry-consent" htmlFor={`${id}-consent`}>
+          <input {...input("consent")} required type="checkbox" />
+          <span>
+            {fill(copy.consent, {
+              privacy: (
+                <LocalLink href="/privacy-policy" target="_blank" prefetch={false}>
+                  {copy.privacy}
+                </LocalLink>
+              ),
+              terms: (
+                <LocalLink href="/terms-and-conditions" target="_blank" prefetch={false}>
+                  {copy.terms}
+                </LocalLink>
+              ),
+            })}
+          </span>
+        </label>
+        {note("consent")}
+      </div>
 
       {/* Left empty by people, filled in by scripts. */}
       <input name="website" tabIndex={-1} autoComplete="off" className="enquiry-trap" aria-hidden="true" />
 
-      <p id={`${id}-problem`} className="enquiry-problem" role="alert">
-        {problem?.problem}
+      {/* What is wrong with the sending itself; a field's own problem stands under the field. */}
+      <p className="enquiry-problem" role="alert">
+        {problem?.field ? null : problem?.problem}
       </p>
 
       <Magnetic pull={0.18} className="enquiry-pull">
-        <button type="submit" className="pill pill-solid enquiry-send" aria-disabled={phase.name === "sending"}>
+        {/* Off until the page is ready: the browser would send the form itself, putting
+            what was typed in the address. It also stops Enter in a field. */}
+        <button
+          type="submit"
+          className="pill pill-solid enquiry-send"
+          disabled={!ready}
+          aria-disabled={phase.name === "sending"}
+        >
           {phase.name === "sending" ? copy.sending : copy.send}
         </button>
       </Magnetic>

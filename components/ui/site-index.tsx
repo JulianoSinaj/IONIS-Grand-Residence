@@ -59,9 +59,13 @@ export function SiteIndex({ langs }: { langs: readonly Lang[] }) {
     { label: copy.call, spoken: undefined, href: phoneUrl(siteConfig.phone) },
     { label: "WhatsApp", spoken: copy.chat, href: whatsappUrl(siteConfig.whatsapp, greeting) },
   ].filter((way) => way.href);
+  // A new page means the sheet has done its job, Back and Forward included.
+  const [shown, setShown] = useState(pathname);
+  if (shown !== pathname) {
+    setShown(pathname);
+    setOpen(false);
+  }
   useEffect(() => (open ? holdScroll() : undefined), [open]);
-  // A new page means the sheet has done its job.
-  useEffect(() => setOpen(false), [pathname]);
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>

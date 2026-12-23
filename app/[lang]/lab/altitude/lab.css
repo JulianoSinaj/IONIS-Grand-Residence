@@ -330,6 +330,7 @@
   position: relative;
   font-size: 0.625rem;
   letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
 /* ── Phone ─────────────────────────────────────────────────────── */
@@ -387,6 +388,7 @@
 
 /* ── Desktop ───────────────────────────────────────────────────── */
 .alt-ladder,
+.alt-cut-slider,
 .alt-sample {
   display: none;
 }
@@ -400,16 +402,25 @@
   .alt-switch-phone {
     display: none;
   }
+  /* The deck's card, plus the tower's letter at the far end of the level. */
+  .alt-hud .hud-level {
+    column-gap: 0.3em;
+  }
   .alt-hud-switch {
-    margin: 0.125rem 0 1rem;
+    margin-top: 1rem;
+  }
+  .alt-hud-switch .alt-switch-option {
+    gap: clamp(0.25rem, 0.6vw, 0.5rem);
+    padding-inline: 0.25rem;
   }
   .alt-hud-tower {
     display: grid;
     overflow: hidden;
+    align-self: end;
     height: 1em;
-    margin-bottom: 0.95rem;
+    margin-left: auto;
     font-family: var(--face-display);
-    font-size: 3.5rem;
+    font-size: 2.5rem;
     font-weight: 400;
     line-height: 1;
     color: var(--champagne-300);
@@ -418,14 +429,26 @@
     grid-area: 1 / 1;
     justify-self: end;
   }
+  .alt-hud .hud-stock {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.25rem;
+    font-size: var(--type-body);
+  }
   .alt-unit-marks {
+    display: flex;
     gap: 0.5rem;
+  }
+  .alt-unit-marks li {
+    display: flex;
   }
   .alt-sample {
     display: block;
-    margin: -0.375rem 0 0.75rem;
-    font-size: 0.625rem;
-    text-transform: uppercase;
+    margin: 0.5rem 0 1.5rem;
+    font-size: 0.75rem;
+    text-align: right;
     color: var(--ink-muted);
   }
   .alt-toast {
@@ -459,6 +482,18 @@
   }
   .alt-rail:focus-visible {
     outline-offset: 0;
+    border-radius: var(--radius-stone);
+  }
+
+  /* Version 3: the keyboard's way to the cut. The pointer passes through to the building. */
+  .alt-cut-slider {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .alt-cut-slider:focus-visible {
+    outline-offset: 0.75rem;
     border-radius: var(--radius-stone);
   }
 

@@ -708,7 +708,7 @@ export const en = {
       {
         id: "tested",
         title: "How we checked",
-        gist: "We examined every page ourselves, on a wide screen and on a phone: with an automatic checker, axe-core, and by hand with the keyboard.",
+        gist: "We examined every page ourselves, at wide-screen and at phone size: with an automatic checker, axe-core, and by moving through it with the keyboard alone.",
         text: ["No outside organization has audited the website."],
       },
       {
@@ -841,7 +841,7 @@ export const en = {
         rows: [
           { term: "Contact form", text: "Your name, email address and what you are interested in. Without these the inquiry cannot be sent. Your surname, telephone number, country of residence and message are optional. The language you were reading and the time of sending are added." },
           { term: "Direct contact", text: "If you call, email or write to us on WhatsApp or Instagram: your number, address or profile name, and what you tell us." },
-          { term: "Cookies", text: "One: {cookie}. It remembers the language you pick, and it is set only when you pick one. Your answer about cookies is kept in your browser’s storage, as {consent}. Both are necessary, and you can delete them in your browser at any time." },
+          { term: "Cookies", text: "One: {cookie}. It remembers the language you pick, and it is set only when you pick one. Your answer about cookies, with its date, is kept in your browser’s storage, as {consent}. Both are necessary, and you can delete them in your browser at any time." },
           { term: "Server records", text: "Like any website, ours receives your IP address, your browser type and the page you ask for. The IP address also shows which country you are in, so the site can open in your language. We do not store that country." },
           { term: "Analytics", text: "None today. No analytics, advertising or tracking tools run on this website. If any are added, this page will say so first, and each one loads only if you allow it in the cookie settings at the foot of every page." },
         ],
@@ -998,7 +998,7 @@ export const en = {
       kinds: { cookie: "Cookie", local: "Local storage" },
       purposes: {
         language: "Remembers the language you pick.",
-        consent: "Remembers your choice about cookies.",
+        consent: "Remembers your choice about cookies and when you made it.",
         analytics: "Counts visits and shows which pages are read.",
         marketing: "Measures our advertising and shows you The Ionis Grand on other sites.",
       },

@@ -120,6 +120,7 @@ export function Altitude({ version }: { version: Version }) {
         <div className="thumb-zone">
           <LevelWheel altitude={altitude} />
           <ReadingsBar altitude={altitude} />
+          <p className="thumb-sample">Sample availability</p>
           {action}
         </div>
 

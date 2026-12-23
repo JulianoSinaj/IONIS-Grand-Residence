@@ -92,9 +92,18 @@
   transition: opacity 900ms var(--ease-touch);
 }
 
+/* The pool behind the title keeps the words above 3:1 (large type) even over a
+   pure white frame, whatever film plays: gold needs 0.59 of blue, ivory 0.49. */
 .hero-light {
   background:
     linear-gradient(to bottom, oklch(0.172 0.045 259 / 0.78), oklch(0.172 0.045 259 / 0.5) 9%, transparent 26%),
+    radial-gradient(
+      58% 34% at 50% 52%,
+      oklch(0.172 0.045 259 / 0.7),
+      oklch(0.172 0.045 259 / 0.64) 46%,
+      oklch(0.172 0.045 259 / 0.3) 76%,
+      transparent 100%
+    ),
     radial-gradient(
       120% 78% at 12% 104%,
       oklch(0.172 0.045 259 / 0.9),

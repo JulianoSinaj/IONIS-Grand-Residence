@@ -154,9 +154,9 @@ a.channel:focus-visible {
   background:
     linear-gradient(to bottom, oklch(0.172 0.045 259 / 0.78), oklch(0.172 0.045 259 / 0.45) 9%, transparent 26%),
     radial-gradient(
-      62% 26% at 50% 50%,
-      oklch(0.172 0.045 259 / 0.62),
-      oklch(0.172 0.045 259 / 0.46) 45%,
+      62% 28% at 50% 49%,
+      oklch(0.172 0.045 259 / 0.7),
+      oklch(0.172 0.045 259 / 0.6) 45%,
       transparent 100%
     ),
     linear-gradient(to top, oklch(0.172 0.045 259 / 0.32), transparent 30%);
@@ -285,6 +285,7 @@ a.channel:focus-visible {
 }
 .enquiry-field {
   display: grid;
+  align-content: start;
   gap: 0.375rem;
 }
 .enquiry-field > :is(span, label) {
@@ -323,16 +324,22 @@ a.channel:focus-visible {
   border-color: var(--accent);
   box-shadow: 0 1px 0 var(--accent);
 }
+/* As tall empty as filled, so the lines of a row stay level. */
+.enquiry-field .picker {
+  line-height: 1.2;
+}
 /* A button has no caret, so the keyboard gets a full ring. */
 .enquiry-field .picker:focus-visible {
   outline-color: var(--focus);
-  outline-offset: 4px;
+  outline-offset: 0;
 }
 .enquiry-sent:focus {
   outline: none;
 }
-.enquiry-field [aria-invalid="true"] {
+/* Stays red while it is focused, which is where a refused form leaves you. */
+.enquiry-field :is(input, .picker)[aria-invalid="true"] {
   border-color: oklch(0.52 0.16 38);
+  box-shadow: 0 1px 0 oklch(0.52 0.16 38);
 }
 
 /* Consent: the whole line ticks the box, except its two links. */
@@ -568,13 +575,13 @@ a.channel:focus-visible {
 }
 
 /* Beside the picture the form keeps to one chapter's height: the
-   note about a problem stands next to the button. */
+   note about a failed sending stands next to the button. */
 @media (min-width: 64rem) {
   .enquiry {
     grid-template-columns: auto minmax(0, 1fr);
     gap: clamp(0.75rem, 1.8svh, 1.5rem) 1.5rem;
   }
-  .enquiry > :is(.enquiry-row, .enquiry-field, .enquiry-consent) {
+  .enquiry > :is(.enquiry-row, .enquiry-field, .enquiry-agree) {
     grid-column: 1 / -1;
   }
   .enquiry-field {
@@ -603,12 +610,18 @@ a.channel:focus-visible {
   overflow: hidden;
   clip-path: inset(50%);
 }
-.enquiry-problem {
-  min-height: 1.5rem;
-  margin-bottom: -1rem;
+.enquiry-problem,
+.enquiry-note {
   font-size: var(--type-label);
   line-height: 1.5;
   color: oklch(0.48 0.15 38);
+}
+.enquiry-problem {
+  min-height: 1.5rem;
+  margin-bottom: -1rem;
+}
+.enquiry-note {
+  padding-top: 0.375rem;
 }
 .enquiry-pull {
   justify-self: start;

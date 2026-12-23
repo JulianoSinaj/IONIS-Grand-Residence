@@ -9,6 +9,7 @@ import { Wheel } from "@/components/sections/deck/wheel";
 import { ZonePills } from "@/components/sections/deck/zone-pills";
 import { useDeckWords } from "@/components/sections/deck/words";
 import { Magnetic } from "@/components/ui/magnetic";
+import { RenderNote } from "@/components/ui/render-note";
 import type { Altimeter } from "@/hooks/use-altimeter";
 import { sliceAt } from "@/lib/elevation";
 import { duration, ease } from "@/lib/motion";
@@ -55,6 +56,7 @@ export function Elevation({ altimeter, onEnter }: ElevationProps) {
         </Tower>
         <Slice level={level} />
       </m.div>
+      <RenderNote />
 
       <div className="deck-aside">
         <p className="deck-hint">{copy.hint}</p>

@@ -116,6 +116,8 @@ export function Plan({ altimeter, stage, slice, onLeave }: PlanProps) {
   function pick(position: Position) {
     setPicked(position);
     approach(position, zone.id);
+    // A tap on the plan behind the open sheet takes focus out of it: bring it back.
+    if (!wide && chosen && stage.current) focusShown(stage.current, "[data-dossier]");
   }
 
   function dismiss() {

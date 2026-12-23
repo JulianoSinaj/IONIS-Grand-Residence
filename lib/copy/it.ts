@@ -670,7 +670,7 @@ export const it: Copy = {
       {
         id: "tested",
         title: "Come abbiamo verificato",
-        gist: "Abbiamo esaminato noi stessi ogni pagina, su schermo ampio e su telefono: con uno strumento automatico, axe-core, e a mano con la tastiera.",
+        gist: "Abbiamo esaminato noi stessi ogni pagina, nelle dimensioni di uno schermo ampio e di un telefono: con uno strumento automatico, axe-core, e percorrendola con la sola tastiera.",
         text: ["Nessuna organizzazione esterna ha verificato il sito."],
       },
       {
@@ -803,7 +803,7 @@ export const it: Copy = {
         rows: [
           { term: "Modulo di contatto", text: "Nome, indirizzo email e che cosa vi interessa. Senza questi dati la richiesta non può partire. Cognome, numero di telefono, Paese di residenza e messaggio sono facoltativi. Si aggiungono la lingua in cui stavate leggendo e l’ora dell’invio." },
           { term: "Contatto diretto", text: "Se telefonate, inviate un’email o ci scrivete su WhatsApp o Instagram: il numero, l’indirizzo o il nome del profilo, e quello che ci dite." },
-          { term: "Cookie", text: "Uno solo: {cookie}. Ricorda la lingua che scegliete e viene creato solo quando ne scegliete una. La vostra risposta sui cookie resta nella memoria del browser, con il nome {consent}. Entrambi sono necessari e potete cancellarli dal browser in qualsiasi momento." },
+          { term: "Cookie", text: "Uno solo: {cookie}. Ricorda la lingua che scegliete e viene creato solo quando ne scegliete una. La vostra risposta sui cookie, con la data, resta nella memoria del browser, con il nome {consent}. Entrambi sono necessari e potete cancellarli dal browser in qualsiasi momento." },
           { term: "Registri del server", text: "Come ogni sito, anche il nostro riceve il vostro indirizzo IP, il tipo di browser e la pagina richiesta. L’indirizzo IP indica anche il Paese in cui vi trovate, così il sito può aprirsi nella vostra lingua. Quel Paese non viene conservato." },
           { term: "Statistiche", text: "Nessuna, per ora. Su questo sito non ci sono strumenti di analisi, pubblicità o tracciamento. Se ne aggiungeremo, lo scriveremo prima qui, e ognuno si caricherà solo se lo consentite nelle impostazioni dei cookie in fondo a ogni pagina." },
         ],
@@ -959,7 +959,7 @@ export const it: Copy = {
       kinds: { cookie: "Cookie", local: "Memoria locale" },
       purposes: {
         language: "Ricorda la lingua che scegliete.",
-        consent: "Ricorda la vostra scelta sui cookie.",
+        consent: "Ricorda la vostra scelta sui cookie e quando l’avete fatta.",
         analytics: "Conta le visite e mostra quali pagine vengono lette.",
         marketing: "Misura la nostra pubblicità e vi mostra The Ionis Grand su altri siti.",
       },

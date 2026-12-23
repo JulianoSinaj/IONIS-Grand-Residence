@@ -96,6 +96,7 @@ A section sets `data-tone="light"` or `data-tone="dark"` and everything follows.
 | `--ink-muted` | ivory-muted | `oklch(0.45 0.035 255)` |
 | `--accent` | champagne-300 | brass-600 |
 | `--line` / `--line-strong` | ivory 14% / 32% | blue 14% / 32% |
+| `--line-field` | ivory 50% | blue 50% |
 | `--focus` | champagne-300 | brass-600 |
 | `--action` / `-ink` / `-hover` | champagne-300 / blue / champagne-200 | blue / frost-50 / obsidian-700 |
 | `--glass`, `-dense`, `-line`, `-sheen`, `-shadow` | blue glass | white glass |
@@ -111,6 +112,13 @@ So the solid button is **gold on blue** and **blue on white**.
 
 ### Contrast (WCAG 2)
 On `frost-200`: ink 17.3, muted 6.7, brass 5.5. On blue: ivory 16.7, muted 9.4, faint 7.6, champagne 11.8. Text over film or photographs is measured against the painted pixels, not a token. Transparent tints use `color-mix(in oklab, …)`: relative `oklch(from …)` loses the hue of near-neutrals in Chrome.
+
+Floors, measured on the painted pixels in five languages (2026-12-23); do not go below them:
+- **Form fields and the day/night rail** use `--line-field` (3:1). `--line` and `--line-strong` are decoration, never the only edge of a control.
+- **Placeholders** use `--ink-muted`, not the browser's half-strength ink.
+- **Type over a film or photograph:** on pure white, ivory needs this much blue behind it: 0.49 for large type, 0.61 for small. Gold: 0.59 and 0.71. The home hero's pool holds this for large type, so a new film needs no new shade.
+- **Small type on glass over a photograph** (clock, scrolled bar): blue at 0.66 or more, ivory, never `--ivory-muted`.
+- **Words on the blueprint** keep a halo of `--plan-paper`, so no line cuts a letter.
 
 ---
 
@@ -203,6 +211,7 @@ New chapters use `var(--chapter-h)`, never their own height. On the home page th
 | Legal document | `LegalPage` | Hero, then numbered clauses beside contents that follow the reader. Words are a `Legal` in `lib/copy`; `values` fills `{names}`; an unconfirmed detail shows as `.legal-gap` |
 | Company details | `BusinessDetails`, `LegalDetail` | Name, NIPT, registered address, legal email, phone, all from `siteConfig.legal`; labels in `shell.company`. At the foot of every page, in the terms and in the privacy policy. Never write one of these values anywhere else |
 | Policy links at the foot | `LegalLinks` | A real `<footer>` after `main`, mounted once in the layout. A new policy: one line in `POLICIES`, its word in `shell` |
+| Render label | `RenderNote` | "Artist’s impression" in the corner of every picture of the building, films and the deck's tower included. Goes inside the positioned frame; `top` where a caption or another picture covers the foot. Word: `shell.impression` |
 | Refund note by a button | `RefundLink` | Under every button that starts an inquiry: form, dossier, amenities, questions. `newTab` beside a form being filled |
 | First-visit reset | `Fresh` | Wrap every page. Next (`cacheComponents`) keeps left pages alive; this remounts them |
 | Heading with line reveal | `MaskedHeading` (`id`, `start`, `as`) | Default `start="top 80%"`; chapters use `85–90%` |
@@ -239,7 +248,7 @@ export default async function Page() {
   return (
     <Chapters of={["name"]}>            {/* only the words its client parts need */}
       <Fresh>
-        <main id="content">
+        <main id="content" tabIndex={-1}>  {/* the skip link lands here */}
           <Hero
             id="name-top"
             eyebrow={copy.name.eyebrow}
@@ -377,6 +386,17 @@ Linked from the footer, the consent band and its settings.
 
 The rows come from `lib/cookies.ts`, their words from `cookiePolicy` in `lib/copy`. Analytics and marketing hold one marked placeholder each, because no service is chosen. Before a script enters `lib/consent-scripts.ts`: fill in its real rows, move `POLICY_DATE`, and raise `VERSION` in `lib/consent.ts` if a category changes meaning.
 
+### `/accessibility`
+Linked from the footer.
+1. Hero "Accessibility *statement*", still `bay-dusk` (position `50% 60%`), its light deepened in `styles/accessibility.css`. The eyebrow is `CHECKED` in the page: the day of the last check, not of the last edit.
+2. `LegalPage` "The same view, *for everyone*": five clauses: standard, what works, what does not yet, how we checked, contact.
+3. Curtain.
+
+It states facts about the site. A change that breaks one, or closes a gap, changes the sentence in all five languages in the same commit. Never write "compliant" without an outside audit.
+
+### Any other address (404)
+`[...missing]` calls `notFound()`, so `not-found.tsx` opens inside the site's own frame, in the visitor's language: hero "This page *does not exist*", still `shore-dusk`, bar and footer as the ways out. Status 404, `noindex`. Next sends an empty document here and draws the page by script.
+
 ---
 
 ## 10. The deck
@@ -389,7 +409,7 @@ The rows come from `lib/cookies.ts`, their words from `cookiePolicy` in `lib/cop
 
 **Phone.** Recomposed: tower, a **horizontal level wheel** (native scroll-snap, 48px per floor, a haptic tick where supported), a one-line glass HUD, the button. Controls stay in the lower third. The dossier is a bottom sheet (Base UI Drawer).
 
-**Controls.** Rail (drag, click, arrows, PageUp/Down, Home/End), tower (hover previews, click sets, drag; a finger only taps so it can scroll), zone pills, floor steppers, wheel. Blueprint: buttons, pinch, drag when zoomed, `+` `−` `0` and arrows.
+**Controls.** Rail (drag, click, arrows, PageUp/Down, Home/End, Enter or Space to open the floor), tower (hover previews, click sets, drag; a finger only taps so it can scroll), zone pills, floor steppers, wheel. Blueprint: buttons, pinch, drag when zoomed, `+` `−` `0` and arrows.
 
 ### Numbers computed, not typed
 - Altitude = level × 3.4 m (22 → 74.8 m).
@@ -489,7 +509,7 @@ No Lenis, no films (not even downloaded), no scrub, no line reveals. Pictures st
 
 ## 12. Media
 
-- Originals in `public/images` and `public/video` are never edited. The studio's renders arrive in `renderat/` (not committed).
+- Originals in `public/images` and `public/video` are never edited. The studio's renders arrive in `renderat/` (not committed). The four originals with the AhA! Studios watermark are kept in `renderat/origjinale-me-watermark`: never put a watermarked file in `public`.
 - Web copies: `public/images/renders/*.webp`, mostly 1086 × 1448 portrait sources upscaled 2× (lanczos, light sharpen, WebP 95), served at **quality 92**. `.crop` and `.plate` still count in source pixels.
 - `next/image` everywhere, AVIF/WebP; `preload` only on the hero picture.
 - Crops keep the neighbouring hotel's sign, garbled background lettering and the studio watermark out of frame (one exception: wide `/amenities`).
@@ -536,7 +556,8 @@ No Lenis, no films (not even downloaded), no scrub, no line reveals. Pictures st
 - Contact details live only in `src/lib/site-config.ts` (`email`, `phone`, `whatsapp`, `instagram`); the WhatsApp greeting is `whatsapp` in `lib/copy`. An empty field shows "Available soon".
 - `/api/contact` posts to `REQUEST_WEBHOOK_URL` and answers ok only if the webhook accepts; without it the form says enquiries are not open. Hidden `website` field traps bots. Body limit 6000 characters.
 - Required: name, email, "I am interested in", and the consent box below. Optional, and marked so: surname, phone, country of residence, message (data-minimisation review, 2026-12-23; replaces the same day's rule that only the message was optional). A phone number needs its prefix; a prefix without a number is not sent. Optional drop-downs offer "Leave empty". The form and `/api/contact` check the same rules.
-- Nothing typed into the form is kept in the browser. The site stores only the language picked by hand (a cookie, one year) and the cookie choice (`ionis-consent` in localStorage: yes or no per category).
+- The send button is `disabled` until the form is hydrated. Before that the browser would submit it as a plain GET, with the name and email in the address.
+- Nothing typed into the form is kept in the browser. The site stores only the language picked by hand (a cookie, one year) and the cookie choice (`ionis-consent` in localStorage: yes or no per category, and when it was made).
 - Consent (client, 2026-12-23): a required box, never pre-ticked, after the message: "I have read the Privacy Policy and agree to the Terms & Conditions". The policy is read, not agreed to: inquiries do not rest on consent, and both the GDPR and Law 124/2024 want consent kept apart from other terms. It links to `/privacy-policy` and `/terms-and-conditions` in a new tab, so the form keeps what was typed.
 - Choices: interest (`Residence`, `Hotel suite`, `Investment`, `Something else`, none preselected except from a residence dossier), in `lib/contact.ts`; the team always receives these English words, plus the visitor's `language`. No "Reply by", and every field is empty, with no example text (client, 2026-12-23). Countries and prefixes in `lib/countries.ts`, their translated names in `lib/copy/countries.ts` (`npm run countries`), flags (SVG, from `country-flag-icons`, MIT) in `public/flags`; drop-downs in `components/ui/pickers.tsx`.
 - The old request dialog and `/api/request` were removed; the contact page is the one way in.
@@ -557,7 +578,7 @@ No Lenis, no films (not even downloaded), no scrub, no line reveals. Pictures st
 
 **Cookies (client, 2026-12-23)**
 - Until a visitor answers, nothing optional is requested. The band never covers the title, takes no focus and does not stop the page, which gains the band's height (`--cookie-h`) at its foot so no focused control hides beneath.
-- The choice lives in `localStorage` as `ionis-consent` (`lib/consent.ts`), with no expiry. Raise `VERSION` there when a category changes and everyone is asked again. Read it with `useConsent()`.
+- The choice lives in `localStorage` as `ionis-consent` (`lib/consent.ts`), with the moment it was made (`date`, ISO, UTC) and no expiry. Raise `VERSION` there when a category changes and everyone is asked again. Read it with `useConsent()`.
 - **Every analytics or marketing script goes in `lib/consent-scripts.ts`, never straight into a page.** `ConsentScripts` loads it once its category is allowed. The list is empty today.
 - Withdrawing a yes reloads the page, since a script that has run cannot be stopped. Cookies such a script left behind are not deleted: handle that when the first one is added.
 
@@ -575,7 +596,16 @@ No Lenis, no films (not even downloaded), no scrub, no line reveals. Pictures st
 
 ## 16. Accessibility and performance
 
-WCAG 2.2 AA. Skip link, landmarks, one `h1` per page. 2px visible focus. Touch targets ≥ 44px. A button or link names its object even when read alone; where the visible words are shorter, `aria-label` starts with those words and adds the rest ("Enter Floorplate, Level 22"). Sliders speak their value ("Level 22, 74.8 meters, Private Residences"). No hover-only affordances. `svh`/`dvh`/`lvh`, never a bare `vh` without one after it. Every picture's `alt` lives in `lib/copy`, in all five languages, and names who or what is in front. A hero film that only moves its still is `aria-hidden`, since the still's `alt` covers it; the home film shows more, so it carries `hero.film` as its label. No horizontal overflow, LCP < 2.5s, CLS ≈ 0. Security headers and image caching in `next.config.ts`.
+Target: WCAG 2.2 AA; met in part, and `/accessibility` says so in public (audited 2026-12-23). One `header`, `main`, `footer` and one `h1` per page, no heading level skipped; regions have different names. The skip link (`SkipLink`) moves the focus, not only the scroll, so every `<main id="content">` carries `tabIndex={-1}`. The closing signature in `Curtain` is a `p`: the name is already the home `h1`. An accordion is `h3` under a chapter heading and `h2` where the page has none. Focus is one global 2px ring in `--focus` (gold on blue, brass on white): never remove it without an equal, and never let a fixed bar cover a focused control. Touch targets ≥ 44px. A button or link names its object even when read alone; where the visible words are shorter, `aria-label` starts with those words and adds the rest ("Enter Floorplate, Level 22"). Sliders speak their value ("Level 22, 74.8 meters, Private Residences"). No hover-only affordances. `svh`/`dvh`/`lvh`, never a bare `vh` without one after it. Every picture's `alt` lives in `lib/copy`, in all five languages, and names who or what is in front. A hero film that only moves its still is `aria-hidden`, since the still's `alt` covers it; the home film shows more, so it carries `hero.film` as its label. No horizontal overflow, LCP < 2.5s, CLS ≈ 0. Security headers and image caching in `next.config.ts`. The Content-Security-Policy there allows this site only: a new outside service (analytics, map, player) needs its host added, or the browser refuses it. Inline scripts stay allowed because prerendered pages cannot carry a nonce.
+
+**Keyboard.** Focus never falls back to the page: whatever removes the focused control hands focus to what replaces it (`focusShown` in `lib/deck.ts` picks the copy on show, as phone and desktop controls are both in the page).
+- Dialogs, sheets and lists come from Base UI. A layer that covers other controls holds the focus, closes on Escape and gives focus back to what opened it. The phone dossier uses `modal="trap-focus"`, so a finger can still walk the plan.
+- Deck: Enter or Space on the rail or wheel opens that floor; a floor link lands on the slider; "See 23C" lands on the new dossier's title.
+- The bar hides by moving, never with `visibility: hidden`, so Tab can bring it back.
+- No `tabIndex={-1}` on a `<video>`: Base UI reads it as a stop.
+- Forms: every field has a `<label htmlFor>` beside it, not around it. A refused field gets `aria-invalid`, focus, and its message directly below (`note` in `contact-form.tsx`), until that field is edited. Failures of the sending itself stay next to the button.
+
+**Known gap:** the films and the home strip start by themselves and have no pause button (WCAG 2.2.2, level A). The client decided against a pause button (2026-12-23): do not add or propose one. The statement names the gap, so keep that line.
 
 ---
 
@@ -589,7 +619,7 @@ proxy.ts        which language an address opens in
 components/     sections/ (chapters), ui/ (small pieces), providers/
 hooks/          use-altimeter, use-camera, use-floor-drag, use-light, use-media
 lib/            motion, gsap, scroll, building, plan/, elevation, gallery, inclusions, contact, deck, languages, copy/ (every word)
-styles/         tokens, base, shell, hero, story, deck, blueprint, atmosphere, faq, residences, contact, gallery, amenities
+styles/         tokens, base, shell, hero, story, deck, blueprint, atmosphere, faq, residences, contact, gallery, amenities, accessibility
 src/            lib/site-config.ts, components/seo/JsonLd.tsx
 public/         images/, images/renders/, video/, brand/, icons/
 ```

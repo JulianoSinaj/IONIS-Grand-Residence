@@ -3,7 +3,8 @@
 /**
  * Version 3: the building opens at the chosen level. Everything above it lifts
  * by three storeys, and the floor plates at that level lie open: one per tower
- * that reaches it, the chosen one in gold. Drag the building to move the cut.
+ * that reaches it, the chosen one in gold. Drag the building to move the cut, or
+ * focus it and use the arrow keys.
  *
  * Each tower is drawn twice, below and above the cut. A copy is clipped by a
  * fixed polygon on a rider that climbs with the cut, while its drawing rides
@@ -16,6 +17,7 @@ import { type PointerEvent, useMemo, useRef } from "react";
 import {
   availableOn,
   box,
+  describe,
   type Frame,
   heightOf,
   type Hit,
@@ -27,13 +29,14 @@ import {
   reaches,
   share,
   STOREY,
+  TOP,
   TOWERS,
   type TowerId,
   unitsOn,
   viewBox,
 } from "./complex";
 import { Body, flagObliqueAt, Ghost, TAGS_OBLIQUE, Tag, usePicker } from "./scene-oblique";
-import type { Altitude } from "./use-altitude";
+import { type Altitude, levelForKey } from "./use-altitude";
 
 /** How far the upper part lifts, in metres: three storeys. */
 const GAP = STOREY * 3;
@@ -309,6 +312,24 @@ export function CutScene({ altitude }: { altitude: Altitude }) {
           if (!hit) return;
           if (hit.level === active) altitude.pick(hit.id);
           else altitude.choose(hit.id, hit.level);
+        }}
+      />
+      {/* On phones the level wheel does this job, so this one is not shown there. */}
+      <div
+        className="alt-cut-slider"
+        role="slider"
+        tabIndex={0}
+        aria-label="Level"
+        aria-orientation="vertical"
+        aria-valuemin={0}
+        aria-valuemax={TOP}
+        aria-valuenow={active}
+        aria-valuetext={describe(tower, active)}
+        onKeyDown={(event) => {
+          const next = levelForKey(event.key, altitude.heading());
+          if (next === null) return;
+          event.preventDefault();
+          altitude.goTo(next, "step");
         }}
       />
     </div>

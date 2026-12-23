@@ -62,6 +62,10 @@
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
   backdrop-filter: blur(16px) saturate(1.2);
 }
+/* Over a bright photograph the blue has to carry 11px type by itself. */
+.site-nav[data-tone="dark"][data-scrolled="true"] .site-bar {
+  background-color: oklch(0.172 0.045 259 / 0.66);
+}
 .site-bar > * {
   pointer-events: auto;
 }
@@ -195,7 +199,7 @@
     letter-spacing: 0.22em;
     text-transform: uppercase;
     white-space: nowrap;
-    opacity: 0.82;
+    opacity: 0.92;
     transition: opacity var(--dur-hover) var(--ease-touch);
   }
   .site-link[aria-current="page"] {
@@ -243,7 +247,7 @@
   letter-spacing: 0.16em;
   /* Tracking adds a space after the last letter; this evens it out. */
   padding-left: 0.16em;
-  opacity: 0.82;
+  opacity: 0.92;
   transition:
     opacity var(--dur-hover) var(--ease-touch),
     transform var(--dur-press) var(--ease-touch);

@@ -45,9 +45,10 @@ function read(): Consent | null {
   return current;
 }
 
+/** Keeps the choice and the moment it was made (`date`), as a record of it. Nothing on the site reads the date. */
 export function saveConsent(consent: Consent) {
   current = consent;
-  const text = JSON.stringify({ version: VERSION, ...consent });
+  const text = JSON.stringify({ version: VERSION, date: new Date().toISOString(), ...consent });
   try {
     localStorage.setItem(KEY, text);
     raw = text;

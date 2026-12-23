@@ -670,7 +670,7 @@ export const es: Copy = {
       {
         id: "tested",
         title: "Cómo lo comprobamos",
-        gist: "Examinamos nosotros mismos cada página, en pantalla ancha y en el teléfono: con un comprobador automático, axe-core, y a mano, con el teclado.",
+        gist: "Examinamos nosotros mismos cada página, en tamaño de pantalla ancha y de teléfono: con un comprobador automático, axe-core, y recorriéndola solo con el teclado.",
         text: ["Ninguna organización externa ha auditado el sitio."],
       },
       {
@@ -803,7 +803,7 @@ export const es: Copy = {
         rows: [
           { term: "Formulario de contacto", text: "Su nombre, correo electrónico y qué le interesa. Sin estos datos la consulta no puede enviarse. Los apellidos, el número de teléfono, el país de residencia y el mensaje son opcionales. Se añaden el idioma en el que estaba leyendo y la hora del envío." },
           { term: "Contacto directo", text: "Si llama, envía un correo o nos escribe por WhatsApp o Instagram: su número, dirección o nombre de perfil, y lo que nos cuente." },
-          { term: "Cookies", text: "Una sola: {cookie}. Recuerda el idioma que elige y solo se crea cuando elige uno. Su respuesta sobre las cookies se guarda en la memoria del navegador, con el nombre {consent}. Ambas son necesarias, y puede borrarlas en su navegador en cualquier momento." },
+          { term: "Cookies", text: "Una sola: {cookie}. Recuerda el idioma que elige y solo se crea cuando elige uno. Su respuesta sobre las cookies, con su fecha, se guarda en la memoria del navegador, con el nombre {consent}. Ambas son necesarias, y puede borrarlas en su navegador en cualquier momento." },
           { term: "Registros del servidor", text: "Como cualquier sitio, el nuestro recibe su dirección IP, el tipo de navegador y la página que solicita. La dirección IP indica también en qué país está, para que el sitio se abra en su idioma. Ese país no lo guardamos." },
           { term: "Analítica", text: "Ninguna por ahora. En este sitio no hay herramientas de analítica, publicidad ni seguimiento. Si añadimos alguna, esta página lo dirá antes, y cada una se cargará solo si usted la permite en la configuración de cookies, al pie de cada página." },
         ],
@@ -959,7 +959,7 @@ export const es: Copy = {
       kinds: { cookie: "Cookie", local: "Almacenamiento local" },
       purposes: {
         language: "Recuerda el idioma que elige.",
-        consent: "Recuerda su elección sobre las cookies.",
+        consent: "Recuerda su elección sobre las cookies y cuándo la hizo.",
         analytics: "Cuenta las visitas y muestra qué páginas se leen.",
         marketing: "Mide nuestra publicidad y le muestra The Ionis Grand en otros sitios.",
       },
