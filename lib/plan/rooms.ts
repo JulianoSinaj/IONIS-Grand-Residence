@@ -123,13 +123,13 @@ export function corner(salon: Salon): Layers {
         : put(round(0.85, 7), 7.6, 16.2)) +
       put(tree(0.36), 0.75, 18.35),
     rooms: [
-      { name: "Living", at: [3.1, 18.35] },
-      { name: "Master", at: [1.7, 11.1] },
-      { name: "Bedroom", at: [2.35, 1.1] },
-      { name: "Bedroom", at: [1.5, 5.1] },
-      { name: "Kitchen", at: [7.5, 9.1] },
-      { name: "Foyer", at: [7.95, 6.95] },
-      { name: "Bath", at: [1.9, 8.55] },
+      { name: "living", at: [3.1, 18.35] },
+      { name: "master", at: [1.7, 11.1] },
+      { name: "bedroom", at: [2.35, 1.1] },
+      { name: "bedroom", at: [1.5, 5.1] },
+      { name: "kitchen", at: [7.5, 9.1] },
+      { name: "foyer", at: [7.95, 6.95] },
+      { name: "bath", at: [1.9, 8.55] },
     ],
   };
 }
@@ -168,10 +168,10 @@ export function center(salon: Salon): Layers {
         : put(sofa(2.1, 2), 7.2, 16.9, "w") + oval(5.5, 16.9, 0.4, 0.7) + put(armchair(), 4.15, 15.35, "e")) +
       put(tree(0.3), 4.05, 18.5),
     rooms: [
-      { name: "Living", at: [5.2, 18.35] },
-      { name: "Bedroom", at: [1.8, 17.2] },
-      { name: "Study", at: [6, 10.25] },
-      { name: "Bath", at: [1.75, 9.4] },
+      { name: "living", at: [5.2, 18.35] },
+      { name: "bedroom", at: [1.8, 17.2] },
+      { name: "study", at: [6, 10.25] },
+      { name: "bath", at: [1.75, 9.4] },
     ],
   };
 }
@@ -208,7 +208,7 @@ export function core(): Layers {
       wardrobe(19.45, 0.3, 0.6, 3.4) +
       wardrobe(17.85, 0.3, 1.4, 0.6),
     loose: "",
-    rooms: [{ name: "Lift hall", at: [16.8, 7.25] }],
+    rooms: [{ name: "liftHall", at: [16.8, 7.25] }],
   };
 }
 
@@ -259,9 +259,9 @@ export function cornerSuite(): Layers {
       put(round(0.5, 3), 6.2, 17.7) +
       put(tree(0.32), 8.75, 18.35),
     rooms: [
-      { name: "Salon", at: [6.9, 12.3] },
-      { name: "Bedroom", at: [2.05, 15.4] },
-      { name: "Bath", at: [2.2, 9.3] },
+      { name: "salon", at: [6.9, 12.3] },
+      { name: "bedroom", at: [2.05, 15.4] },
+      { name: "bath", at: [2.2, 9.3] },
     ],
   };
 }
@@ -293,9 +293,9 @@ export function terraceSuite(): Layers {
       put(armchair(), 4.6, 17.5, "n") +
       put(tree(0.3), 6.8, 18.4),
     rooms: [
-      { name: "Bedroom", at: [1.85, 16.4] },
-      { name: "Salon", at: [5.4, 13.9] },
-      { name: "Bath", at: [2.9, 9.4] },
+      { name: "bedroom", at: [1.85, 16.4] },
+      { name: "salon", at: [5.4, 13.9] },
+      { name: "bath", at: [2.9, 9.4] },
     ],
   };
 }
@@ -334,8 +334,8 @@ export function guestRooms(): Layers {
       put(bedroom(1.7), 9.2, 2.15, "w") +
       put(armchair(), 5.5, 1.1, "e"),
     rooms: [
-      { name: "Room", at: [3.2, 3.2] },
-      { name: "Room", at: [6.2, 3.2] },
+      { name: "room", at: [3.2, 3.2] },
+      { name: "room", at: [6.2, 3.2] },
     ],
   };
 }
@@ -411,12 +411,12 @@ export function penthouse(salon: Salon): Layers {
       (salon === "long" ? put(piano(), 8.3, 15.8, "e") : put(round(0.65, 6), 8.7, 15.75)) +
       put(tree(0.34), 12.6, 16.5),
     rooms: [
-      { name: "Great room", at: [11.3, 15.7] },
-      { name: "Master", at: [3.6, 12.4] },
-      { name: "Bedroom", at: [3.7, 0.9] },
-      { name: "Bedroom", at: [3.7, 4.3] },
-      { name: "Bedroom", at: [15, 15.5] },
-      { name: "Gallery", at: [10.6, 7.25] },
+      { name: "greatRoom", at: [11.3, 15.7] },
+      { name: "master", at: [3.6, 12.4] },
+      { name: "bedroom", at: [3.7, 0.9] },
+      { name: "bedroom", at: [3.7, 4.3] },
+      { name: "bedroom", at: [15, 15.5] },
+      { name: "gallery", at: [10.6, 7.25] },
     ],
   };
 }
@@ -477,10 +477,10 @@ export function lobby(): Layers {
       put(tree(0.55), 1.1, 18) +
       put(tree(0.55), 32.5, 18),
     rooms: [
-      { name: "Grand Lobby", at: [16.8, 10.5] },
-      { name: "Concierge", at: [4.7, 3.7] },
-      { name: "Lounge", at: [9.2, 15.6] },
-      { name: "Bar", at: [29, 4.45] },
+      { name: "lobby", at: [16.8, 10.5] },
+      { name: "concierge", at: [4.7, 3.7] },
+      { name: "lounge", at: [9.2, 15.6] },
+      { name: "bar", at: [29, 4.45] },
     ],
   };
 }

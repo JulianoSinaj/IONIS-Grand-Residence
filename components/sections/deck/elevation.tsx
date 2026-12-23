@@ -7,6 +7,7 @@ import { Telemetry, TelemetryBar } from "@/components/sections/deck/telemetry";
 import { Slice, Tower, Water } from "@/components/sections/deck/tower";
 import { Wheel } from "@/components/sections/deck/wheel";
 import { ZonePills } from "@/components/sections/deck/zone-pills";
+import { useDeckWords } from "@/components/sections/deck/words";
 import { Magnetic } from "@/components/ui/magnetic";
 import type { Altimeter } from "@/hooks/use-altimeter";
 import { sliceAt } from "@/lib/elevation";
@@ -17,6 +18,7 @@ type ElevationProps = { altimeter: Altimeter; onEnter: () => void };
 /** Stage A. Leaving it means moving in toward the slice. */
 export function Elevation({ altimeter, onEnter }: ElevationProps) {
   const { level, active } = altimeter;
+  const { copy } = useDeckWords();
   const enter = (
     <Magnetic className="enter-pull" pull={0.18}>
       <button
@@ -25,7 +27,7 @@ export function Elevation({ altimeter, onEnter }: ElevationProps) {
         data-stage-focus="tower"
         onClick={onEnter}
       >
-        Enter Floorplate
+        {copy.enter}
         <ArrowRight className="pill-arrow-right" size={16} strokeWidth={1.75} aria-hidden />
       </button>
     </Magnetic>
@@ -54,10 +56,7 @@ export function Elevation({ altimeter, onEnter }: ElevationProps) {
       </m.div>
 
       <div className="deck-aside">
-        <p className="deck-hint">
-          Slide the gold marker, or click any floor of the tower. You can also start from a part of
-          the building:
-        </p>
+        <p className="deck-hint">{copy.hint}</p>
         <ZonePills altimeter={altimeter} />
       </div>
       <Telemetry altimeter={altimeter} action={enter} />

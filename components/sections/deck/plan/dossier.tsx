@@ -1,18 +1,14 @@
 "use client";
 
 import { ArrowRight, ArrowUpRight, X } from "lucide-react";
-import Link from "next/link";
 import type { ReactNode } from "react";
+import { useCopy } from "@/components/copy/copy-provider";
+import { useDeckWords } from "@/components/sections/deck/words";
+import { LocalLink } from "@/components/ui/local-link";
 import { Magnetic } from "@/components/ui/magnetic";
 import { StatusMark } from "@/components/ui/status-mark";
-import {
-  altitudeOf,
-  compassPoint,
-  nearestAvailable,
-  STATUS_LABEL,
-  type Unit,
-  zoneOf,
-} from "@/lib/building";
+import { compassIndex, nearestAvailable, type Unit, zoneOf } from "@/lib/building";
+import { say } from "@/lib/copy/words";
 import { onBearing } from "@/lib/plan/geometry";
 import { plateOf } from "@/lib/plan/plates";
 
@@ -26,6 +22,8 @@ type DossierProps = {
 
 /** One residence on one sheet of glass. Shared by the side panel and the phone sheet. */
 export function Dossier({ unit, heading, close, onSee }: DossierProps) {
+  const { copy: deck, altitude } = useDeckWords();
+  const copy = useCopy("plan");
   const zone = zoneOf(unit.level);
   const plan = plateOf(zone.id).units.find(({ position }) => position === unit.position);
   if (!plan) return null;
@@ -36,22 +34,20 @@ export function Dossier({ unit, heading, close, onSee }: DossierProps) {
         {heading}
         <p className="dossier-state" data-status={unit.status}>
           <StatusMark status={unit.status} />
-          {STATUS_LABEL[unit.status]}
+          {deck.status[unit.status]}
         </p>
         {close}
       </header>
-      <p className="dossier-type">{unit.typology}</p>
+      <p className="dossier-type">{deck.typology[unit.typology]}</p>
 
       <dl className="dossier-rows data">
         <div>
-          <dt>Floor</dt>
-          <dd>
-            Level {unit.level}, {zone.short}
-          </dd>
+          <dt>{copy.floor}</dt>
+          <dd>{say(copy.floorValue, { level: unit.level, zone: deck.zones[zone.id].short })}</dd>
         </div>
         <div>
-          <dt>Altitude</dt>
-          <dd>{altitudeOf(unit.level).toFixed(1)} m</dd>
+          <dt>{copy.altitude}</dt>
+          <dd>{altitude(unit.level)} m</dd>
         </div>
       </dl>
 
@@ -59,9 +55,9 @@ export function Dossier({ unit, heading, close, onSee }: DossierProps) {
         <Dial bearing={unit.bearing} spread={unit.spread} />
         <p>
           <b>
-            {unit.bearing}° {compassPoint(unit.bearing)}
+            {unit.bearing}° {deck.compass.split(" ")[compassIndex(unit.bearing)]}
           </b>
-          {unit.spread}° of open view over the marina and the Ionian Sea
+          {say(copy.openView, { spread: unit.spread })}
         </p>
       </div>
 
@@ -73,20 +69,21 @@ export function Dossier({ unit, heading, close, onSee }: DossierProps) {
 
 /** Interior against terrace, drawn to scale. */
 function Proportions({ interior, terrace }: { interior: number; terrace: number }) {
+  const copy = useCopy("plan");
   return (
     <div className="dossier-areas">
-      <p className="dossier-areas-label">Illustrative Layout</p>
+      <p className="dossier-areas-label">{copy.layout}</p>
       <div className="dossier-bar" aria-hidden="true">
         <i style={{ flexGrow: interior }} />
         <i style={{ flexGrow: terrace }} data-part="terrace" />
       </div>
       <dl>
         <div style={{ flexGrow: interior }}>
-          <dt>Interior</dt>
+          <dt>{copy.interior}</dt>
           <dd>{interior} m²</dd>
         </div>
         <div style={{ flexGrow: terrace }}>
-          <dt>Terrace</dt>
+          <dt>{copy.terrace}</dt>
           <dd>{terrace} m²</dd>
         </div>
       </dl>
@@ -96,6 +93,7 @@ function Proportions({ interior, terrace }: { interior: number; terrace: number 
 
 /** North up, with the width of the view as a lit sector. */
 function Dial({ bearing, spread }: { bearing: number; spread: number }) {
+  const { compass } = useCopy("deck");
   // `onBearing` is turned for the sheet; on this dial north is at the top.
   const at = (degrees: number, radius: number) =>
     onBearing([0, 0], radius, degrees + 45).map((value) => value.toFixed(2)).join(" ");
@@ -110,28 +108,29 @@ function Dial({ bearing, spread }: { bearing: number; spread: number }) {
       <path className="dial-needle" d={`M0 0L${at(bearing, 46)}`} />
       <circle r="2.6" className="dial-pin" />
       <text y="-26" textAnchor="middle" className="dial-north">
-        N
+        {compass.split(" ")[0]}
       </text>
     </svg>
   );
 }
 
 function Action({ unit, onSee }: { unit: Unit; onSee: (unit: Unit) => void }) {
+  const copy = useCopy("plan");
   if (unit.status === "available") {
     return (
       <Magnetic className="dossier-pull" pull={0.16}>
-        <Link href={`/contact?residence=${unit.code}`} className="pill pill-solid dossier-pill">
-          Request Private Dossier
+        <LocalLink href={`/contact?residence=${unit.code}`} className="pill pill-solid dossier-pill">
+          {copy.request}
           <ArrowUpRight className="pill-arrow" size={16} strokeWidth={1.75} aria-hidden />
-        </Link>
+        </LocalLink>
       </Magnetic>
     );
   }
   const next = nearestAvailable(unit);
-  if (!next) return <p className="dossier-none">No other floor has this layout available.</p>;
+  if (!next) return <p className="dossier-none">{copy.noOther}</p>;
   return (
     <button type="button" className="pill pill-glass glass dossier-pill" onClick={() => onSee(next)}>
-      See {next.code}, available
+      {say(copy.see, { code: next.code })}
       <ArrowRight className="pill-arrow-right" size={16} strokeWidth={1.75} aria-hidden />
     </button>
   );

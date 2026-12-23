@@ -220,7 +220,8 @@
 .inclusions {
   display: grid;
   gap: clamp(2.25rem, 4vw, 3.25rem);
-  padding: clamp(3.5rem, 7vw, 6rem) max(var(--gutter), calc((100% - 60rem) / 2));
+  /* Close to its list: no empty white above or below (client, 2026-12-23). */
+  padding: clamp(2.5rem, 3.4vw, 4rem) max(var(--gutter), calc((100% - 60rem) / 2));
   background: var(--surface);
   color: var(--ink);
 }
@@ -287,8 +288,6 @@
 @media (min-width: 64rem) {
   /* The ask shares the title's line, so the section ends with the list. */
   .inclusions {
-    min-height: var(--chapter-h);
-    align-content: center;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
   }

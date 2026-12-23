@@ -1,4 +1,5 @@
 /** A drawing is a stack of layers; each layer ends up as one SVG path. */
+import type { Copy } from "@/lib/copy/en";
 import { mirror, type Point, rewound, shift } from "./geometry";
 
 export type Ink = {
@@ -15,7 +16,9 @@ export type Ink = {
   /** Everything a resident could move. */
   loose: string;
 };
-export type Room = { name: string; at: Point };
+/** Lettered in the visitor's language: `plan.rooms` in `lib/copy`. */
+export type RoomName = keyof Copy["plan"]["rooms"];
+export type Room = { name: RoomName; at: Point };
 export type Layers = Ink & { rooms: readonly Room[] };
 
 const inked = (draw: (layer: keyof Ink) => string): Ink => ({

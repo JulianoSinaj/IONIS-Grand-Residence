@@ -3,6 +3,7 @@
 import { Moon, Sun } from "lucide-react";
 import { useTransform } from "motion/react";
 import * as m from "motion/react-m";
+import { useCopy } from "@/components/copy/copy-provider";
 import type { Light } from "@/hooks/use-light";
 
 /**
@@ -12,6 +13,7 @@ import type { Light } from "@/hooks/use-light";
  */
 export function LightSwitch({ light }: { light: Light }) {
   const { value, night, toggle } = light;
+  const copy = useCopy("world");
   /* The orb travels 1.5 of its own widths (see .light-switch-track). */
   const x = useTransform(value, (p) => `${p * 150}%`);
   const sunTurn = useTransform(value, [0, 0.55], [0, 90]);
@@ -26,12 +28,12 @@ export function LightSwitch({ light }: { light: Light }) {
       type="button"
       role="switch"
       aria-checked={night}
-      aria-label="Midnight light"
+      aria-label={copy.switch}
       className="light-switch"
       onClick={toggle}
     >
       <span className="light-switch-word" data-on={!night} aria-hidden="true">
-        Daylight
+        {copy.day}
       </span>
       <span className="light-switch-track" aria-hidden="true">
         <m.span className="light-switch-sky light-switch-sky-night" style={{ opacity: dusk }} />
@@ -46,7 +48,7 @@ export function LightSwitch({ light }: { light: Light }) {
         </m.span>
       </span>
       <span className="light-switch-word" data-on={night} aria-hidden="true">
-        Midnight
+        {copy.night}
       </span>
     </button>
   );

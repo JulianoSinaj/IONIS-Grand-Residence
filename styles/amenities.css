@@ -295,6 +295,22 @@
   .day-afternoon .day-copy {
     padding-left: var(--gutter);
   }
+  /* Two lines, so the title never crosses the name on the spa's wall. From
+     100rem there is room for one long line over the start of the fade. */
+  .day-afternoon .day-title em {
+    display: block;
+  }
+  @media (min-width: 100rem) {
+    .day-afternoon .day-title {
+      white-space: nowrap;
+    }
+    .day-afternoon .day-title em {
+      display: inline;
+    }
+  }
+  .day-afternoon .day-text {
+    max-width: min(36rem, 38vw);
+  }
 
   .day-evening {
     grid-template-columns: minmax(0, 1fr) 58vw;
@@ -341,28 +357,36 @@
 .day-afternoon .day-far::after {
   content: "";
   position: absolute;
-  inset: 0;
+  /* A pixel past the window, or a hairline of picture shows along its edge. */
+  inset: -1px 0;
   background: linear-gradient(
     to bottom,
-    oklch(0.172 0.045 259 / 0.88),
-    oklch(0.172 0.045 259 / 0.74) 36%,
-    oklch(0.172 0.045 259 / 0.4) 48%,
-    transparent 66%
+    oklch(0.172 0.045 259 / 0.56),
+    oklch(0.172 0.045 259 / 0.48) 34%,
+    oklch(0.172 0.045 259 / 0.3) 52%,
+    oklch(0.172 0.045 259 / 0.12) 74%,
+    transparent
   );
 }
 /* On wide screens it stands on the right, so more of the room is in view, and
    sinks into the blue beside the words. */
 @media (min-width: 64rem) {
   .day-afternoon .day-plane {
-    width: 66vw;
+    width: 64vw;
   }
+  /* One long, even fall across the whole picture: no edge where the blue stops. */
   .day-afternoon .day-far::after {
     background: linear-gradient(
       to right,
-      var(--obsidian-950) 34%,
-      oklch(0.172 0.045 259 / 0.86) 44%,
-      oklch(0.172 0.045 259 / 0.4) 53%,
-      transparent 64%
+      var(--obsidian-950) 36%,
+      oklch(0.172 0.045 259 / 0.95) 40%,
+      oklch(0.172 0.045 259 / 0.83) 46%,
+      oklch(0.172 0.045 259 / 0.65) 53%,
+      oklch(0.172 0.045 259 / 0.45) 61%,
+      oklch(0.172 0.045 259 / 0.26) 70%,
+      oklch(0.172 0.045 259 / 0.11) 80%,
+      oklch(0.172 0.045 259 / 0.03) 90%,
+      transparent
     );
   }
 }

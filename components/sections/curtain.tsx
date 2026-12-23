@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { useCopy } from "@/components/copy/copy-provider";
 import { MaskedHeading } from "@/components/ui/masked-heading";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { query } from "@/lib/motion";
@@ -8,6 +9,7 @@ import { query } from "@/lib/motion";
 /** The last screen: a still sheet like every other chapter. */
 export function Curtain() {
   const ref = useRef<HTMLElement>(null);
+  const { place } = useCopy("shell");
 
   useGSAP(
     () => {
@@ -39,7 +41,7 @@ export function Curtain() {
           The Ionis Grand
         </MaskedHeading>
         <span className="curtain-horizon" aria-hidden="true" />
-        <p className="curtain-place">Vlora Waterfront · Ionian Sea</p>
+        <p className="curtain-place">{place}</p>
       </div>
     </section>
   );

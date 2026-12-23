@@ -36,7 +36,7 @@ Boldness is spent on the tower. Everything around it stays quiet.
 
 **Audience.** International buyers and design-literate investors, often on a phone. The job: make them ask for the private dossier of one residence, or a viewing.
 
-**Voice.** Plain, exact, unhurried. Short words a buyer understands at once. Physical nouns (walnut, brass, travertine), real numbers with units, no virtue words about ourselves. Buttons are a verb and an object ("Explore the residences", "Arrange a viewing"). Site copy is English.
+**Voice.** Plain, exact, unhurried. Short words a buyer understands at once. Physical nouns (walnut, brass, travertine), real numbers with units, no virtue words about ourselves. Buttons are a verb and an object ("Explore the residences", "Arrange a viewing"). The site is written in five languages, Albanian first (§20). **Body copy speaks to feeling (client, 2026-12-23):** a line should make the reader want to be there, not list what is there ("By day, the sea calls you out. By night, the lights call you home."). Two or three short sentences, addressed to "you". Lists, answers and the dossier stay plain and exact.
 
 **Client wording that must stay as written:** "The home you want, we have it." (`/residences`).
 
@@ -179,7 +179,7 @@ Also defined: `--type-hero`, `--type-display`, `--type-title` (Tailwind `text-he
 | Every other chapter | `--chapter-h: clamp(34rem, 72svh, 48rem)` (648px at 1440×900) | follows its content |
 | Still pictures (`Vista`, afternoon spa) | as the row above | `--still-h`: `60svh`, the picture itself still fixed to the whole screen |
 | Altitude deck `#tower` | `max(100svh, 36rem)` | same |
-| Contact form, contact info, home sizes, questions pointer | follows its content (form: at least `--chapter-h`) | follows its content |
+| Contact form, contact info, inclusions, home sizes, questions pointer | follows its content (form: at least `--chapter-h`) | follows its content |
 
 New chapters use `var(--chapter-h)`, never their own height. On the home page the story's picture and frieze make one `--chapter-h` together.
 
@@ -190,7 +190,7 @@ New chapters use `var(--chapter-h)`, never their own height. On the home page th
 - **Overlap:** a large picture with a smaller near one lapping it (`/amenities`).
 - **Held picture:** fixed to the screen while chapters slide over it (`Vista`, afternoon spa).
 - **Two even columns** of small drawn marks + one sentence (`Inclusions`).
-- Alignment is left on the gutter; the curtain and hero titles are the only centred compositions.
+- Alignment is left on the gutter; the curtain, hero titles and `Vista` headings are the only centred compositions.
 
 ---
 
@@ -202,7 +202,7 @@ New chapters use `var(--chapter-h)`, never their own height. On the home page th
 | Page close | `Curtain` | "The Ionis Grand · Vlora Waterfront · Ionian Sea", light tone, last child of `main` |
 | First-visit reset | `Fresh` | Wrap every page. Next (`cacheComponents`) keeps left pages alive; this remounts them |
 | Heading with line reveal | `MaskedHeading` (`id`, `start`, `as`) | Default `start="top 80%"`; chapters use `85–90%` |
-| Wordless full-bleed picture | `Vista` | `src`, `alt`, `sizes`, `position`, `wide`, `original`, `className="vista-band"` (low band on wide screens). Always fixed to the screen, phones included: it never moves with the scroll (client, 2026-12-22) |
+| Full-bleed held picture with a heading | `Vista` | `title` (a short name, then `<em>` with one plain line), `src`, `alt`, `sizes`, `position`, `wide`, `original`, `className="vista-band"` (low band on wide screens). The picture is always fixed to the screen, phones included (client, 2026-12-22); its heading moves with the page, by plain scroll and no script (client, 2026-12-23) |
 | Picture loop + written list | `Gallery` | `id`, `eyebrow`, `title`, `lead`, `tone`, `side`, `shots` (`lib/gallery.ts`), `more` |
 | Primary button | `.pill .pill-solid` inside `Magnetic pull={0.25}` | min height 44px, press scale 0.97, arrow `ArrowRight size={15} strokeWidth={1.75}` |
 | Secondary button | `.pill .pill-glass .glass` | |
@@ -214,39 +214,38 @@ New chapters use `var(--chapter-h)`, never their own height. On the home page th
 | Availability | `StatusMark` | |
 | Logo | `Monogram` (`weight={5}` at small sizes) | |
 | Floor link into the deck | `LevelLink` / `visitLevel()` (`lib/deck.ts`) | |
-| Contact rows | `ContactChannels` with `contactChannels()`; `LocalTime` | |
+| Contact rows | `ContactChannels` with `contactChannels()`; `LocalTime` | Ruled rows on phones, two columns from 40rem, four from 64rem; gold rises from the foot on hover |
 | Dialogs, tabs, accordion, drawer | **Base UI** (`@base-ui/react`) | |
 | Icons | Lucide, thin (1.25–1.75) | No emoji. Feature lists use `InclusionMark` drawings |
 
-`Strip` (home frieze: 29 Stories · Vlora Marina · Private Waterfront · Branded Residences) loops on its own clock (9s per copy), not on scroll.
+`Strip` (home frieze: 29 Stories · Architecture by XDGA · Vlora Marina · Five-Star Hotel · Private Waterfront · Old Beach Park · Branded Residences) loops on its own clock (2.25s per fact), not on scroll.
 
 ---
 
 ## 8. Adding a new page
 
-**Skeleton** (`app/<name>/page.tsx`):
+**Skeleton** (`app/[lang]/<name>/page.tsx`):
 
 ```tsx
-export const metadata: Metadata = {
-  title: "Short name",            // suffix "| The Ionis Grand" is added
-  description: "One plain sentence with real facts.",
-  alternates: { canonical: "/name" },
-};
+export const generateMetadata = () => pageMetadata("/name", "name"); // words in meta.pages
 
-export default function Page() {
+export default async function Page() {
+  const copy = await currentCopy();
   return (
-    <Fresh>
-      <main id="content">
-        <Hero
-          id="name-top"
-          eyebrow="What the page is"
-          title={<>{"First half "}<em>second half</em></>}
-          photo={{ src: "/images/renders/….webp", alt: "What is really in it", position: "50% 50%" }}
-        />
-        {/* chapters */}
-        <Curtain />
-      </main>
-    </Fresh>
+    <Chapters of={["name"]}>            {/* only the words its client parts need */}
+      <Fresh>
+        <main id="content">
+          <Hero
+            id="name-top"
+            eyebrow={copy.name.eyebrow}
+            title={<Title of={copy.name.title} />}
+            photo={{ src: "/images/renders/….webp", alt: copy.name.alt, position: "50% 50%" }}
+          />
+          {/* chapters */}
+          <Curtain />
+        </main>
+      </Fresh>
+    </Chapters>
   );
 }
 ```
@@ -262,6 +261,7 @@ export default function Page() {
 **Hero rules**
 - The only `h1` of the page lives in the hero; chapters use `h2`.
 - One photograph per page, chosen for what the page is about. Passing `photo` means the home film is never downloaded.
+- **Home only** (client, 2026-12-23): without a `title`, `Hero` shows the sign: v3 logo (`.hero-mark`), the name "The Ionis Grand" as the `h1` (`.hero-name`), then "Sculpted by *Light & Sea*" (`.hero-line`). The name keeps the centre line.
 - The title sits on the exact centre line of every hero (client, 2026-12-22); the eyebrow hangs above it. `.hero-copy` carries a soft blue text shadow for every page.
 - Do not change the title's weight, size or centring per page. If the title is unreadable, deepen only that page's `.hero-light` (see `/residences`, `/contact`, `/amenities`).
 - Portrait sources: set `position` so the subject survives the desktop crop.
@@ -271,10 +271,10 @@ export default function Page() {
 **Styles:** one file `styles/<name>.css`, imported in `app/globals.css`. Semantic tokens only.
 
 **Wire it up**
-1. `ENTRIES` in `components/ui/site-index.tsx` (label only) for the nav. Pages only, never home chapters.
+1. `ENTRIES` in `components/ui/site-index.tsx`, its word in `shell`, for the nav. Pages only, never home chapters.
 2. `routes` in `src/lib/site-config.ts` for the sitemap.
 3. `app/llms.txt/route.ts` if AI search should know it.
-4. Copy data in `lib/<name>.ts` when it is a list.
+4. Every word goes in `lib/copy`, in all five files; `npm run copy` finds what is missing. Links are `LocalLink`, written without a language.
 
 **Before "done":** check 1440×900 and 390×844, console clean, no horizontal scroll, reduced motion usable, keyboard path (`CLAUDE.md` §5). `npm run typecheck` and `npm run lint`.
 
@@ -287,13 +287,13 @@ export default function Page() {
 ### `/` Home
 | # | Chapter | Component | Tone | What it is |
 | --- | --- | --- | --- | --- |
-| 1 | Hero | `Hero` + `HeroFilm` | dark | Film over `pool-day`. "Sculpted by *Light & Sea*" |
+| 1 | Hero | `Hero` + `HeroFilm` | dark | Film over `pool-day`. Logo, name, "Sculpted by *Light & Sea*" |
 | 2 | Story | `Story` + `Strip` | light | `tower-family` left, "Every floor *is a horizon*", gold frieze below |
 | 3 | Residences pointer | `ResidencesTeaser` | dark | "Choose a floor, *then the view.*", three facts, `tower-garden` right |
 | 4 | Amenities | `Gallery` | light | Five renders looping, picture left, link "Spend a day here" |
-| 5 | Vista | `Vista` | — | `shore-dusk`, two crops, fixed |
+| 5 | Vista | `Vista` | — | `shore-dusk`, two crops, fixed. "Three towers *by Xaveer De Geyter Architects*" |
 | 6 | Shore | `World` | light ⇄ dark | "The same shore, *twelve hours apart.*", day/night switch |
-| 7 | Questions pointer | `FaqTeaser` | light | "Read the answers" |
+| 7 | Questions pointer | `FaqTeaser` | light | "More questions *about The Ionis Grand?*", "Read the answers" |
 | 8 | Curtain | `Curtain` | light | |
 
 Order of thought: first what is for sale, then where it stands. The client still wants another look at the last two chapters.
@@ -307,7 +307,7 @@ Order of thought: first what is for sale, then where it stands. The client still
 | 2 | "The home you want, *we have it.*" three sizes with area and levels; each opens its floor | `ResidencesIntro` | light |
 | 3 | Elevation and blueprint deck (§10) | `Deck` | dark |
 | 4 | "What comes *with every residence.*" ten items | `Inclusions` | light |
-| 5 | Roof terrace (`terrace-day`, served `original`) | `Vista` | — |
+| 5 | "The roof lounge *high above the bay*" (`terrace-soft`, served `original`) | `Vista` | — |
 | 6 | "Rooms that *face the water.*" interiors | `Gallery` | dark |
 | 7 | Curtain | | light |
 
@@ -322,23 +322,23 @@ Approved 2026-12-22. The building told as one day; white until noon, the spa as 
 | Arrival "Drive in, *ride up.*" | light | parking bleeds left, lifts overlap its corner |
 | Morning "Run beside *the water.*" | light | gym bleeds right, yacht view a low strip to the left edge |
 | Noon "Lunch, *then the roof.*" | light | restaurant hangs from the top, roof lounge stands on the bottom |
-| Afternoon "Four levels down, *still water.*" | dark | spa on the right two thirds, held still, sinking into the blue. Phone: `--still-h`, words at its head, clear of the guest |
+| Afternoon "Four levels down, *still water.*" | dark | spa on the right 64vw, held still, under one long even fade from the blue to the far edge (client, 2026-12-23). Title on one line from 100rem, two below. Phone: `--still-h`, words at its head, clear of the guest |
 | Evening "The pool *after dark.*" | dark | champagne cabana bleeds right, lit water overlaps lower left |
-| Directory "Everything here, *and where.*" | light | lobby board of eleven lines + "Arrange a viewing". Phone: name and place only |
-| `Vista` `pool-deck-wide`, `Curtain` | | |
+| Directory "Everything here, *and where.*" | light | lobby board of twelve lines + "Arrange a viewing". Phone: name and place only |
+| `Vista` `pool-deck-wide` "The day ends here *between the bar and the pool*", `Curtain` | | |
 
 `pool-deck-wide` is `4.png` + `4.1.png`, two halves of one render, joined 829px apart (3830 × 2896).
 
 ### `/contact`
 1. Hero "Request a *private viewing*", lobby film over `lobby-hall` (position `76% 74%`, which keeps the name on the wall below the title).
-2. `contact-sheet` (light): `entrance-arrival` render left (5fr, no zoom, about 30% cut, mostly below the knees), "Tell us what you *have in mind.*" + form right (6fr).
-3. `Vista` `bar-host`, `vista-band`: a low band (60svh) on wide screens; `--still-h` on phones, on the two people at the bar.
-4. `contact-info` (dark): "Talk to the *residence team.*", Email, Phone, WhatsApp, Instagram rows with a gold hairline on hover; sales gallery address and Vlora time.
+2. `contact-sheet` (light): `entrance-arrival` render left (5fr, no zoom, about 30% cut, mostly below the knees), "Tell us your *interests.*" + form right (6fr).
+3. `Vista` `bar-host`, "Meet us in Vlora *viewings by appointment, beside the marina*", `vista-band`: a low band (60svh) on wide screens; `--still-h` on phones, on the two people at the bar.
+4. `contact-info` (dark): "Your view begins *with a hello.*" with one line beside it, then Email, Phone, WhatsApp and Instagram, each with its icon; sales gallery address and Vlora time below.
 5. Curtain.
 
 ### `/faq`
-1. Hero "Before *you ask*", bay film over `bay-dusk` (position `54% 72%`, scaled 1.2 from the foot, so the title lies on the dark trees below the towers).
-2. `Faq` (light): `roof-lounge` picture, three topics (The building, Residences, Buying) in a segmented control whose fill slides by `layoutId`, accordion with the first question open, "Not answered here?" → `/contact`. Numbers come from `lib/building.ts`; no prices, dates or legal terms.
+1. Hero "Before *you ask*", bay film over `bay-evening` (position `54% 72%`, scaled 1.2 from the foot, so the title lies on the dark trees below the towers).
+2. `Faq` (light): `tower-pines-soft` picture (softened from `tower-pines`, used nowhere else), three topics (The building, Residences, Buying) in a segmented control whose fill slides by `layoutId`, accordion with the first question open, "Not answered here?" → `/contact`. Numbers come from `lib/building.ts`; no prices, dates or legal terms.
 3. Curtain.
 
 ---
@@ -423,6 +423,7 @@ press 0.14 · hover 0.22 · panel 0.42 · panel exit 0.3 · day/night 1.7 · rev
 | Picture opening | `clip-path: inset(100% 0 0 0) → inset(0)`, 1.45s, image settles 1.12–1.16 → 1 over 1.8s, `start: "top 72–78%"`, once |
 | Second picture | same, 0.18s behind |
 | Overlapping picture | drifts `y 36 → -36`, scrubbed |
+| Heading over a held picture | Plain page scroll. A scrubbed drift was removed: it lagged behind the page and shook against the fixed picture |
 | Parallax in a frame | `yPercent` 3–7, `ease: "none"`, `scrub` |
 | Drawn marks | wipe up from the ground, once |
 | Gallery | new image dissolves over the old, scale 1.05 → 1; active list row gets a gold rule; pause button (WCAG 2.2.2) |
@@ -462,11 +463,11 @@ No Lenis, no films (not even downloaded), no scrub, no line reveals. Pictures st
 | Home | `hero.mp4` (0–7.8s), `hero-mobile.mp4` (35.3–47.6s; first pass 44.6–47.6s) | no hard loop cut: last frame held on a canvas and dissolved (1.4s). Phone film is letterboxed and reframed |
 | `/residences` climb | `residences-climb-tall.mp4` (1080 × 1920), `-wide.mp4` (1920 × 1280, from 3:2) | 16s, 60fps, rises and returns; still = `facade-climb.webp`; both at `50% 5%` |
 | `/contact` lobby | `lobby-wide.mp4` (2304 × 1896), `lobby-tall.mp4` (1080 × 1920, to 9:16) | 5.5s, 30fps, slowed to 0.625. Only the people come from the client's film; the room is the still `lobby-reception.webp`. The last 0.8s dissolve into the start. Both cuts line up only at `76%` across |
-| `/faq` bay | `bay-wide.mp4` (2560 × 1440), `bay-tall.mp4` (1080 × 1920, to 9:16) | 6s, 30fps, slowed to 0.625. Only the water moves; the shore is one clean picture averaged from the film's frames, its magenta eased. The last 1.2s of water dissolve into the start |
+| `/faq` bay | `bay-soft-wide.mp4` (2560 × 1440), `bay-soft-tall.mp4` (1080 × 1920, to 9:16) | 6s, 30fps, slowed to 0.625. Only the water moves; the shore is one clean picture averaged from the film's frames, its magenta eased. The last 1.2s of water dissolve into the start. Softened on 2026-12-23: the earlier cut was over-sharpened, do not sharpen it again |
 | `/amenities` water | `pool-sunset.mp4` (1440 × 768), `-mobile.mp4` (1080 × 576, ≤40rem), `-wide.mp4` (1280 × 192, from 64rem and 5:4) | only the water moves, cut by `clip-path` in `amenities.css`. `PoolWater` and the CSS use the same media query: change both |
 
-- **Vista crops:** `shore-dusk-centre` (landscape) and `shore-dusk-tall` (upright), towers on the centre line. `terrace-day.webp` (2880 × 3840) keeps full width; on phones it fills the screen like the others.
-- `app/icon.svg` is the monogram; `npm run icons` draws favicon, Apple and manifest icons. `app/opengraph-image.jpg` is the tower at night.
+- **Vista crops:** `shore-dusk-centre` (landscape) and `shore-dusk-tall` (upright), towers on the centre line. `terrace-soft.webp` (2880 × 3840, softened from the over-sharp `terrace-day`, 2026-12-23; do not sharpen again) keeps full width; on phones it fills the screen like the others.
+- `app/icon.svg` is the monogram; `npm run icons` draws favicon, Apple and manifest icons. The share pictures (§15) are the tower at night.
 
 ---
 
@@ -474,7 +475,10 @@ No Lenis, no films (not even downloaded), no scrub, no line reveals. Pictures st
 
 **Confirmed (client):**
 - 29 floors above ground, 4 below: parking −1 to −3, spa −4.
-- On the Vlora waterfront beside Vlora Marina; viewings by appointment at the sales gallery there.
+- Designed by **XDGA, Xaveer De Geyter Architects**, a Belgian studio (client, 2026-12-23). Credit them for the building only: not for the deck's illustrative plans, nor for the interiors.
+- The hotel is **five-star** (client, 2026-12-23). What it offers to residents is not confirmed.
+- Stands **between Vlora Marina and the Old Beach Park** (Parku i Plazhit të Vjetër) (client, 2026-12-23). Always "Old Beach Park" in English.
+- On the Vlora waterfront; viewings by appointment at the sales gallery there.
 - Lobby, fitness room, restaurant, roof lounge, infinity pool with cabanas, open-air evening bar, yachting from the marina, housekeeping and upkeep, spa with massages and treatments, security day and night, covered parking with lifts to the floors.
 - The real building is **three attached towers** sharing levels 0–6; one stops at 6, one at 14, one continues to 29.
 
@@ -486,9 +490,10 @@ No Lenis, no films (not even downloaded), no scrub, no line reveals. Pictures st
 
 ## 14. Contact and data
 
-- Contact details live only in `src/lib/site-config.ts` (`email`, `phone`, `whatsapp`, `whatsappMessage`, `instagram`). An empty field shows "Available soon".
+- Contact details live only in `src/lib/site-config.ts` (`email`, `phone`, `whatsapp`, `instagram`); the WhatsApp greeting is `whatsapp` in `lib/copy`. An empty field shows "Available soon".
 - `/api/contact` posts to `REQUEST_WEBHOOK_URL` and answers ok only if the webhook accepts; without it the form says enquiries are not open. Hidden `website` field traps bots. Body limit 6000 characters.
-- Choices: interest (`Residence`, `Hotel suite`, `Investment`, `Something else`), reply by (`Email`, `Phone`, `WhatsApp`), in `lib/contact.ts`. Phone is required unless replying by email.
+- Required (client, 2026-12-23): name, surname, email, phone prefix and number, country of residence, "I am interested in". Only the message is optional. The form and `/api/contact` check the same rules.
+- Choices: interest (`Residence`, `Hotel suite`, `Investment`, `Something else`, none preselected except from a residence dossier), in `lib/contact.ts`; the team always receives these English words, plus the visitor's `language`. No "Reply by", and every field is empty, with no example text (client, 2026-12-23). Countries and prefixes in `lib/countries.ts`, their translated names in `lib/copy/countries.ts` (`npm run countries`), flags (SVG, from `country-flag-icons`, MIT) in `public/flags`; drop-downs in `components/ui/pickers.tsx`.
 - The old request dialog and `/api/request` were removed; the contact page is the one way in.
 
 ---
@@ -497,7 +502,7 @@ No Lenis, no films (not even downloaded), no scrub, no line reveals. Pictures st
 
 - `src/lib/site-config.ts` feeds metadata, JSON-LD (`src/components/seo/JsonLd.tsx`), `robots.txt`, `sitemap.xml`, `llms.txt` and the manifest. It is read at build time.
 - Environment: `NEXT_PUBLIC_SITE_URL`, `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`, `REQUEST_WEBHOOK_URL` (`.env.example`).
-- A page that sets `openGraph` replaces the whole object: spread the shared fields. New languages go in `locales` (Albanian is `sq`, even at `/al`).
+- `src/lib/metadata.ts` writes each page's title, canonical, hreflang and link preview. `x-default` is English. Share pictures: `public/images/share/<lang>.jpg`, from `npm run share`.
 - The page is its text: everything is in the server HTML; a heading broken with `<br>` keeps a real space before it; repeated copies are painted from `data-*` by CSS; the home `h1` opens with "The Ionis Grand: " for screen readers.
 - Structured data says `Residence`, not `Hotel`/`LocalBusiness`. The deck carries `data-nosnippet` (sample availability).
 
@@ -514,16 +519,17 @@ WCAG 2.2 AA. Skip link, landmarks, one `h1` per page. 2px visible focus. Touch t
 Next.js 16 (App Router, `cacheComponents`, `partialPrefetching`) · React 19 · TypeScript strict · Tailwind CSS 4 (CSS-first, `@theme inline` in `app/globals.css`) · GSAP 3.15 + `@gsap/react` · Lenis · Motion · Base UI · Lucide. Most styling is plain CSS with semantic class names per area.
 
 ```
-app/            pages: /, /residences, /amenities, /contact, /faq; api/contact; lab (not for production)
+app/            [lang]/ pages: /, /residences, /amenities, /contact, /faq, lab (not for production); api/contact
+proxy.ts        which language an address opens in
 components/     sections/ (chapters), ui/ (small pieces), providers/
 hooks/          use-altimeter, use-camera, use-floor-drag, use-light, use-media
-lib/            motion, gsap, scroll, building, plan/, elevation, gallery, inclusions, contact, deck
+lib/            motion, gsap, scroll, building, plan/, elevation, gallery, inclusions, contact, deck, languages, copy/ (every word)
 styles/         tokens, base, shell, hero, story, deck, blueprint, atmosphere, faq, residences, contact, gallery, amenities
 src/            lib/site-config.ts, components/seo/JsonLd.tsx
 public/         images/, images/renders/, video/, brand/, icons/
 ```
 
-`npm run dev` · `build` · `typecheck` · `lint` · `media` (elevation) · `icons`.
+`npm run dev` · `build` · `typecheck` · `lint` · `media` (elevation) · `icons` · `copy` (compares the translations) · `countries` · `share`.
 
 ---
 
@@ -552,3 +558,18 @@ public/         images/, images/renders/, video/, brand/, icons/
 - **Domain:** not set; canonical links point to `https://example.com` until `NEXT_PUBLIC_SITE_URL`.
 - **Launch details:** confirm the contact details in `site-config.ts` are the final ones; plot coordinates are rounded.
 - **Home:** the last two chapters (shore, questions) are to be revisited.
+- **Translations:** Italian, French and Spanish wait for a native speaker. Until then they open everywhere except the live site.
+
+---
+
+## 20. Languages (client, 2026-12-23)
+
+Albanian (main), English, Italian, French, Spanish. Nine were considered; five were chosen.
+
+- **Addresses:** Albanian has no prefix (`/residences`); the others are `/en`, `/it`, `/fr`, `/es`. `/sq` and `/al` lead to Albanian.
+- **On arrival** the site opens by country: Albania and Kosovo in Albanian; Italian-, French- and Spanish-speaking countries in theirs; countries with several languages by the browser's; everyone else in English. A language picked by hand is kept for a year and wins. Addresses with a prefix never move anyone. Search engines and link previews are never moved either. The country comes from Vercel (`x-vercel-ip-country`), so on a local machine nobody is moved.
+- **`lib/languages.ts`** is the one list. `checked: false` hides a language from the live site (menu, sitemap, hreflang, arrival; its addresses lead to English). Set it to `true` once a native speaker has read the text.
+- **`lib/copy/en.ts`** sets the shape; the other files must match it. Headings are `[roman, italic]`; `{names}` in braces are filled in and must survive translation. Register: sq "ju", it "voi", fr "vous", es "usted". Vlora is Valona in Italian. Names stay: The Ionis Grand, The Ionis Hotel, Vlora Marina, XDGA.
+- **Chooser:** the current language as two letters in the bar, opening a list of names in their own language; one row of letters in the phone menu. No flags: a flag is a country, not a language.
+- **Layout:** text runs up to a third longer than the English. Titles that never wrap must be checked in Albanian and Spanish, the longest.
+- Decimals take a comma except in English.

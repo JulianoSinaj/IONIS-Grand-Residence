@@ -5,16 +5,13 @@ import { Tabs } from "@base-ui/react/tabs";
 import { ArrowUpRight, Plus } from "lucide-react";
 import * as m from "motion/react-m";
 import Image from "next/image";
-import Link from "next/link";
 import { type ReactNode, useState } from "react";
+import { useCopy, useLang } from "@/components/copy/copy-provider";
+import { LocalLink } from "@/components/ui/local-link";
 import { MaskedHeading } from "@/components/ui/masked-heading";
 import { altitudeOf, horizonOf, LEVELS, OPENING_LEVEL, ZONES } from "@/lib/building";
+import { figure, fill, say, Title } from "@/lib/copy/words";
 import { spring } from "@/lib/motion";
-
-type Entry = { q: string; a: ReactNode };
-type Topic = { id: string; label: string; entries: Entry[] };
-
-const span = (from: number, to: number) => (from === to ? `Level ${from}` : `Levels ${from}–${to}`);
 
 /**
  * Questions a buyer asks before they ask for a dossier, in three short topics.
@@ -23,114 +20,42 @@ const span = (from: number, to: number) => (from === to ? `Level ${from}` : `Lev
  */
 export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?: boolean }) {
   const [topic, setTopic] = useState("building");
-  const topics: Topic[] = [
-    {
-      id: "building",
-      label: "The building",
-      entries: [
-        {
-          q: "Where does the tower stand?",
-          a: "On the Vlora waterfront, directly beside Vlora Marina, with the Ionian Sea in front of it and the bay opening to the south-west.",
-        },
-        {
-          q: "What is on each level?",
-          a: (
-            <ul className="faq-zones">
-              {ZONES.map((zone) => (
-                <li key={zone.id}>
-                  <span className="faq-data">{span(zone.from, zone.to)}</span>
-                  <span>{zone.name}</span>
-                </li>
-              ))}
-              <li>
-                <span className="faq-data">−1 to −3</span>
-                <span>Parking</span>
-              </li>
-              <li>
-                <span className="faq-data">−4</span>
-                <span>Spa</span>
-              </li>
-            </ul>
-          ),
-        },
-        {
-          q: "How far can I see from my floor?",
-          a: (
-            <>
-              The horizon moves with you. From level {OPENING_LEVEL}, at{" "}
-              <span className="faq-data">{altitudeOf(OPENING_LEVEL).toFixed(1)} m</span>, the sea
-              line is <span className="faq-data">{horizonOf(OPENING_LEVEL).toFixed(1)} km</span> away.
-              From the penthouses at level {LEVELS}, it is{" "}
-              <span className="faq-data">{horizonOf(LEVELS).toFixed(1)} km</span>.
-            </>
-          ),
-        },
-        {
-          q: "What do residents share?",
-          a: "An infinity pool terrace with cabanas over the sea, a roof lounge, a restaurant above the marina, a fitness room facing the water and a spa with an indoor pool on level −4.",
-        },
-        {
-          q: "Is there parking?",
-          a: "Yes. Three levels below ground, −1 to −3, reached directly from the lifts.",
-        },
-      ],
-    },
-    {
-      id: "residences",
-      label: "Residences",
-      entries: [
-        {
-          q: "Which residences are there?",
-          a: "Hotel suites on the lower levels, one-bedroom residences with a study and three-bedroom corner residences above them, and four-bedroom sky penthouses on the top two levels.",
-        },
-        {
-          q: "How is a hotel suite different from a residence?",
-          a: "Hotel suites sit on levels 3 to 8 and belong to The Ionis Hotel. The residences, from level 9 upward, are private homes, with the penthouses at the top.",
-        },
-        {
-          q: "Are the residences finished when handed over?",
-          a: "The interiors on this site are the studio's renders of the intended finish. The specification and what is included are listed in each residence's dossier.",
-        },
-        {
-          q: "Can I see a residence in person?",
-          a: "Yes, by appointment. Ask for a private viewing and the residence team will set a time at the sales gallery on the Vlora waterfront.",
-        },
-        {
-          q: "Are the plans and availability final?",
-          a: "No. The plans and availability marks in the deck are illustrative, so you can see how the building is arranged. The dossier carries the final layouts and areas, and the residence team confirms what is open when you write.",
-        },
-      ],
-    },
-    {
-      id: "buying",
-      label: "Buying",
-      entries: [
-        {
-          q: "Where are prices and payment plans?",
-          a: "They are not published. They are sent privately, with the dossier for the residence you ask about.",
-        },
-        {
-          q: "Can I buy from abroad?",
-          a: "Yes. Buyers from abroad are welcome, and the residence team explains each step and the documents needed, in writing, by phone or on WhatsApp, as you prefer.",
-        },
-        {
-          q: "When is the building complete?",
-          a: "The timeline is sent with the dossier, and the residence team keeps you informed at each stage.",
-        },
-        {
-          q: "How do I reserve a residence?",
-          a: "Write to the residence team with the residence you want. They confirm whether it is open and explain how a reservation is made.",
-        },
-        {
-          q: "How do I ask for a dossier?",
-          a: "Choose a residence in the deck and request its dossier, or write to the residence team from the contact page. Nothing is confirmed on screen until your message has actually reached the team.",
-        },
-      ],
-    },
-  ];
+  const lang = useLang();
+  const copy = useCopy("faq");
+  const { zones } = useCopy("deck");
+  const { topics } = copy;
+
+  const span = (from: number, to: number) => say(from === to ? copy.level : copy.levels, { from, to });
+  const data = (value: string) => <span className="faq-data">{value}</span>;
+  /** What the answers leave open: figures, and the list of floors. */
+  const facts: Record<string, ReactNode> = {
+    level: OPENING_LEVEL,
+    top: LEVELS,
+    altitude: data(`${figure(lang, altitudeOf(OPENING_LEVEL))} m`),
+    near: data(`${figure(lang, horizonOf(OPENING_LEVEL))} km`),
+    far: data(`${figure(lang, horizonOf(LEVELS))} km`),
+    zones: (
+      <ul className="faq-zones">
+        {ZONES.map((zone) => (
+          <li key={zone.id}>
+            {data(span(zone.from, zone.to))}
+            <span>{zones[zone.id].name}</span>
+          </li>
+        ))}
+        <li>
+          {data(copy.parkingLevels)}
+          <span>{copy.parking}</span>
+        </li>
+        <li>
+          {data("−4")}
+          <span>{copy.spa}</span>
+        </li>
+      </ul>
+    ),
+  };
 
   return (
-    <section id="questions" className="faq" data-chapter data-tone="light" aria-labelledby={heading ? "faq-title" : undefined} aria-label={heading ? undefined : "Questions"}>
+    <section id="questions" className="faq" data-chapter data-tone="light" aria-labelledby={heading ? "faq-title" : undefined} aria-label={heading ? undefined : copy.eyebrow}>
       <Tabs.Root
         className="faq-grid"
         value={topic}
@@ -138,8 +63,8 @@ export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?:
       >
         <figure className="faq-photo">
           <Image
-            src="/images/renders/roof-lounge.webp"
-            alt="The roof lounge of The Ionis Grand: sofas on a planted terrace in full sun, the bay and the hills beyond"
+            src="/images/renders/tower-pines-soft.webp"
+            alt={copy.photo}
             width={1086}
             height={1448}
             quality={92}
@@ -150,12 +75,11 @@ export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?:
         <div className="faq-head">
           {heading ? (
             <MaskedHeading id="faq-title" className="faq-title" as={as}>
-              {"Before "}
-              <em>you ask</em>
+              <Title of={copy.title} />
             </MaskedHeading>
           ) : null}
 
-          <Tabs.List className="faq-topics" aria-label="Topics">
+          <Tabs.List className="faq-topics" aria-label={copy.topicsLabel}>
             {topics.map((t) => (
               <Tabs.Tab key={t.id} value={t.id} className="faq-topic">
                 {t.id === topic ? (
@@ -184,7 +108,7 @@ export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?:
                       </Accordion.Trigger>
                     </Accordion.Header>
                     <Accordion.Panel className="faq-panel">
-                      <div className="faq-a">{entry.a}</div>
+                      <div className="faq-a">{fill(entry.a, facts)}</div>
                     </Accordion.Panel>
                   </Accordion.Item>
                 ))}
@@ -194,11 +118,11 @@ export function Faq({ as = "h2", heading = true }: { as?: "h1" | "h2"; heading?:
         </div>
 
         <p className="faq-more">
-          <span>Not answered here?</span>
-          <Link href="/contact" className="faq-link">
-            Write to the residence team
+          <span>{copy.unanswered}</span>
+          <LocalLink href="/contact" className="faq-link">
+            {copy.write}
             <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden />
-          </Link>
+          </LocalLink>
         </p>
       </Tabs.Root>
     </section>

@@ -265,6 +265,8 @@
   position: relative;
   z-index: 1;
   height: var(--still-h);
+  /* The first cuts the heading's shade, the second the fixed picture. */
+  overflow: clip;
   clip-path: inset(0);
   background: var(--obsidian-950);
 }
@@ -279,6 +281,53 @@
 .vista img {
   object-fit: cover;
   object-position: 50% 50%;
+}
+/* The heading, centred like the hero titles. Its shade travels with it, so the
+   rest of the picture keeps its own light. */
+.vista-words {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-inline: var(--gutter);
+  text-align: center;
+}
+.vista-title {
+  position: relative;
+  isolation: isolate;
+  font-family: var(--face-display);
+  font-size: clamp(2.25rem, 1.1rem + 4.6vw, 5.25rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-shadow: 0 0 0.6em oklch(0.172 0.045 259 / 0.55);
+  text-wrap: balance;
+}
+.vista-title::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -7rem -45%;
+  background: radial-gradient(
+    closest-side,
+    oklch(0.172 0.045 259 / 0.62),
+    oklch(0.172 0.045 259 / 0.44) 45%,
+    oklch(0.172 0.045 259 / 0.14) 78%,
+    transparent
+  );
+}
+.vista-title em {
+  display: block;
+  margin-top: 0.5em;
+  font-size: clamp(1.3125rem, 1rem + 1.3vw, 2.375rem);
+  font-weight: 500;
+  text-shadow:
+    0 0 0.15em oklch(0.172 0.045 259 / 0.6),
+    0 0 0.9em oklch(0.172 0.045 259 / 0.8);
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
 }
 @media (min-width: 64rem) {
   .vista {

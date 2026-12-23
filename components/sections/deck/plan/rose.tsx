@@ -2,6 +2,7 @@
 
 import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
+import { useCopy } from "@/components/copy/copy-provider";
 import { spring } from "@/lib/motion";
 
 const STAR = (long: number, short: number, turn: number) =>
@@ -28,6 +29,7 @@ const NORTH = -45;
     follows whichever terrace is lit. */
 export function Rose({ bearing }: { bearing: number }) {
   const still = useReducedMotion();
+  const { compass } = useCopy("deck");
   return (
     <svg viewBox="-60 -60 120 120" className="rose" aria-hidden="true" focusable="false">
       <m.g
@@ -43,7 +45,7 @@ export function Rose({ bearing }: { bearing: number }) {
         <path d={STAR(34, 8.5, 0)} className="rose-half" />
         <path d={STAR(34, 8.5, 0)} className="rose-line" transform="scale(-1 1)" />
         <text y="-53" textAnchor="middle" className="rose-north">
-          N
+          {compass.split(" ")[0]}
         </text>
         <m.g
           initial={false}

@@ -1,45 +1,48 @@
 "use client";
 
 import { type FormEvent, useId, useRef, useState, useEffect } from "react";
+import { useCopy, useLang } from "@/components/copy/copy-provider";
 import { Magnetic } from "@/components/ui/magnetic";
-import { INTERESTS, PREFERENCES } from "@/lib/contact";
+import { ChoicePicker, type CountryNames, CountryPicker } from "@/components/ui/pickers";
+import { EMAIL, type Interest, INTERESTS, PHONE } from "@/lib/contact";
+import { fill, say } from "@/lib/copy/words";
 
-type Field = "name" | "email" | "phone";
+/** In the order the form asks for them, which is also the order they are checked. */
+const FIELDS = ["name", "surname", "email", "prefix", "phone", "country", "interest"] as const;
+type Field = (typeof FIELDS)[number];
 type Phase =
   | { name: "writing"; problem?: string; field?: Field }
   | { name: "sending" }
   | { name: "sent"; to: string };
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-const PROBLEM = {
-  name: "Tell us your name, so the team knows who to ask for.",
-  email: "Enter an email address, like name@example.com.",
-  phone: "Add a phone number, so the team can call or write to you there.",
-  closed: "Enquiries are not open on this site yet, so nothing was sent.",
-  failed: "The enquiry did not go through. Check your connection and send it again.",
-} as const;
+const isField = (value: unknown): value is Field => (FIELDS as readonly unknown[]).includes(value);
 
 /** The full enquiry: who, how to reach them, and what they are after. Says "sent" only when it was. */
-export function ContactForm() {
+export function ContactForm({ countries }: { countries: CountryNames }) {
+  const lang = useLang();
+  const copy = useCopy("form");
+  const { problems } = copy;
   const [phase, setPhase] = useState<Phase>({ name: "writing" });
-  const [prefer, setPrefer] = useState<(typeof PREFERENCES)[number]>("Email");
+  const [prefix, setPrefix] = useState("");
+  const [country, setCountry] = useState("");
+  const [interest, setInterest] = useState<Interest | "">("");
   const form = useRef<HTMLFormElement>(null);
   const id = useId();
   const problem = phase.name === "writing" ? phase : undefined;
 
-  /* Arriving from a residence's dossier, the message already names the home. */
+  /* Arriving from a residence's dossier, the home is already chosen and named. */
   useEffect(() => {
     const code = new URLSearchParams(window.location.search).get("residence");
     const message = form.current?.querySelector<HTMLTextAreaElement>("[name=message]");
-    if (code && /^\d{2}[A-D]$/.test(code) && message && !message.value) {
-      message.value = `I would like the dossier for Residence ${code}.`;
-    }
-  }, []);
+    if (!code || !/^\d{2}[A-D]$/.test(code)) return;
+    if (message && !message.value) message.value = say(copy.dossier, { code });
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the address is only known in the browser
+    setInterest((current) => current || "Residence");
+  }, [copy.dossier]);
 
   const stop = (field: Field) => {
-    setPhase({ name: "writing", problem: PROBLEM[field], field });
-    form.current?.querySelector<HTMLElement>(`[name=${field}]`)?.focus();
+    setPhase({ name: "writing", problem: problems[field], field });
+    form.current?.querySelector<HTMLElement>(`[data-field=${field}]`)?.focus();
   };
 
   async function send(event: FormEvent<HTMLFormElement>) {
@@ -49,17 +52,27 @@ export function ContactForm() {
     const value = (key: string) => String(data.get(key) ?? "").trim();
     const entry = {
       name: value("name"),
+      surname: value("surname"),
       email: value("email"),
+      prefix,
       phone: value("phone"),
-      country: value("country"),
-      interest: value("interest"),
-      prefer: value("prefer"),
+      country,
+      interest,
       message: value("message"),
       website: value("website"),
+      language: lang,
     };
-    if (!entry.name) return stop("name");
-    if (!EMAIL.test(entry.email)) return stop("email");
-    if (entry.prefer !== "Email" && !entry.phone) return stop("phone");
+    const valid: Record<Field, boolean> = {
+      name: !!entry.name,
+      surname: !!entry.surname,
+      email: EMAIL.test(entry.email),
+      prefix: !!prefix,
+      phone: PHONE.test(entry.phone),
+      country: !!country,
+      interest: !!interest,
+    };
+    const missing = FIELDS.find((field) => !valid[field]);
+    if (missing) return stop(missing);
 
     setPhase({ name: "sending" });
     try {
@@ -69,119 +82,124 @@ export function ContactForm() {
         body: JSON.stringify(entry),
       });
       if (response.ok) {
-        return setPhase({ name: "sent", to: entry.prefer === "Email" ? entry.email : entry.phone });
+        return setPhase({ name: "sent", to: entry.email });
       }
       const { reason } = (await response.json().catch(() => ({}))) as { reason?: string };
-      if (reason === "name" || reason === "email" || reason === "phone") return stop(reason);
-      setPhase({ name: "writing", problem: response.status === 503 ? PROBLEM.closed : PROBLEM.failed });
+      if (isField(reason)) return stop(reason);
+      setPhase({ name: "writing", problem: response.status === 503 ? problems.closed : problems.failed });
     } catch {
-      setPhase({ name: "writing", problem: PROBLEM.failed });
+      setPhase({ name: "writing", problem: problems.failed });
     }
   }
 
   if (phase.name === "sent") {
     return (
       <div className="enquiry-sent" role="status">
-        <p className="enquiry-sent-title">Thank you.</p>
-        <p className="contact-lead">
-          Your enquiry has reached the residence team. They will reply to {phase.to}.
-        </p>
+        <p className="enquiry-sent-title">{copy.thanks}</p>
+        <p className="contact-lead">{fill(copy.sent, { email: phase.to })}</p>
       </div>
     );
   }
 
-  const invalid = (field: Field) =>
-    problem?.field === field ? { "aria-invalid": true, "aria-describedby": `${id}-problem` } : {};
   const clear = () => {
     if (problem?.problem) setPhase({ name: "writing" });
+  };
+  const flagged = (field: Field) => ({
+    invalid: problem?.field === field,
+    describedBy: problem?.field === field ? `${id}-problem` : undefined,
+  });
+  const input = (field: Field) => ({
+    name: field,
+    "data-field": field,
+    required: true,
+    "aria-invalid": problem?.field === field || undefined,
+    "aria-describedby": flagged(field).describedBy,
+  });
+  const choose = (set: (value: string) => void) => (value: string) => {
+    set(value);
+    clear();
   };
 
   return (
     <form ref={form} className="enquiry" onSubmit={send} onChange={clear} noValidate>
       <div className="enquiry-row">
         <label className="enquiry-field">
-          <span>Name</span>
-          <input name="name" autoComplete="name" maxLength={120} placeholder="Full name" {...invalid("name")} />
+          <span>{copy.name}</span>
+          <input {...input("name")} autoComplete="given-name" maxLength={60} />
         </label>
         <label className="enquiry-field">
-          <span>Email</span>
+          <span>{copy.surname}</span>
+          <input {...input("surname")} autoComplete="family-name" maxLength={60} />
+        </label>
+      </div>
+
+      <div className="enquiry-row">
+        <label className="enquiry-field">
+          <span>{copy.email}</span>
           <input
-            name="email"
+            {...input("email")}
             type="email"
             inputMode="email"
             autoComplete="email"
             autoCapitalize="none"
             spellCheck={false}
             maxLength={254}
-            placeholder="name@example.com"
-            {...invalid("email")}
           />
         </label>
+        <div className="enquiry-field">
+          <label htmlFor={`${id}-phone`}>{copy.phone}</label>
+          <div className="enquiry-phone">
+            <CountryPicker
+              name="prefix"
+              label={copy.prefix}
+              names={countries}
+              dial
+              value={prefix}
+              onChange={choose(setPrefix)}
+              {...flagged("prefix")}
+            />
+            <input
+              {...input("phone")}
+              id={`${id}-phone`}
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel-national"
+              maxLength={20}
+            />
+          </div>
+        </div>
       </div>
 
       <div className="enquiry-row">
-        <label className="enquiry-field">
-          <span>
-            Phone <em>{prefer === "Email" ? "optional" : "needed"}</em>
-          </span>
-          <input
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
-            maxLength={40}
-            placeholder="+355 69 000 0000"
-            {...invalid("phone")}
+        <div className="enquiry-field">
+          <span aria-hidden="true">{copy.country}</span>
+          <CountryPicker
+            name="country"
+            label={copy.country}
+            names={countries}
+            value={country}
+            onChange={choose(setCountry)}
+            {...flagged("country")}
           />
-        </label>
-        <label className="enquiry-field">
-          <span>
-            Country <em>optional</em>
-          </span>
-          <input name="country" autoComplete="country-name" maxLength={80} placeholder="Where you live" />
-        </label>
+        </div>
+        <div className="enquiry-field">
+          <span id={`${id}-interest`}>{copy.interest}</span>
+          <ChoicePicker
+            name="interest"
+            labelledBy={`${id}-interest`}
+            options={INTERESTS.map((value) => ({ value, label: copy.interests[value] }))}
+            value={interest}
+            onChange={choose((value) => setInterest(value as Interest))}
+            {...flagged("interest")}
+          />
+        </div>
       </div>
-
-      <fieldset className="enquiry-choice">
-        <legend>Interested in</legend>
-        <div className="choice-set">
-          {INTERESTS.map((interest, index) => (
-            <label key={interest} className="choice">
-              <input type="radio" name="interest" value={interest} defaultChecked={index === 0} />
-              <span>{interest}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <fieldset className="enquiry-choice">
-        <legend>Reply by</legend>
-        <div className="choice-set">
-          {PREFERENCES.map((option) => (
-            <label key={option} className="choice">
-              <input
-                type="radio"
-                name="prefer"
-                value={option}
-                checked={prefer === option}
-                onChange={() => setPrefer(option)}
-              />
-              <span>{option}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
 
       <label className="enquiry-field">
         <span>
-          Message <em>optional</em>
+          {copy.message} <em>{copy.optional}</em>
         </span>
-        <textarea
-          name="message"
-          rows={4}
-          maxLength={2000}
-          placeholder="Floor, view, size, dates you could visit…"
-        />
+        <textarea name="message" rows={4} maxLength={2000} />
       </label>
 
       {/* Left empty by people, filled in by scripts. */}
@@ -193,7 +211,7 @@ export function ContactForm() {
 
       <Magnetic pull={0.18} className="enquiry-pull">
         <button type="submit" className="pill pill-solid enquiry-send" aria-disabled={phase.name === "sending"}>
-          {phase.name === "sending" ? "Sending…" : "Send enquiry"}
+          {phase.name === "sending" ? copy.sending : copy.send}
         </button>
       </Magnetic>
     </form>

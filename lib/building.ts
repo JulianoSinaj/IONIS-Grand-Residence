@@ -12,15 +12,9 @@ const STORY_METERS = 3.4;
 
 export type ZoneId = "podium" | "hotel" | "residences" | "penthouse";
 
+/** Names and one-liners are in `lib/copy`, under `deck.zones`. */
 export type Zone = {
   id: ZoneId;
-  /** Quick-jump pill. */
-  pill: string;
-  name: string;
-  /** One line on what is there. */
-  about: string;
-  /** Telemetry readout. */
-  short: string;
   from: number;
   to: number;
   /** Where the pill lands: a level worth seeing, not always the first. */
@@ -28,46 +22,10 @@ export type Zone = {
 };
 
 export const ZONES: readonly Zone[] = [
-  {
-    id: "podium",
-    pill: "Podium",
-    about: "Lobby and public rooms",
-    name: "Grand Lobby & Podium",
-    short: "Grand Lobby & Podium",
-    from: 1,
-    to: 2,
-    visit: 1,
-  },
-  {
-    id: "hotel",
-    pill: "Hotel",
-    about: "Corner and terrace suites",
-    name: "The Ionis Hotel Suites",
-    short: "Hotel Suites",
-    from: 3,
-    to: 8,
-    visit: 6,
-  },
-  {
-    id: "residences",
-    pill: "Residences",
-    about: "One and three bedrooms",
-    name: "Private Branded Residences",
-    short: "Sky Residences",
-    from: 9,
-    to: 26,
-    visit: 18,
-  },
-  {
-    id: "penthouse",
-    pill: "Penthouse",
-    about: "Four bedrooms, two to a floor",
-    name: "Sky Penthouse Collection",
-    short: "Sky Penthouses",
-    from: 27,
-    to: 28,
-    visit: 28,
-  },
+  { id: "podium", from: 1, to: 2, visit: 1 },
+  { id: "hotel", from: 3, to: 8, visit: 6 },
+  { id: "residences", from: 9, to: 26, visit: 18 },
+  { id: "penthouse", from: 27, to: 28, visit: 28 },
 ];
 
 export const clampLevel = (value: number) => Math.min(LEVELS, Math.max(1, value));
@@ -96,11 +54,8 @@ export const twoDigits = (level: number) => String(level).padStart(2, "0");
 export type Status = "available" | "reserved" | "sold";
 export type Position = "A" | "B" | "C" | "D";
 
-export const STATUS_LABEL: Record<Status, string> = {
-  available: "Available",
-  reserved: "Reserved",
-  sold: "Sold",
-};
+/** Named in `lib/copy`, under `deck.typology`. */
+export type Typology = "cornerSuite" | "terraceSuite" | "threeBedroom" | "oneBedroom" | "penthouse";
 
 const STATUS_CODE: Record<string, Status> = { a: "available", r: "reserved", s: "sold" };
 
@@ -140,7 +95,7 @@ export type Unit = {
   level: number;
   position: Position;
   status: Status;
-  typology: string;
+  typology: Typology;
   /** Compass bearing of the main terrace, in degrees. */
   bearing: number;
   /** Width of the open view, in degrees. */
@@ -149,27 +104,27 @@ export type Unit = {
 
 const POSITIONS: readonly Position[] = ["A", "B", "C", "D"];
 
-type Kind = { typology: string; bearing: number; spread: number };
+type Kind = { typology: Typology; bearing: number; spread: number };
 
 const CORNER = { A: { bearing: 245, spread: 148 }, D: { bearing: 205, spread: 148 } };
 const CENTER = { bearing: 225, spread: 112 };
 
 const KINDS: Record<Exclude<ZoneId, "podium">, Partial<Record<Position, Kind>>> = {
   hotel: {
-    A: { typology: "Corner suite", ...CORNER.A },
-    B: { typology: "Terrace suite", ...CENTER },
-    C: { typology: "Terrace suite", ...CENTER },
-    D: { typology: "Corner suite", ...CORNER.D },
+    A: { typology: "cornerSuite", ...CORNER.A },
+    B: { typology: "terraceSuite", ...CENTER },
+    C: { typology: "terraceSuite", ...CENTER },
+    D: { typology: "cornerSuite", ...CORNER.D },
   },
   residences: {
-    A: { typology: "Three-bedroom corner residence", ...CORNER.A },
-    B: { typology: "One-bedroom residence with study", ...CENTER },
-    C: { typology: "One-bedroom residence with study", ...CENTER },
-    D: { typology: "Three-bedroom corner residence", ...CORNER.D },
+    A: { typology: "threeBedroom", ...CORNER.A },
+    B: { typology: "oneBedroom", ...CENTER },
+    C: { typology: "oneBedroom", ...CENTER },
+    D: { typology: "threeBedroom", ...CORNER.D },
   },
   penthouse: {
-    A: { typology: "Four-bedroom sky penthouse", bearing: 240, spread: 176 },
-    B: { typology: "Four-bedroom sky penthouse", bearing: 210, spread: 176 },
+    A: { typology: "penthouse", bearing: 240, spread: 176 },
+    B: { typology: "penthouse", bearing: 210, spread: 176 },
   },
 };
 
@@ -202,13 +157,6 @@ export function unitsOn(level: number): readonly Unit[] {
 export const availableOn = (level: number) =>
   unitsOn(level).filter((unit) => unit.status === "available").length;
 
-/** "3 available", "None available", "Public level". */
-export function availabilityText(level: number): string {
-  if (zoneOf(level).id === "podium") return "Public level";
-  const count = availableOn(level);
-  return count > 0 ? `${count} available` : "None available";
-}
-
 /** The closest level, in the same zone, where the same position is available. */
 export function nearestAvailable(unit: Unit): Unit | null {
   const zone = zoneOf(unit.level);
@@ -224,12 +172,5 @@ export function nearestAvailable(unit: Unit): Unit | null {
   return null;
 }
 
-const ROSE = "N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW".split(" ");
-
-export const compassPoint = (bearing: number) => ROSE[Math.round(bearing / 22.5) % 16];
-
-/** One sentence for screen readers: the same facts the HUD shows. */
-export function describeLevel(level: number): string {
-  const zone = zoneOf(level);
-  return `Level ${level}, ${altitudeOf(level).toFixed(1)} meters, ${zone.name}`;
-}
+/** Which of the sixteen points of the compass a bearing falls on, clockwise from north. */
+export const compassIndex = (bearing: number) => Math.round(bearing / 22.5) % 16;

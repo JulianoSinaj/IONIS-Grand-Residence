@@ -1,30 +1,20 @@
 /**
  * Everything search engines, link previews and AI crawlers are told about the
  * site. Metadata, JSON-LD, robots.txt, sitemap.xml, llms.txt and the web manifest
- * all read from here, on the server only.
+ * all read from here. Text that is translated lives in lib/copy instead.
  *
  * To launch: fill in the fields marked "TODO: swap on launch", set the variables
  * in `.env.example`, and redeploy. A field left empty is left out of the output.
  */
 
-export type SiteLocale = {
-  /** Language code for hreflang. Albanian is "sq", also when its URL is "/al". */
-  language: string;
-  /** Start of the URL: "" for none, or "/en", "/al". */
-  prefix: string;
-};
+import type { Copy } from "@/lib/copy/en";
 
 type SiteConfig = {
   siteUrl: string;
   brandName: string;
   shortName: string;
   alternateNames: string[];
-  title: string;
   titleTemplate: string;
-  description: string;
-  /** Language of the page, and its Open Graph form. */
-  language: string;
-  locale: string;
   themeColor: string;
   location: {
     name: string;
@@ -41,16 +31,12 @@ type SiteConfig = {
   email: string;
   phone: string;
   whatsapp: string;
-  /** Typed into the visitor's WhatsApp, ready to send. */
-  whatsappMessage: string;
   /** Where the Instagram row leads: a profile or a single reel. */
   instagram: string;
   sameAs: string[];
   verification: { google: string; bing: string };
   /** Pages for the sitemap: "/", "/residences". No trailing slash. */
   routes: string[];
-  /** The first one is the default. hreflang links appear once there are two. */
-  locales: SiteLocale[];
 };
 
 export const siteConfig: SiteConfig = {
@@ -62,12 +48,7 @@ export const siteConfig: SiteConfig = {
   shortName: "Ionis Grand",
   alternateNames: ["Ionis Grand", "IONIS Grand"],
 
-  title: "The Ionis Grand | 29-Story Luxury Waterfront Residences & Hotel in Vlora",
   titleTemplate: "%s | The Ionis Grand",
-  description:
-    "The Ionis Grand is a 29-story landmark of waterfront residences and hotel suites beside Vlora Marina, Albania. Explore every floor above the Ionian Sea.",
-  language: "en",
-  locale: "en_US",
   // --obsidian-950 in styles/tokens.css, for browser bars and the installed app.
   themeColor: "#040f23",
 
@@ -89,8 +70,6 @@ export const siteConfig: SiteConfig = {
   email: "julianosinaj@gmail.com",
   phone: "+355 69 340 5080",
   whatsapp: "+355 69 340 5080",
-  whatsappMessage:
-    "Përshëndetje, asistenca e Ionis Grand! Jam i interesuar për rezidencat dhe do të doja më shumë informacion.",
   instagram: "https://www.instagram.com/reel/Df44o9cuUYX/",
   // Full profile addresses: "https://www.instagram.com/…", "https://www.linkedin.com/company/…".
   sameAs: [],
@@ -102,12 +81,14 @@ export const siteConfig: SiteConfig = {
   },
 
   routes: ["/", "/residences", "/amenities", "/contact", "/faq"],
-  locales: [{ language: "en", prefix: "" }],
 };
 
 /** "/residences" → "https://…/residences". Home has no trailing slash, like its canonical. */
 export const absoluteUrl = (path: string) =>
   path === "/" ? siteConfig.siteUrl : `${siteConfig.siteUrl}${path}`;
+
+/** "+355 69 000 0000" → "tel:+355690000000", or "" while there is no number. */
+export const phoneUrl = (number: string) => (number ? `tel:${number.replace(/[^\d+]/g, "")}` : "");
 
 /** "+355 69 000 0000" → "https://wa.me/355690000000", or "" while there is no number. */
 export const whatsappUrl = (number: string, message = "") => {
@@ -118,28 +99,30 @@ export const whatsappUrl = (number: string, message = "") => {
 };
 
 export type ContactChannel = {
+  kind: "email" | "phone" | "whatsapp" | "instagram";
   label: string;
-  /** What is shown: the address or number, or "Available soon" while it is empty. */
+  /** What is shown: the address or number, or "available soon" while it is empty. */
   value: string;
   /** Empty while the detail is not set: the row is then shown, but not a link. */
   href: string;
 };
 
 /** Email, phone, WhatsApp and Instagram, in that order, for the contact chapter and page. */
-export function contactChannels(): ContactChannel[] {
-  const { email, phone, whatsapp, whatsappMessage, instagram } = siteConfig;
+export function contactChannels({ contact, whatsapp: greeting }: Pick<Copy, "contact" | "whatsapp">): ContactChannel[] {
+  const { email, phone, whatsapp, instagram } = siteConfig;
   // A reel's address ends in a code, not a handle.
   const handle = instagram.includes("/reel/")
-    ? "Watch the reel"
+    ? contact.reel
     : `@${instagram.replace(/\/+$/, "").split("/").pop()}`;
-  const soon = (value: string) => value || "Available soon";
+  const soon = (value: string) => value || contact.soon;
   return [
-    { label: "Email", value: soon(email), href: email ? `mailto:${email}` : "" },
-    { label: "Phone", value: soon(phone), href: phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : "" },
-    { label: "WhatsApp", value: soon(whatsapp), href: whatsappUrl(whatsapp, whatsappMessage) },
+    { kind: "email", label: contact.email, value: soon(email), href: email ? `mailto:${email}` : "" },
+    { kind: "phone", label: contact.phone, value: soon(phone), href: phoneUrl(phone) },
+    { kind: "whatsapp", label: "WhatsApp", value: soon(whatsapp), href: whatsappUrl(whatsapp, greeting) },
     {
+      kind: "instagram",
       label: "Instagram",
-      value: instagram ? handle : "Available soon",
+      value: instagram ? handle : contact.soon,
       href: instagram,
     },
   ];

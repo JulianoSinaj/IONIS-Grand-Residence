@@ -70,6 +70,11 @@
   cursor: pointer;
   transition: color var(--dur-hover) var(--ease-touch);
 }
+@media (max-width: 23rem) {
+  .faq-topic {
+    padding-inline: 0.5rem;
+  }
+}
 .faq-topic[data-active] {
   color: var(--action-ink);
 }
@@ -286,7 +291,7 @@
   .faq-body {
     grid-area: 2 / 2;
     /* Holds the tallest topic, so switching topics never moves the page below. */
-    min-height: 21rem;
+    min-height: 24.5rem;
   }
   .faq-trigger {
     padding-block: 0.875rem;
@@ -307,7 +312,7 @@
     padding-top: 2.5rem;
   }
   .faq-trigger {
-    padding-block: 0.75rem;
+    padding-block: 0.625rem;
   }
   .faq-body {
     min-height: 0;
@@ -368,8 +373,8 @@
 .faq-teaser-title {
   font-family: var(--face-display);
   /* A quiet aside, not a chapter: 70% of the section heading size. */
-  /* One line at every width: 10.7 em across, so the cap follows the viewport. */
-  font-size: min(calc(var(--type-heading) * 0.85), calc((100vw - 2 * var(--gutter)) / 11.2));
+  /* Two lines at every width; the longer is 11.6 em across, so the cap follows the viewport. */
+  font-size: min(calc(var(--type-heading) * 0.85), calc((100vw - 2 * var(--gutter)) / 12));
   white-space: nowrap;
   font-weight: var(--weight-heading);
   line-height: 1;
@@ -377,6 +382,7 @@
   text-wrap: balance;
 }
 .faq-teaser-title em {
+  display: block;
   font-weight: var(--weight-heading);
 }
 .faq-teaser-side {

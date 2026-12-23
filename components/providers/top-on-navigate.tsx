@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef } from "react";
+import { pathWithoutLang } from "@/lib/languages";
 import { scrollToTop } from "@/lib/scroll";
 
 /**
@@ -9,7 +10,7 @@ import { scrollToTop } from "@/lib/scroll";
  * browser's own restoration is off (see the boot script in the root layout).
  */
 export function TopOnNavigate() {
-  const pathname = usePathname();
+  const pathname = pathWithoutLang(usePathname());
   const shown = useRef(pathname);
 
   useLayoutEffect(() => {

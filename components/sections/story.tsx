@@ -2,14 +2,18 @@
 
 import Image from "next/image";
 import { useRef } from "react";
+import { useCopy, useLang } from "@/components/copy/copy-provider";
 import { Strip } from "@/components/sections/strip";
 import { MaskedHeading } from "@/components/ui/masked-heading";
 import { horizonOf, LEVELS, OPENING_LEVEL } from "@/lib/building";
+import { figure, fill, say, Title } from "@/lib/copy/words";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { query, scrub } from "@/lib/motion";
 
 export function Story() {
   const ref = useRef<HTMLElement>(null);
+  const lang = useLang();
+  const copy = useCopy("story");
 
   useGSAP(
     () => {
@@ -57,9 +61,7 @@ export function Story() {
     <section ref={ref} id="story" className="story" data-chapter data-tone="light" aria-labelledby="story-title">
       <div className="story-grid">
         <MaskedHeading id="story-title" className="story-title">
-          {"Every floor "}
-          <br />
-          <em>is a horizon</em>
+          <Title of={copy.title} broken />
         </MaskedHeading>
 
         <figure className="story-photo">
@@ -68,7 +70,7 @@ export function Story() {
               <div className="crop-plane">
                 <Image
                   src="/images/renders/tower-family.webp"
-                  alt="A family walking hand in hand along the promenade toward the three towers of The Ionis Grand"
+                  alt={copy.alt}
                   width={1086}
                   height={1448}
                   quality={92}
@@ -81,20 +83,15 @@ export function Story() {
 
         <div className="story-copy">
           <p className="text-lead">
-            However high you stand, the sea meets the sky exactly at eye level.{" "}
-            <span className="whitespace-nowrap">Twenty-nine</span> floors of white terraces are
-            drawn around that line.
+            {fill(copy.lead, { floors: <span className="whitespace-nowrap">{copy.floors}</span> })}
           </p>
+          <p>{copy.ground}</p>
           <p>
-            At the ground it begins with a water garden, a brass plate, and a lobby in walnut and
-            grey marble. Above it come the hotel suites, then the private residences, and the sky
-            penthouses on the top two levels.
-          </p>
-          <p>
-            The higher the floor, the further the line moves out. From level {OPENING_LEVEL} the
-            horizon is {horizonOf(OPENING_LEVEL).toFixed(1)} km away, and from the penthouses{" "}
-            {horizonOf(LEVELS).toFixed(1)} km. Closer in, Vlora Marina and the promenade begin
-            right beside the tower.
+            {say(copy.height, {
+              level: OPENING_LEVEL,
+              near: figure(lang, horizonOf(OPENING_LEVEL)),
+              far: figure(lang, horizonOf(LEVELS)),
+            })}
           </p>
         </div>
       </div>

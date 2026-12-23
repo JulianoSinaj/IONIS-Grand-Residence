@@ -1,10 +1,13 @@
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { LocalLink } from "@/components/ui/local-link";
 import { Magnetic } from "@/components/ui/magnetic";
 import { MaskedHeading } from "@/components/ui/masked-heading";
+import { currentCopy } from "@/lib/copy";
+import { Title } from "@/lib/copy/words";
 
 /** The home page's pointer to /faq: one line, one way through. */
-export function FaqTeaser() {
+export async function FaqTeaser() {
+  const { faqTeaser: copy } = await currentCopy();
   return (
     <section
       id="questions"
@@ -14,22 +17,18 @@ export function FaqTeaser() {
       aria-labelledby="faq-teaser-title"
     >
       <div className="faq-teaser-head">
-        <p className="faq-teaser-eyebrow data">Questions</p>
+        <p className="faq-teaser-eyebrow data">{copy.eyebrow}</p>
         <MaskedHeading id="faq-teaser-title" className="faq-teaser-title" start="top 90%">
-          {"More questions "}
-          <em>about the tower?</em>
+          <Title of={copy.title} />
         </MaskedHeading>
       </div>
       <div className="faq-teaser-side">
-        <p>
-          Where it stands, what is on each level, how buying works. The answers are on one
-          page.
-        </p>
+        <p>{copy.copy}</p>
         <Magnetic pull={0.25}>
-          <Link href="/faq" className="pill pill-solid faq-teaser-pill">
-            Read the answers
+          <LocalLink href="/faq" className="pill pill-solid faq-teaser-pill">
+            {copy.more}
             <ArrowRight size={15} strokeWidth={1.75} aria-hidden />
-          </Link>
+          </LocalLink>
         </Magnetic>
       </div>
     </section>

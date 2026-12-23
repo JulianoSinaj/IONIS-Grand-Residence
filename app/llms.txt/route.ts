@@ -1,9 +1,11 @@
 import { STORIES, ZONES } from "@/lib/building";
+import { en } from "@/lib/copy/en";
+import { LANGUAGES, openLangs, pathIn } from "@/lib/languages";
 import { absoluteUrl, siteConfig, whatsappUrl } from "@/src/lib/site-config";
 
 /** The building in plain text, for AI search engines. Format: llmstxt.org. */
 function profile(): string {
-  const { brandName, alternateNames, description, location, email, phone, sameAs } = siteConfig;
+  const { brandName, alternateNames, location, email, phone, sameAs } = siteConfig;
   const whatsapp = whatsappUrl(siteConfig.whatsapp);
 
   const contact = [
@@ -16,21 +18,22 @@ function profile(): string {
   return [
     `# ${brandName}`,
     "",
-    `> ${description}`,
+    `> ${en.meta.description}`,
     "",
-    `${brandName} (also written ${alternateNames[0]}) is a single sculptural tower of ${STORIES} stories on the waterfront of ${location.city}, ${location.country}, directly adjacent to Vlora Marina and facing the Ionian Sea. It brings a hotel, private branded residences and sky penthouses together in one building. The city is ${location.cityLocal} in Albanian.`,
+    `${brandName} (also written ${alternateNames[0]}) stands on the waterfront of ${location.city}, ${location.country}, between Vlora Marina and the Old Beach Park (Parku i Plazhit të Vjetër), facing the Ionian Sea. It is three attached towers, the tallest ${STORIES} stories, and brings a five-star hotel, private branded residences and sky penthouses together in one building. The city is ${location.cityLocal} in Albanian.`,
     "",
     "## Key facts",
     "",
     `- Name: ${brandName}`,
-    "- Type: waterfront residences and hotel",
+    "- Type: waterfront residences and five-star hotel",
+    "- Architect: XDGA, Xaveer De Geyter Architects (Belgium)",
     `- Height: ${STORIES} stories above ground, 4 below: parking on -1 to -3, spa on -4`,
-    `- Location: ${location.name}, adjacent to Vlora Marina, ${location.city} (${location.cityLocal}), ${location.country}`,
+    `- Location: ${location.name}, between Vlora Marina and the Old Beach Park, ${location.city} (${location.cityLocal}), ${location.country}`,
     `- Coordinates: ${location.lat}, ${location.lng}`,
     "",
     "## Floors",
     "",
-    ...ZONES.map((zone) => `- Levels ${zone.from} to ${zone.to}: ${zone.name}`),
+    ...ZONES.map((zone) => `- Levels ${zone.from} to ${zone.to}: ${en.deck.zones[zone.id].name}`),
     "",
     "## Accuracy",
     "",
@@ -38,8 +41,12 @@ function profile(): string {
     "",
     "## Pages",
     "",
-    `- [${brandName}](${absoluteUrl("/")}): an interactive elevation of all ${STORIES} floors, a floorplate for each level, and the shore by day and by night`,
-    `- [Amenities and services](${absoluteUrl("/amenities")}): covered parking, lobby, fitness room, restaurant, roof lounge, bar, yachting, spa with massages, infinity pool and housekeeping, told as one day`,
+    `- [${brandName}](${absoluteUrl(pathIn("en", "/"))}): an interactive elevation of all ${STORIES} floors, a floorplate for each level, and the shore by day and by night`,
+    `- [Amenities and services](${absoluteUrl(pathIn("en", "/amenities"))}): covered parking, lobby, fitness room, restaurant, roof lounge, bar, yachting, spa with massages, infinity pool and housekeeping, told as one day`,
+    "",
+    "## Languages",
+    "",
+    ...openLangs().map((lang) => `- ${LANGUAGES[lang].name}: ${absoluteUrl(pathIn(lang, "/"))}`),
     ...(contact.length > 0 ? ["", "## Contact", "", ...contact] : []),
     "",
   ].join("\n");

@@ -1,21 +1,24 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { LocalLink } from "@/components/ui/local-link";
 import { Magnetic } from "@/components/ui/magnetic";
 import { MaskedHeading } from "@/components/ui/masked-heading";
 import { STORIES, ZONES } from "@/lib/building";
+import { currentCopy } from "@/lib/copy";
+import { Title } from "@/lib/copy/words";
 
 const residences = ZONES.find((zone) => zone.id === "residences");
 const penthouses = ZONES.find((zone) => zone.id === "penthouse");
 
-const facts = [
-  { value: `${residences?.from}–${residences?.to}`, label: "Residence levels" },
-  { value: `${penthouses?.from}–${penthouses?.to}`, label: "Sky penthouses" },
-  { value: String(STORIES), label: "Stories over the marina" },
-];
-
 /** The home page's pointer to /residences: the tower deck lives there now. */
-export function ResidencesTeaser() {
+export async function ResidencesTeaser() {
+  const { teaser: copy } = await currentCopy();
+  const facts = [
+    { value: `${residences?.from}–${residences?.to}`, label: copy.residences },
+    { value: `${penthouses?.from}–${penthouses?.to}`, label: copy.penthouses },
+    { value: String(STORIES), label: copy.stories },
+  ];
+
   return (
     <section
       id="residences"
@@ -27,7 +30,7 @@ export function ResidencesTeaser() {
       <figure className="residences-teaser-media">
         <Image
           src="/images/renders/tower-garden.webp"
-          alt="The three towers of The Ionis Grand above a garden of pines, agaves and flowers beside the promenade"
+          alt={copy.alt}
           width={1086}
           height={1448}
           quality={92}
@@ -36,19 +39,15 @@ export function ResidencesTeaser() {
       </figure>
 
       <div className="residences-teaser-copy">
-        <p className="residences-teaser-eyebrow">Residences for sale</p>
+        <p className="residences-teaser-eyebrow">{copy.eyebrow}</p>
         <MaskedHeading
           id="residences-teaser-title"
           className="residences-teaser-title"
           start="top 85%"
         >
-          {"Choose a floor, "}
-          <em>then the view.</em>
+          <Title of={copy.title} />
         </MaskedHeading>
-        <p className="residences-teaser-lead">
-          One-bedroom residences with a study, three-bedroom corners and four-bedroom sky
-          penthouses. Walk all {STORIES} stories, open each plan and ask for its dossier.
-        </p>
+        <p className="residences-teaser-lead">{copy.lead}</p>
 
         <dl className="residences-teaser-facts">
           {facts.map((fact) => (
@@ -60,10 +59,10 @@ export function ResidencesTeaser() {
         </dl>
 
         <Magnetic pull={0.25} className="justify-self-start">
-          <Link href="/residences" className="pill pill-solid residences-teaser-pill">
-            Explore the residences
+          <LocalLink href="/residences" className="pill pill-solid residences-teaser-pill">
+            {copy.more}
             <ArrowRight size={15} strokeWidth={1.75} aria-hidden />
-          </Link>
+          </LocalLink>
         </Magnetic>
       </div>
     </section>

@@ -1,8 +1,10 @@
 "use client";
 
 import { useRef } from "react";
+import { useCopy } from "@/components/copy/copy-provider";
 import { InclusionMark } from "@/components/ui/inclusion-mark";
 import { MaskedHeading } from "@/components/ui/masked-heading";
+import { Title } from "@/lib/copy/words";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { INCLUSIONS } from "@/lib/inclusions";
 import { query } from "@/lib/motion";
@@ -10,6 +12,7 @@ import { query } from "@/lib/motion";
 /** What comes with a home, each item a small elevation beside one sentence. */
 export function Inclusions() {
   const ref = useRef<HTMLElement>(null);
+  const copy = useCopy("inclusions");
 
   useGSAP(
     () => {
@@ -42,21 +45,20 @@ export function Inclusions() {
       aria-labelledby="included-title"
     >
       <MaskedHeading id="included-title" className="inclusions-title" start="top 85%">
-        {"What comes "}
-        <em>with every residence.</em>
+        <Title of={copy.title} />
       </MaskedHeading>
 
       <ul className="inclusions-list">
-        {INCLUSIONS.map((item) => (
-          <li key={item.mark}>
-            <InclusionMark name={item.mark} />
-            <p>{item.text}</p>
+        {INCLUSIONS.map((mark) => (
+          <li key={mark}>
+            <InclusionMark name={mark} />
+            <p>{copy.items[mark]}</p>
           </li>
         ))}
       </ul>
 
       <div className="inclusions-foot">
-        <p>The dossier of each residence lists its finishes, areas and parking in full.</p>
+        <p>{copy.foot}</p>
       </div>
     </section>
   );

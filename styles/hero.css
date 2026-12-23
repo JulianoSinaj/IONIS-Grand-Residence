@@ -144,8 +144,30 @@
   font-weight: 400;
   padding-left: 0;
 }
+/* The home page's sign: mark, name, one line. The name keeps the centre line. */
+.hero-mark {
+  grid-row: 1;
+  align-self: end;
+  justify-self: center;
+  width: clamp(5.5rem, 13svh, 8.5rem);
+  height: auto;
+  filter: drop-shadow(0 0 1.25rem oklch(0.172 0.045 259 / 0.6));
+}
+.hero-name {
+  font-size: clamp(2.125rem, 1.1rem + 4.2vw, 5rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.hero-line {
+  grid-row: 3;
+  font-family: var(--face-display);
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+}
 @media (max-width: 40rem) and (orientation: portrait) {
-  .hero-title {
+  .hero-title:not(.hero-name) {
     font-size: clamp(1.125rem, 5.4vw, 2.25rem);
   }
   /* White balconies run behind the first line here, so dusk climbs higher. */

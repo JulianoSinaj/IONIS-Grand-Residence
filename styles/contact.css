@@ -21,31 +21,47 @@
   text-wrap: pretty;
 }
 
-/* ── Channel rows ──────────────────────────────────────────────── */
+/* ── Channels: ruled lines on a phone, four doors in a row on wide screens ── */
 .channels {
-  border-top: 1px solid var(--line);
+  display: grid;
+  border-top: 1px solid var(--line-strong);
+}
+.channels > li {
+  border-bottom: 1px solid var(--line-strong);
 }
 .channel {
   position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: 6.5rem 1fr auto;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
   align-items: center;
-  gap: 1rem;
-  min-height: 4.25rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--line);
+  gap: 0.125rem 1.125rem;
+  height: 100%;
+  min-height: 5rem;
+  padding: 0.875rem 0;
   overflow: clip;
+  transition: color var(--dur-hover) var(--ease-touch);
+}
+.channel-icon {
+  grid-row: 1 / 3;
+  color: var(--accent);
+  transition: color var(--dur-hover) var(--ease-touch);
 }
 .channel-label {
+  grid-column: 2;
+  align-self: end;
   font-size: var(--type-label);
   font-weight: 600;
   color: var(--ink-muted);
+  transition: color var(--dur-hover) var(--ease-touch);
 }
 .channel-value {
+  grid-column: 2;
+  align-self: start;
   min-width: 0;
   overflow-wrap: anywhere;
   font-family: var(--face-display);
-  font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem);
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem);
   line-height: 1.2;
 }
 .channel[data-soon] .channel-value {
@@ -53,30 +69,77 @@
   color: var(--ink-muted);
 }
 .channel-arrow {
-  transition: transform var(--dur-hover) var(--ease-touch);
+  grid-column: 3;
+  grid-row: 1 / 3;
+  color: var(--accent);
+  transition:
+    color var(--dur-hover) var(--ease-touch),
+    transform var(--dur-hover) var(--ease-touch);
 }
-/* A hairline of brass that draws itself under the row on hover. */
+/* Gold that rises from the foot of the door. */
 .channel-fill {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 1px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left;
+  z-index: -1;
+  inset: 0;
+  background: var(--action);
+  transform: scaleY(0);
+  transform-origin: bottom;
   transition: transform 520ms var(--ease-reveal);
 }
-@media (hover: hover) and (pointer: fine) {
+a.channel:focus-visible {
+  outline-offset: -4px;
+}
+@media (min-width: 40rem) {
+  .channels {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 2rem;
+  }
+}
+@media (min-width: 64rem) {
+  .channels {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 0;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .channels > li {
+    border-bottom: 0;
+  }
+  .channels > li + li {
+    border-left: 1px solid var(--line-strong);
+  }
+  .channel {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 1fr auto auto;
+    min-height: clamp(8.5rem, 17svh, 10.5rem);
+    padding: 1.25rem clamp(1rem, 1.6vw, 1.75rem);
+  }
+  .channel-icon {
+    grid-area: 1 / 1;
+    align-self: start;
+  }
+  .channel-arrow {
+    grid-area: 1 / 2;
+    align-self: start;
+  }
+  .channel-label {
+    grid-area: 2 / 1 / 3 / 3;
+  }
+  .channel-value {
+    grid-area: 3 / 1 / 4 / 3;
+    font-size: clamp(1.125rem, 1.45vw, 1.75rem);
+  }
+}
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  a.channel:hover,
+  a.channel:hover :is(.channel-icon, .channel-label, .channel-arrow) {
+    color: var(--action-ink);
+  }
   a.channel:hover .channel-fill {
-    transform: scaleX(1);
+    transform: scaleY(1);
   }
   a.channel:hover .channel-arrow {
     transform: translate(3px, -3px);
   }
-}
-a.channel:focus-visible {
-  outline-offset: 2px;
 }
 
 /* ── /contact page ─────────────────────────────────────────────── */
@@ -151,73 +214,56 @@ a.channel:focus-visible {
   }
 }
 
-/* Who to reach: its own sheet of blue. */
+/* Who to reach: an invitation, four doors, then where and when. */
 .contact-info {
   display: grid;
-  gap: 1rem;
+  gap: 2rem;
   padding: clamp(3rem, 10vw, 4.5rem) var(--gutter) calc(3rem + env(safe-area-inset-bottom, 0px));
   background: var(--obsidian-950);
   color: var(--ink);
 }
-.contact-directory {
-  min-width: 0;
-}
-.contact-info .channels {
-  display: grid;
-  margin-top: 2.25rem;
-}
-.contact-info .channel {
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.25rem 1rem;
-  height: 100%;
-  padding: 1rem 0;
-}
-.contact-info .channel-label {
-  grid-column: 1;
-}
-.contact-info .channel-value {
-  grid-column: 1;
-}
-.contact-info .channel-arrow {
-  grid-column: 2;
-  grid-row: 1 / 3;
+.contact-info .contact-title em {
   color: var(--accent);
 }
 .contact-visit {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: 1.25rem 3rem;
-  margin-top: 1.75rem;
-  font-size: var(--type-label);
-  font-style: normal;
+  font-size: var(--type-body);
   line-height: 1.6;
 }
 .contact-visit address {
-  max-width: 18rem;
   font-style: normal;
 }
 .contact-visit :is(address, p) > span:first-child {
   display: block;
+  font-size: var(--type-label);
   color: var(--ink-muted);
 }
 .contact-time {
   font-variant-numeric: tabular-nums;
 }
-@media (min-width: 40rem) {
-  .contact-info .channels {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 2rem;
-  }
-}
 @media (min-width: 64rem) {
   .contact-info {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    column-gap: clamp(3rem, 8vw, 9rem);
-    align-items: center;
-    padding-block: clamp(3rem, 7svh, 4.5rem);
+    gap: clamp(1.5rem, 3.2svh, 2.25rem);
+    padding-block: clamp(3rem, 7svh, 4.5rem) clamp(2.25rem, 5svh, 3.25rem);
   }
-  .contact-directory .channels {
+  .contact-info-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+  .contact-info-head .contact-lead {
+    max-width: 25rem;
     margin-top: 0;
+  }
+  /* Label and answer on one line, under the doors. */
+  .contact-visit :is(address, p) {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
   }
 }
 
@@ -241,19 +287,17 @@ a.channel:focus-visible {
   display: grid;
   gap: 0.375rem;
 }
-.enquiry-field > span,
-.enquiry-choice legend {
+.enquiry-field > :is(span, label) {
   font-size: var(--type-label);
   font-weight: 600;
 }
-.enquiry-field em,
-.enquiry-choice em {
+.enquiry-field em {
   margin-left: 0.375rem;
   font-style: normal;
   font-weight: 400;
   color: var(--ink-muted);
 }
-.enquiry-field :is(input, textarea) {
+.enquiry-field :is(input, textarea, .picker) {
   width: 100%;
   min-height: 3rem;
   padding: 0.5rem 0;
@@ -274,11 +318,7 @@ a.channel:focus-visible {
   min-height: 7rem;
   line-height: 1.4;
 }
-.enquiry-field :is(input, textarea)::placeholder {
-  color: var(--ink-muted);
-  opacity: 1;
-}
-.enquiry-field :is(input, textarea):focus {
+.enquiry-field :is(input, textarea, .picker):is(:focus, [data-popup-open]) {
   border-color: var(--accent);
   box-shadow: 0 1px 0 var(--accent);
 }
@@ -286,73 +326,164 @@ a.channel:focus-visible {
   border-color: oklch(0.52 0.16 38);
 }
 
-.enquiry-choice {
-  display: grid;
+/* ── Drop-downs ────────────────────────────────────────────────── */
+.enquiry-phone {
+  display: flex;
+  align-items: stretch;
   gap: 0.75rem;
 }
-.choice-set {
+.enquiry-field .enquiry-phone .picker-dial {
+  width: auto;
+  min-width: 4.75rem;
+  flex: none;
+}
+.enquiry-phone input {
+  min-width: 0;
+  flex: 1;
+}
+.picker {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 0.5rem;
-}
-.choice {
-  position: relative;
-}
-.choice input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
+  text-align: left;
   cursor: pointer;
 }
-.choice span {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0 1.125rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  font-size: var(--type-label);
-  font-weight: 600;
+.picker > svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
   color: var(--ink-muted);
+  transition: transform var(--dur-hover) var(--ease-touch);
+}
+.picker[data-popup-open] > svg {
+  transform: rotate(180deg);
+}
+.picker-value {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  white-space: nowrap;
+}
+.picker-value > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.flag {
+  flex: none;
+  width: 1.3125rem;
+  height: 0.875rem;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.picker-positioner {
+  z-index: 80;
+  outline: none;
+}
+.picker-popup {
+  display: flex;
+  flex-direction: column;
+  width: max(var(--anchor-width), min(18rem, var(--available-width)));
+  max-height: min(22rem, var(--available-height));
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-stone);
+  background: var(--frost-50);
+  color: var(--ink);
+  box-shadow: var(--glass-shadow);
+  font-size: 1rem;
+  outline: none;
+  transform-origin: var(--transform-origin);
   transition:
-    background-color var(--dur-hover) var(--ease-touch),
-    border-color var(--dur-hover) var(--ease-touch),
-    color var(--dur-hover) var(--ease-touch),
-    transform var(--dur-press) var(--ease-touch);
+    opacity var(--dur-hover) var(--ease-reveal),
+    transform var(--dur-hover) var(--ease-reveal);
 }
-.choice input:checked + span {
-  background: var(--action);
-  border-color: var(--action);
-  color: var(--action-ink);
+.picker-popup:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
 }
-.choice input:active + span {
-  transform: scale(0.97);
+.picker-popup[data-ending-style] {
+  transition-duration: var(--dur-press);
 }
-.choice input:focus-visible + span {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
+.picker-search {
+  flex: none;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  font-size: 1rem;
+  color: var(--ink);
+  caret-color: var(--accent);
+  outline: none;
 }
-@media (hover: hover) and (pointer: fine) {
-  .choice input:not(:checked):hover + span {
-    border-color: var(--ink-muted);
-    color: var(--ink);
+.picker-search:focus {
+  border-color: var(--accent);
+}
+.picker-none:not(:empty) {
+  padding: 1rem;
+  color: var(--ink-muted);
+}
+.picker-list {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 0.25rem;
+}
+.picker-list:not(:empty) {
+  padding: 0.25rem;
+}
+.picker-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+.picker-item[data-highlighted] {
+  background: var(--frost-200);
+}
+.picker-code {
+  margin-left: auto;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.picker-tick {
+  display: flex;
+  margin-left: auto;
+  color: var(--accent);
+}
+.picker-code + .picker-tick {
+  margin-left: 0;
+}
+.picker-tick svg {
+  width: 1rem;
+  height: 1rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  .picker-popup,
+  .picker > svg {
+    transition: none;
   }
 }
 
-/* Beside the picture the form keeps to one chapter's height: the choices sit on
-   their label's line, and the note about a problem stands next to the button. */
+/* Beside the picture the form keeps to one chapter's height: the
+   note about a problem stands next to the button. */
 @media (min-width: 64rem) {
   .enquiry {
     grid-template-columns: auto minmax(0, 1fr);
     gap: clamp(0.75rem, 1.8svh, 1.5rem) 1.5rem;
   }
-  .enquiry > :is(.enquiry-row, .enquiry-choice, .enquiry-field) {
+  .enquiry > :is(.enquiry-row, .enquiry-field) {
     grid-column: 1 / -1;
   }
   .enquiry-field {
     gap: 0;
   }
-  .enquiry-field :is(input, textarea) {
+  .enquiry-field :is(input, textarea, .picker) {
     min-height: 2.75rem;
     font-size: 1.25rem;
   }
@@ -361,38 +492,10 @@ a.channel:focus-visible {
     min-height: 2.75rem;
     max-height: 12rem;
   }
-  .enquiry-choice {
-    grid-template-columns: 6rem minmax(0, 1fr);
-    align-items: center;
-    gap: 0.5rem;
-  }
-  /* A floated legend leaves the fieldset's border and joins its grid. */
-  .enquiry-choice legend {
-    float: left;
-  }
-  .enquiry-choice + .enquiry-choice {
-    margin-top: calc(clamp(0.75rem, 1.8svh, 1.5rem) * -0.5);
-  }
-  .choice-set {
-    gap: 0.375rem;
-  }
-  .choice span {
-    padding-inline: 0.9375rem;
-  }
 }
-/* Small laptops: tighter choices, so they wrap as little as possible. */
 @media (min-width: 64rem) and (max-width: 79.99rem) {
   .enquiry-row {
     gap: 1.5rem;
-  }
-  .enquiry-choice {
-    grid-template-columns: 5rem minmax(0, 1fr);
-  }
-  .choice-set {
-    gap: 0.25rem;
-  }
-  .choice span {
-    padding-inline: 0.5625rem;
   }
 }
 

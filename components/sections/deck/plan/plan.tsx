@@ -5,6 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { AnimatePresence, useIsPresent, useTransform } from "motion/react";
 import * as m from "motion/react-m";
 import { type RefObject, useEffect, useEffectEvent, useRef, useState } from "react";
+import { useCopy } from "@/components/copy/copy-provider";
 import { FloorSteps, ZoomControls } from "@/components/sections/deck/plan/controls";
 import { CloseMark, Dossier } from "@/components/sections/deck/plan/dossier";
 import { Fold } from "@/components/sections/deck/plan/fold";
@@ -13,21 +14,21 @@ import { Sheet } from "@/components/sections/deck/plan/sheet";
 import { UnitPills } from "@/components/sections/deck/plan/unit-pills";
 import type { View } from "@/components/sections/deck/plan/view-cone";
 import { TelemetryBar } from "@/components/sections/deck/telemetry";
+import { useDeckWords } from "@/components/sections/deck/words";
 import { Reel } from "@/components/ui/reel";
 import type { Altimeter } from "@/hooks/use-altimeter";
 import { useCamera } from "@/hooks/use-camera";
 import { useMedia } from "@/hooks/use-media";
 import {
   altitudeOf,
-  availabilityText,
   clampLevel,
-  describeLevel,
   type Position,
   type Unit,
   unitsOn,
   type ZoneId,
   zoneOf,
 } from "@/lib/building";
+import { say } from "@/lib/copy/words";
 import type { Edges } from "@/lib/elevation";
 import { duration, ease, query } from "@/lib/motion";
 import { plateOf } from "@/lib/plan/plates";
@@ -58,6 +59,8 @@ function viewOf(zone: ZoneId, unit: Unit | null): View {
 export function Plan({ altimeter, stage, slice, onLeave }: PlanProps) {
   const { level, active } = altimeter;
   const zone = zoneOf(active);
+  const { copy: deck, describe, availability } = useDeckWords();
+  const copy = useCopy("plan");
   const units = unitsOn(active);
   const altitude = useTransform(level, altitudeOf);
   const wide = useMedia(query.deck);
@@ -158,7 +161,7 @@ export function Plan({ altimeter, stage, slice, onLeave }: PlanProps) {
           camera={camera}
           port={port}
           paper={paper}
-          label={`Floorplate, level ${active}. Plus and minus zoom, arrow keys pan.`}
+          label={say(copy.label, { level: active })}
           zone={zone.id}
           units={units}
           lit={lit?.position ?? null}
@@ -177,27 +180,27 @@ export function Plan({ altimeter, stage, slice, onLeave }: PlanProps) {
             onClick={onLeave}
           >
             <ArrowLeft size={16} strokeWidth={1.75} aria-hidden />
-            Elevation
+            {copy.back}
           </button>
 
           <div className="plan-level">
-            <span className="hud-label">Level</span>
+            <span className="hud-label">{deck.level}</span>
             <Reel value={level} digits={2} className="plan-numeral" />
             <span className="sr-only">{active}</span>
-            <p className="plan-zone">{zone.short}</p>
+            <p className="plan-zone">{deck.zones[zone.id].short}</p>
             <p className="plan-facts data">
-              <span className="sr-only">{describeLevel(active)}</span>
+              <span className="sr-only">{describe(active)}</span>
               <span aria-hidden="true">
                 <Reel value={altitude} digits={2} decimals={1} trim /> m
               </span>
-              <span>{availabilityText(active)}</span>
+              <span>{availability(active)}</span>
             </p>
             <FloorSteps active={active} onStep={step} />
           </div>
 
           <p className="plan-note data">
-            Illustrative layout. <br />
-            Dimensions in meters.
+            {copy.note} <br />
+            {copy.units}
           </p>
         </div>
 
@@ -238,7 +241,7 @@ export function Plan({ altimeter, stage, slice, onLeave }: PlanProps) {
                   </h3>
                 }
                 close={
-                  <button type="button" className="icon-button" aria-label="Close dossier" onClick={dismiss}>
+                  <button type="button" className="icon-button" aria-label={copy.close} onClick={dismiss}>
                     <CloseMark />
                   </button>
                 }
@@ -272,7 +275,7 @@ export function Plan({ altimeter, stage, slice, onLeave }: PlanProps) {
                       </Drawer.Title>
                     }
                     close={
-                      <Drawer.Close className="icon-button" aria-label="Close dossier">
+                      <Drawer.Close className="icon-button" aria-label={copy.close}>
                         <CloseMark />
                       </Drawer.Close>
                     }

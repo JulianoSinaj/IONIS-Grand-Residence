@@ -4,9 +4,10 @@ import Image from "next/image";
 import { type MotionValue, useTransform } from "motion/react";
 import * as m from "motion/react-m";
 import { type MouseEvent, type ReactNode, useRef, useState } from "react";
+import { useDeckWords } from "@/components/sections/deck/words";
 import type { Altimeter } from "@/hooks/use-altimeter";
 import { useFloorDrag } from "@/hooks/use-floor-drag";
-import { altitudeOf, zoneOf } from "@/lib/building";
+import { zoneOf } from "@/lib/building";
 import { ELEVATION, extentOf, levelAt, sliceAt } from "@/lib/elevation";
 import { spring } from "@/lib/motion";
 
@@ -60,13 +61,14 @@ export function Tower({ altimeter, children }: TowerProps) {
   const { level, active } = altimeter;
   const { at, back, window } = useRiders(level);
   const extent = extentOf(active);
+  const { copy } = useDeckWords();
 
   return (
     <div className="tower">
       <div className="tower-plane">
         <Image
           src="/images/elevation/facade-night.webp"
-          alt="Elevation of The Ionis Grand at night: a slender white 29-story tower of curved balconies over a double-height glass lobby, under a wave-shaped crown"
+          alt={copy.towerAlt}
           {...RASTER}
           sizes={SIZES}
         />
@@ -152,6 +154,7 @@ function TowerPicker({ altimeter }: { altimeter: Altimeter }) {
 /** The floor you would go to, as a dashed line and its altitude. */
 export function Ghost({ floor }: { floor: number | null }) {
   const [last, setLast] = useState(1);
+  const { copy, altitude } = useDeckWords();
   if (floor !== null && floor !== last) setLast(floor);
 
   return (
@@ -163,8 +166,8 @@ export function Ghost({ floor }: { floor: number | null }) {
     >
       <span className="ghost-line" />
       <span className="ghost-flag data glass backdrop-blur-xl">
-        {`Level ${last} `}
-        <b>{altitudeOf(last).toFixed(1)} m</b>
+        {`${copy.level} ${last} `}
+        <b>{altitude(last)} m</b>
       </span>
     </div>
   );

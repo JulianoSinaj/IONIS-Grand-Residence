@@ -5,10 +5,12 @@ import * as m from "motion/react-m";
 import { type ComponentType, useEffect, useEffectEvent, useRef, useState } from "react";
 import { Elevation } from "@/components/sections/deck/elevation";
 import type { Plan } from "@/components/sections/deck/plan/plan";
+import { useDeckWords } from "@/components/sections/deck/words";
 import { Announcer } from "@/components/ui/announcer";
 import { MaskedHeading } from "@/components/ui/masked-heading";
 import { useAltimeter } from "@/hooks/use-altimeter";
-import { availabilityText, describeLevel, OPENING_LEVEL } from "@/lib/building";
+import { OPENING_LEVEL } from "@/lib/building";
+import { Title } from "@/lib/copy/words";
 import { LEVEL_EVENT } from "@/lib/deck";
 import { type Edges, sliceWithin } from "@/lib/elevation";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
@@ -25,6 +27,7 @@ export function Deck() {
   const stageRef = useRef<HTMLDivElement>(null);
   const towerRef = useRef<HTMLDivElement>(null);
   const altimeter = useAltimeter(OPENING_LEVEL);
+  const { copy, describe, availability } = useDeckWords();
   const { place, ascend, goTo, active } = altimeter;
   /** The floor the first climb ends on, and whether that climb is still to come. */
   const opening = useRef(OPENING_LEVEL);
@@ -133,10 +136,10 @@ export function Deck() {
         </LayoutGroup>
         <div className="deck-head" inert={stage !== "tower"}>
           <MaskedHeading id="deck-title" className="deck-title" start="top 88%">
-            Choose your <em>altitude</em>
+            <Title of={copy.title} />
           </MaskedHeading>
         </div>
-        <Announcer text={`${describeLevel(active)}. ${availabilityText(active)}.`} />
+        <Announcer text={`${describe(active)}. ${availability(active)}.`} />
       </m.div>
     </section>
   );

@@ -1,0 +1,463 @@
+import type { Copy } from "./en";
+
+/** Albanian, the main language. The reader is addressed as "ju". */
+export const sq: Copy = {
+  meta: {
+    title: "The Ionis Grand | Rezidenca luksoze 29-katëshe dhe hotel buzë detit në Vlorë",
+    description:
+      "The Ionis Grand nga XDGA: rezidenca dhe një hotel me pesë yje në 29 kate buzë detit në Vlorë, mes marinës dhe Parkut të Plazhit të Vjetër.",
+    building:
+      "Rezidenca {stories}-katëshe buzë detit dhe hotel me pesë yje mes Vlora Marina dhe Parkut të Plazhit të Vjetër në Vlorë, Shqipëri, përballë Detit Jon. Projektuar nga XDGA, Xaveer De Geyter Architects.",
+    floors: "Numri i kateve",
+    architect: "Arkitekti",
+    share: "The Ionis Grand, kullë 29-katëshe në bregdetin e Vlorës, e ndriçuar natën dhe e përshkuar nga një vijë e hollë e artë",
+    pages: {
+      residences: {
+        title: "Rezidenca në shitje",
+        description:
+          "Shëtisni në të 29 katet e The Ionis Grand në Vlorë, hapni planin e çdo kati dhe kërkoni dosjen e një rezidence ose të një penthouse-i panoramik.",
+      },
+      amenities: {
+        title: "Ambientet dhe shërbimet",
+        description:
+          "Një ditë në The Ionis Grand në Vlorë: parkim i mbuluar, palestër mbi marinë, restorant, lounge në tarracë, spa dhe pishinë infinit përballë detit.",
+      },
+      contact: {
+        title: "Kontakt",
+        description:
+          "Kërkojini ekipit të rezidencave të The Ionis Grand një vizitë private në Vlorë, një telefonatë ose dosjen e një rezidence.",
+      },
+      faq: {
+        title: "Pyetje",
+        description:
+          "Ku ndodhet The Ionis Grand, kush e projektoi, çfarë ka në secilin nga 29 katet, cilat rezidenca ofrohen dhe si të kërkoni një dosje private.",
+      },
+    },
+  },
+
+  shell: {
+    skip: "Kalo te përmbajtja",
+    primary: "Kryesore",
+    toHome: "The Ionis Grand, faqja kryesore",
+    toTop: "The Ionis Grand, kthehu në krye",
+    openMenu: "Hap menynë",
+    closeMenu: "Mbyll menynë",
+    menu: "Menyja",
+    home: "Kreu",
+    residences: "Rezidencat",
+    amenities: "Ambientet",
+    contact: "Kontakt",
+    faq: "Pyetje",
+    call: "Na telefononi",
+    place: "Bregdeti i Vlorës · Deti Jon",
+    language: "Gjuha",
+  },
+
+  hero: {
+    alt: "Tarracat e bardha të The Ionis Grand mbi pishinë, me Vlora Marina dhe Detin Jon në sfond",
+    line: ["Skalitur nga ", "Drita & Deti"],
+  },
+
+  story: {
+    title: ["Çdo kat ", "është një horizont"],
+    alt: "Një familje ecën dorë për dore në shëtitore drejt tri kullave të The Ionis Grand",
+    lead: "Sado lart të qëndroni, deti takon qiellin pikërisht në lartësinë e syve. {floors} kate me tarraca të bardha janë vizatuar rreth asaj vije.",
+    floors: "Njëzet e nëntë",
+    ground:
+      "Në tokë gjithçka nis me një kopsht ujor, një pllakë bronzi dhe një lobi prej arre e mermeri gri. Sipër tij vijnë suitat e një hoteli me pesë yje, pastaj rezidencat private dhe penthouse-t panoramike në dy katet e fundit.",
+    height:
+      "Sa më lart të ngjiteni, aq më larg shtyhet vija. Nga kati {level} horizonti është {near} km larg, ndërsa nga penthouse-t {far} km. Më pranë, Vlora Marina shtrihet në njërën anë të ndërtesës dhe Parku i Plazhit të Vjetër në anën tjetër.",
+  },
+
+  strip: [
+    "29 kate",
+    "Arkitektura nga XDGA",
+    "Vlora Marina",
+    "Hotel me pesë yje",
+    "Bregdet privat",
+    "Parku i Plazhit të Vjetër",
+    "Branded Residences",
+  ],
+
+  teaser: {
+    eyebrow: "Rezidenca në shitje",
+    title: ["Zgjidhni katin, ", "pastaj pamjen."],
+    lead: "Krijuar për këdo dhe për gjithçka që mund t'i kërkoni një shtëpie. Pa kufij hapësire, pa kufij pamjeje. Ajo që kërkonit është këtu.",
+    alt: "Tri kullat e The Ionis Grand mbi një kopsht me pisha, agave dhe lule pranë shëtitores",
+    residences: "Katet e rezidencave",
+    penthouses: "Penthouse panoramike",
+    stories: "Kate mbi marinë",
+    more: "Shihni rezidencat",
+  },
+
+  gallery: {
+    pause: "Ndalo fotografitë",
+    play: "Vazhdo fotografitë",
+    amenities: {
+      eyebrow: "Ambientet",
+      title: ["Gjithçka, ", "nën një çati."],
+      lead: "Notoni, stërvituni, darkoni dhe çlodhuni pa dalë nga ndërtesa. Hapësirat e përbashkëta nisin me një spa nën tokë dhe mbyllen me një lounge në ajër të hapur, në tarracë.",
+      more: "Kaloni një ditë këtu",
+    },
+    interiors: {
+      eyebrow: "Brenda rezidencave",
+      title: ["Dhoma që ", "shohin nga uji."],
+      lead: "Jeta mesdhetare siç është sot: gur i çelët, arrë dhe xham nga dyshemeja në tavan. Çdo dhomë është menduar rreth pamjes, nga drita e parë e deri te dritat e marinës.",
+    },
+  },
+
+  shots: {
+    living: { name: "Dhoma e ndenjes", place: "Mëngjes", note: "Xham nga dyshemeja në tavan, që hapet drejt tarracës dhe detit.", alt: "Dhomë ndenjeje në ngjyrë kremi, me xham nga dyshemeja në tavan që hapet drejt tarracës dhe detit" },
+    "penthouse-evening": { name: "Salloni i mbrëmjes", place: "Muzg", note: "Një mur i gjatë xhami mbi dritat e marinës.", alt: "Dhomë ndenjeje e ndriçuar në muzg, me murin e xhamit mbi jahtet e marinës" },
+    bedroom: { name: "Dhoma e gjumit", place: "Në cep", note: "Xham në dy anë, drejt qytetit dhe bregut.", alt: "Dhomë gjumi me xham në dy anë, me pamje nga qyteti dhe bregu" },
+    bathroom: { name: "Banjo", place: "Nga deti", note: "Një vaskë e lirë, e vendosur përballë detit të hapur.", alt: "Vaskë e lirë para një muri xhami dhe detit të hapur" },
+    wardrobe: { name: "Dhoma e veshjes", place: "Private", note: "Rafte arre pas dyerve të ndriçuara prej xhami.", alt: "Garderobë prej arre me dyer të ndriçuara prej xhami" },
+    spa: { name: "Spa", place: "Kati −4", note: "Pishinë e brendshme dhe dhoma avulli, të veshura me arrë e mermer.", alt: "Spa-ja e veshur me arrë, me pishinën e brendshme dhe dhomat e avullit" },
+    gym: { name: "Palestra", place: "Pamje nga deti", note: "Një sallë stërvitjeje pas një muri xhami mbi marinë.", alt: "Pista vrapimi përballë një muri xhami mbi ujë" },
+    "pool-sunset": { name: "Pishina infinit", place: "Perëndim", note: "Kabana me perde përgjatë ujit, përballë detit.", alt: "Pishina infinit në perëndim, me kabanat e ndriçuara dhe detin të praruar" },
+    restaurant: { name: "Restoranti", place: "Mbi marinë", note: "Tavolina pranë dritares mbi jahtet, me një bar në fund.", alt: "Salla e restorantit me tavolina përgjatë dritareve të larta mbi det" },
+    "roof-lounge": { name: "Lounge në tarracë", place: "Në ajër të hapur", note: "Divane dhe tarraca me gjelbërim mbi qytet.", alt: "Divane dhe tavolina në një tarracë me gjelbërim mbi qytet" },
+  },
+
+  towers: {
+    title: ["Tri kulla ", "nga Xaveer De Geyter Architects"],
+    alt: "The Ionis Grand mbi plazh në muzg, me dritat që pasqyrohen në gji",
+  },
+
+  world: {
+    eyebrow: "Ditë & natë · Vlora Marina",
+    title: ["I njëjti breg, ", "dymbëdhjetë orë më pas."],
+    copy: "Ditën, deti ju thërret jashtë. Natën, dritat ju thërrasin në shtëpi.",
+    views: "Dy pamje të bregut",
+    city: "Vlorë",
+    switch: "Drita e mesnatës",
+    day: "Ditë",
+    night: "Natë",
+    pool: {
+      name: "Pishina & marina",
+      place: "Tarraca në katin 02",
+      day: "Pishina infinit e The Ionis Grand në dritën e ditës: një notar te buza e xhamit, një kabanë me perde dhe Deti Jon i hapur",
+      night: "E njëjta tarracë pas errësimit: të ftuar në një kabanë të ndriçuar pranë pishinës që shndrit, me jahtet pas",
+    },
+    promenade: {
+      name: "Shëtitorja",
+      place: "Bregdeti i Vlorës",
+      day: "Shëtitorja e bregdetit të Vlorës në mesditë, që gjarpëron mes pishave dhe një plazhi të çelët",
+      night: "Shëtitorja e bregdetit të Vlorës natën nën hënën e re, me rrugën e ndriçuar nga llambat",
+    },
+  },
+
+  faqTeaser: {
+    eyebrow: "Pyetje",
+    title: ["Keni më shumë pyetje ", "për The Ionis Grand?"],
+    copy: "Për çdo pyetje që mund të keni, ne e kemi tashmë përgjigjen. Gjeni tuajën.",
+    more: "Lexoni përgjigjet",
+  },
+
+  residences: {
+    eyebrow: "Rezidenca në shitje",
+    title: ["29 kate. ", "Zgjidhni tuajin."],
+    alt: "Fasada e bardhë e The Ionis Grand ditën, kat mbi kat me dhoma të mobiluara pas dritareve të larta dhe perdeve prej liri",
+    homes: ["Shtëpinë që doni, ", "ne e kemi."],
+    note: "Sipërfaqe ilustruese, pa përfshirë tarracën.",
+    oneBedroom: "Një dhomë gjumi dhe studio",
+    threeBedrooms: "Tri dhoma gjumi, në cep",
+    fourBedrooms: "Penthouse me katër dhoma gjumi",
+    levels: "Katet {from}–{to}",
+    roof: ["Lounge në tarracë ", "lart mbi gji"],
+    roofAlt: "Tarracë me diell, divane dhe tavolina mermeri, me detin, bregun e Vlorës dhe malet në sfond",
+  },
+
+  inclusions: {
+    title: ["Çfarë përfshin ", "çdo rezidencë."],
+    foot: "Dosja e çdo rezidence përmban të plota materialet, sipërfaqet dhe parkimin.",
+    items: {
+      view: "Pamje nga deti që në dhomën e ndenjes, mbi marinë.",
+      terrace: "Një tarracë e gjerë ngjitur me dhomën e ndenjes.",
+      standard: "Standarde të larta, në gur të çelët, arrë dhe xham.",
+      plan: "Dhoma të menduara mirë, me dhomat e gjumit të veçuara.",
+      parking: "Parkim i mbuluar në tri kate nën kullë.",
+      security: "Siguri që kujdeset për ndërtesën ditë e natë.",
+      lift: "Ashensorë nga parkimi drejt e në katin tuaj.",
+      pool: "Pishinë infinit mbi det, spa dhe palestër.",
+      table: "Restorant mbi marinë dhe lounge në tarracë.",
+      marina: "Vlora Marina dhe shëtitorja, ngjitur me kullën.",
+    },
+  },
+
+  deck: {
+    title: ["Zgjidhni ", "lartësinë tuaj"],
+    hint: "Rrëshqitni shenjën e artë ose klikoni çdo kat të kullës. Mund të nisni edhe nga një pjesë e ndërtesës:",
+    enter: "Hyni në plan",
+    towerAlt:
+      "Fasada e The Ionis Grand natën: një kullë e hollë dhe e bardhë 29-katëshe me ballkone të lakuara, mbi një lobi xhami me lartësi të dyfishtë, nën një kurorë në formë vale",
+    level: "Kati",
+    chosen: "Kati i zgjedhur",
+    height: "Lartësia",
+    view: "Pamja",
+    viewOf: "Marina dhe Deti Jon",
+    homes: "Banesa",
+    fl: "K",
+    spoken: "Kati {level}, {altitude} metra, {zone}",
+    publicLevel: "Kat publik",
+    noHomes: "Asnjë, kat publik",
+    available: { none: "Asnjë e lirë", one: "{count} e lirë", many: "{count} të lira" },
+    availableOf: { none: "Asnjë e lirë nga {total}", one: "{count} e lirë nga {total}", many: "{count} të lira nga {total}" },
+    status: { available: "E lirë", reserved: "E rezervuar", sold: "E shitur" },
+    zonesLabel: "Pjesët e ndërtesës",
+    zones: {
+      podium: { pill: "Podiumi", about: "Lobi dhe hapësira publike", name: "Lobi i madh dhe podiumi", short: "Lobi dhe podiumi" },
+      hotel: { pill: "Hoteli", about: "Suita me pesë yje, në cep dhe me tarracë", name: "Suitat e The Ionis Hotel", short: "Suitat e hotelit" },
+      residences: { pill: "Rezidencat", about: "Një dhe tri dhoma gjumi", name: "Rezidencat private, Branded Residences", short: "Rezidencat" },
+      penthouse: { pill: "Penthouse", about: "Katër dhoma gjumi, dy për kat", name: "Koleksioni i penthouse-ve panoramike", short: "Penthouse panoramike" },
+    },
+    typology: {
+      cornerSuite: "Suitë në cep",
+      terraceSuite: "Suitë me tarracë",
+      threeBedroom: "Rezidencë në cep me tri dhoma gjumi",
+      oneBedroom: "Rezidencë me një dhomë gjumi dhe studio",
+      penthouse: "Penthouse panoramik me katër dhoma gjumi",
+    },
+    compass: "V VVL VL LVL L LJL JL JJL J JJP JP PJP P PVP VP VVP",
+  },
+
+  plan: {
+    label: "Plani i katit {level}. Plus dhe minus për zmadhim, shigjetat për lëvizje.",
+    back: "Fasada",
+    note: "Plan ilustrues.",
+    units: "Përmasat në metra.",
+    zoom: "Zmadhimi",
+    zoomIn: "Zmadho",
+    zoomOut: "Zvogëlo",
+    reset: "Rikthe pamjen",
+    change: "Ndrysho katin",
+    stepNoun: "Kati ",
+    up: "sipër",
+    down: "poshtë",
+    none: "Nuk ka rezidenca në këtë kat",
+    onFloor: "Rezidencat në këtë kat",
+    sea: "Deti Jon",
+    close: "Mbyll dosjen",
+    floor: "Kati",
+    floorValue: "Kati {level}, {zone}",
+    altitude: "Lartësia",
+    openView: "{spread}° pamje e hapur mbi marinë dhe Detin Jon",
+    layout: "Plan ilustrues",
+    interior: "Brenda",
+    terrace: "Tarraca",
+    request: "Kërkoni dosjen private",
+    noOther: "Ky plan nuk është i lirë në asnjë kat tjetër.",
+    see: "Shihni {code}, e lirë",
+    rooms: {
+      living: "Ndenja",
+      master: "Kryesore",
+      bedroom: "Gjumi",
+      kitchen: "Kuzhina",
+      foyer: "Hyrja",
+      bath: "Banjo",
+      study: "Studio",
+      liftHall: "Ashensorët",
+      salon: "Salloni",
+      room: "Dhomë",
+      greatRoom: "Salla e madhe",
+      gallery: "Galeria",
+      lobby: "Lobi i madh",
+      concierge: "Recepsioni",
+      lounge: "Lounge",
+      bar: "Bari",
+    },
+  },
+
+  amenities: {
+    eyebrow: "Ambientet dhe shërbimet",
+    title: ["Një ditë në ", "The Ionis Grand"],
+    alt: "Pishina infinit në perëndim, me kabanat e ndriçuara dhe detin të praruar",
+    end: ["Dita mbyllet këtu ", "mes barit dhe pishinës"],
+    endAlt: "Pishina natën: bari, tavolinat, kabanat e ndriçuara përgjatë ujit dhe jahtet e marinës pas",
+  },
+
+  day: {
+    arrival: {
+      label: "Mbërritja",
+      title: ["Hyni me makinë, ", "ngjituni lart."],
+      text: [
+        "Tri kate të mbuluara shtrihen nën kullë, {levels}. Ashensorët hapen pikërisht aty dhe ndalojnë në katin tuaj.",
+        "Pastaj hapet lobi, plot arrë dhe dritë të ngrohtë, dhe lodhja e ditës ju bie nga supet. Dikush ruan ndërtesën gjatë gjithë natës dhe shërbimi i pastrimit jua mban shtëpinë ashtu siç doni ta gjeni.",
+      ],
+      far: "Një makinë e zezë në dyshemenë e lëmuar të parkimit të mbuluar, nën një vijë të gjatë drite",
+      near: "Një banor pret para tre ashensorëve prej çeliku, mes arrës dhe mermerit gri",
+    },
+    morning: {
+      label: "Mëngjesi",
+      title: ["Vraponi pranë ", "ujit."],
+      text: [
+        "Vraponi drejt horizontit, me vetëm një xham mes jush dhe detit. Dhe kur jahtet poshtë t'ju thërrasin, përgjigjuni: pjesa tjetër e mëngjesit i përket ujit.",
+      ],
+      far: "Një grua në pistën e vrapimit para një muri xhami mbi det",
+      near: "Bregu dhe kullat, të para nga kuverta e hapur e një jahti",
+    },
+    noon: {
+      label: "Mesdita",
+      title: ["Dreka, ", "pastaj tarraca."],
+      text: [
+        "Një tavolinë pranë xhamit, jahtet poshtë dhe asnjë vend tjetër ku duhet të jeni.",
+        "Pastaj pasditen lëreni në duart e lounge-it në tarracë. Humbisni në një divan mes gjelbërimit, me qytetin në njërin sup e gjirin në tjetrin, dhe harroni orën.",
+      ],
+      far: "Salla e restorantit, me tavolinat e shtruara përgjatë dritareve të larta mbi det",
+      near: "Divane dhe tavolina mermeri në një tarracë me gjelbërim mbi qytet",
+    },
+    afternoon: {
+      label: "Pasditja",
+      title: ["Katër kate poshtë, ", "ujë i qetë."],
+      text: [
+        "Këtu poshtë bota hesht. Avull i ngrohtë, një pishinë pa asnjë valëzim, një masazh që gjen çdo orë që keni mbajtur mbi supe. Ngjiteni lart më të lehtë se sa zbritët.",
+      ],
+      far: "Një e ftuar me peshqir të bardhë pushon pranë pishinës së brendshme të spa-së",
+      near: "",
+    },
+    evening: {
+      label: "Mbrëmja",
+      title: ["Pishina ", "pas errësimit."],
+      text: [
+        "Dielli ikën dhe uji nis të shndrisë. Perdet bien, gotat takohen dhe dritat e marinës ndizen një nga një, sikur t'ju kishin pritur ju.",
+        "Në bar, nën qiellin e hapur, i gjithë qyteti është dritë. Qëndroni edhe për një gotë.",
+      ],
+      far: "Shampanjë në akull pranë një llambe të vogël, në një kabanë me perde buzë pishinës",
+      near: "Dy të ftuar me veshje mbrëmjeje, me këmbët në ujin e ndriçuar të pishinës",
+    },
+    levels: "−1 deri −3",
+  },
+
+  directory: {
+    title: ["Gjithçka këtu, ", "dhe ku ndodhet."],
+    items: {
+      pool: { name: "Pishina infinit", place: "Përballë detit", about: "Kabana përgjatë ujit" },
+      bar: { name: "Bari", place: "Në ajër të hapur", about: "Pije mbrëmjeje mbi qytet" },
+      roof: { name: "Lounge në tarracë", place: "Në ajër të hapur", about: "Divane mes gjelbërimit" },
+      restaurant: { name: "Restoranti", place: "Mbi marinë", about: "Tavolina pranë dritares mbi jahtet" },
+      fitness: { name: "Palestra", place: "Mbi marinë", about: "Pajisje përgjatë një muri xhami" },
+      yachting: { name: "Jahte", place: "Vlora Marina", about: "Në det, nga ngjitur me kullën" },
+      hotel: { name: "The Ionis Hotel", place: "Katet 3 deri 8", about: "Suita me pesë yje, në cep dhe me tarracë" },
+      lobby: { name: "Lobi", place: "Kati përdhe", about: "Recepsion në arrë dhe mermer" },
+      parking: { name: "Parkim i mbuluar", place: "Katet −1 deri −3", about: "Ashensorë nga makina në katin tuaj" },
+      spa: { name: "Spa", place: "Kati −4", about: "Pishinë, dhoma avulli, masazhe" },
+      housekeeping: { name: "Shërbim pastrimi", place: "Në shtëpinë tuaj", about: "Pastrim dhe mirëmbajtje" },
+      security: { name: "Siguri", place: "E gjithë ndërtesa", about: "Në shërbim ditë e natë" },
+    },
+    foot: "Shiheni nga afër. Vizitat bëhen me takim, në zyrën e shitjeve në bregdetin e Vlorës.",
+    more: "Caktoni një vizitë",
+  },
+
+  contact: {
+    eyebrow: "Kontakt · Bregdeti i Vlorës",
+    title: ["Kërkoni një ", "vizitë private"],
+    alt: "Lobi i The Ionis Grand: të ftuar që kalojnë në sallën prej mermeri dhe një i ftuar te recepsioni, nën emrin e shtëpisë në murin prej arre",
+    formTitle: ["Na tregoni ", "çfarë kërkoni."],
+    formLead: "Një kat, një pamje, një madhësi ose datat kur mund të vini. Të gjitha fushat janë të detyrueshme, përveç mesazhit.",
+    formAlt: "Një i ftuar mbërrin te hyrja e The Ionis Grand, me emrin mbi dyert e xhamit",
+    meet: ["Takohemi në Vlorë ", "vizita me takim, pranë marinës"],
+    meetAlt:
+      "Dy të ftuar në një bar mermeri në mbrëmje me një mikpritës të The Ionis Grand, me gjirin dhe dritat e qytetit pas tyre",
+    infoTitle: ["Pamja juaj nis ", "me një përshëndetje."],
+    infoLead: "Telefononi, shkruani ose ejani. Prej aty, ekipi i rezidencave vazhdon bashkë me ju.",
+    gallery: "Zyra e shitjeve",
+    address: "Bregdeti i Vlorës, pranë Vlora Marina, Shqipëri",
+    time: "Ora në Vlorë",
+    localTime: "Ora lokale në Vlorë",
+    email: "Email",
+    phone: "Telefon",
+    reel: "Shihni videon",
+    soon: "Së shpejti",
+  },
+
+  whatsapp:
+    "Përshëndetje, asistenca e Ionis Grand! Jam i interesuar për rezidencat dhe do të doja më shumë informacion.",
+
+  form: {
+    name: "Emri",
+    surname: "Mbiemri",
+    email: "Adresa e emailit",
+    phone: "Telefoni",
+    prefix: "Prefiksi i telefonit",
+    country: "Shteti ku jetoni",
+    interest: "Jam i interesuar për",
+    message: "Mesazhi",
+    optional: "opsional",
+    send: "Dërgoni kërkesën",
+    sending: "Po dërgohet…",
+    dossier: "Do të doja dosjen e rezidencës {code}.",
+    thanks: "Faleminderit.",
+    sent: "Kërkesa juaj mbërriti te ekipi i rezidencave. Do t'ju përgjigjen në {email}.",
+    searchCountry: "Kërkoni shtetin",
+    searchPrefix: "Kërkoni shtetin ose prefiksin",
+    noCountry: "Nuk u gjet asnjë shtet.",
+    interests: {
+      Residence: "Rezidencë",
+      "Hotel suite": "Suitë hoteli",
+      Investment: "Investim",
+      "Something else": "Diçka tjetër",
+    },
+    problems: {
+      name: "Shkruani emrin, që ekipi të dijë kë të kërkojë.",
+      surname: "Shkruani edhe mbiemrin.",
+      email: "Shkruani një adresë emaili, si emri@example.com.",
+      prefix: "Zgjidhni prefiksin e numrit tuaj.",
+      phone: "Shkruani numrin e telefonit, vetëm shifra pas prefiksit.",
+      country: "Zgjidhni shtetin ku jetoni.",
+      interest: "Zgjidhni për çfarë jeni të interesuar.",
+      closed: "Kërkesat nuk janë hapur ende në këtë faqe, ndaj nuk u dërgua asgjë.",
+      failed: "Kërkesa nuk u dërgua. Kontrolloni lidhjen dhe provojeni përsëri.",
+    },
+  },
+
+  faq: {
+    eyebrow: "Pyetje",
+    title: ["Para se ", "të pyesni"],
+    alt: "The Ionis Grand në bregdetin e Vlorës në muzg, me diellin e fundit në dritare dhe arin mbi ujë",
+    photo: "The Ionis Grand parë nga poshtë mes pishave të bregdetit, në një qiell të kthjellët",
+    topicsLabel: "Temat",
+    level: "Kati {from}",
+    levels: "Katet {from}–{to}",
+    parkingLevels: "−1 deri −3",
+    parking: "Parkim",
+    spa: "Spa",
+    unanswered: "Nuk e gjetët përgjigjen?",
+    write: "Shkruajini ekipit të rezidencave",
+    topics: [
+      {
+        id: "building",
+        label: "Ndërtesa",
+        entries: [
+          { q: "Ku ndodhet kulla?", a: "Në bregdetin e Vlorës, mes Vlora Marina dhe Parkut të Plazhit të Vjetër, me Detin Jon përballë dhe gjirin që hapet nga jugperëndimi." },
+          { q: "Kush e projektoi ndërtesën?", a: "XDGA, Xaveer De Geyter Architects, një studio belge. Projekti i tyre bashkon rezidencat private, një hotel me pesë yje dhe hapësirat e përbashkëta në tri kulla të lidhura, buzë detit." },
+          { q: "Çfarë ka në secilin kat?", a: "{zones}" },
+          { q: "Sa larg shoh nga kati im?", a: "Horizonti lëviz bashkë me ju. Nga kati {level}, në {altitude}, vija e detit është {near} larg. Nga penthouse-t në katin {top}, është {far}." },
+          { q: "Çfarë ndajnë banorët?", a: "Një tarracë me pishinë infinit dhe kabana mbi det, një lounge në tarracë, një restorant mbi marinë, një palestër përballë ujit dhe një spa me pishinë të brendshme në katin −4." },
+          { q: "A ka parkim?", a: "Po. Tri kate nën tokë, −1 deri −3, të lidhura drejtpërdrejt me ashensorët." },
+        ],
+      },
+      {
+        id: "residences",
+        label: "Rezidencat",
+        entries: [
+          { q: "Cilat rezidenca ofrohen?", a: "Suita hoteli në katet e poshtme, sipër tyre rezidenca me një dhomë gjumi dhe studio e rezidenca në cep me tri dhoma gjumi, dhe penthouse panoramike me katër dhoma gjumi në dy katet e fundit." },
+          { q: "Cili është ndryshimi mes një suite hoteli dhe një rezidence?", a: "Suitat e hotelit ndodhen në katet 3 deri 8 dhe i përkasin The Ionis Hotel, një hoteli me pesë yje. Rezidencat, nga kati 9 e lart, janë shtëpi private, me penthouse-t në majë." },
+          { q: "A dorëzohen rezidencat të përfunduara?", a: "Ambientet e brendshme në këtë faqe janë pamje të krijuara nga studioja për përfundimin e synuar. Specifikimet dhe çfarë përfshihet renditen në dosjen e çdo rezidence." },
+          { q: "A mund ta shoh një rezidencë nga afër?", a: "Po, me takim. Kërkoni një vizitë private dhe ekipi i rezidencave do të caktojë një orar në zyrën e shitjeve në bregdetin e Vlorës." },
+          { q: "A janë përfundimtare planet dhe disponueshmëria?", a: "Jo. Planet dhe shenjat e disponueshmërisë te kulla janë ilustruese, që të shihni si është organizuar ndërtesa. Dosja përmban planet dhe sipërfaqet përfundimtare, dhe ekipi i rezidencave ju konfirmon çfarë është e lirë kur të shkruani." },
+        ],
+      },
+      {
+        id: "buying",
+        label: "Blerja",
+        entries: [
+          { q: "Ku i gjej çmimet dhe planet e pagesës?", a: "Nuk publikohen. Dërgohen privatisht, bashkë me dosjen e rezidencës për të cilën pyesni." },
+          { q: "A mund të blej nga jashtë vendit?", a: "Po. Blerësit nga jashtë janë të mirëpritur dhe ekipi i rezidencave shpjegon çdo hap dhe dokumentet e nevojshme, me shkrim, në telefon ose në WhatsApp, si të preferoni." },
+          { q: "Kur përfundon ndërtesa?", a: "Afatet dërgohen me dosjen, dhe ekipi i rezidencave ju mban të informuar në çdo fazë." },
+          { q: "Si e rezervoj një rezidencë?", a: "Shkruajini ekipit të rezidencave për rezidencën që doni. Ata konfirmojnë nëse është e lirë dhe shpjegojnë si bëhet rezervimi." },
+          { q: "Si e kërkoj një dosje?", a: "Zgjidhni një rezidencë te kulla dhe kërkoni dosjen e saj, ose shkruajini ekipit nga faqja e kontaktit. Asgjë nuk konfirmohet në ekran derisa mesazhi juaj të ketë mbërritur vërtet te ekipi." },
+        ],
+      },
+    ],
+  },
+};

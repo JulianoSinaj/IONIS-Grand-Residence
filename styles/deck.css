@@ -323,6 +323,9 @@
   font-family: var(--face-data);
 }
 .reel-point::before {
+  content: ",";
+}
+:lang(en) .reel-point::before {
   content: ".";
 }
 
@@ -525,14 +528,20 @@
   margin-inline: 0.5rem;
   color: var(--champagne-300);
 }
-.hud-bar-count {
+.hud-bar-count:lang(en) {
   text-transform: capitalize;
 }
 .bar-marks {
   display: flex;
   gap: 0.3125rem;
 }
-/* Narrow phones and large type: the count already says what the marks show. */
+/* Narrow phones and large type: the count already says what the marks show.
+   In the languages with longer words it takes the whole bar sooner. */
+@container (max-width: 22rem) {
+  .bar-marks:is(:lang(it), :lang(fr), :lang(es)) {
+    display: none;
+  }
+}
 @container (max-width: 18rem) {
   .bar-marks {
     display: none;

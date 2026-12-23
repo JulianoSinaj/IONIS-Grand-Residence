@@ -5,10 +5,11 @@ import { ChevronsUpDown } from "lucide-react";
 import * as m from "motion/react-m";
 import { type PointerEvent, useState } from "react";
 import { Ghost } from "@/components/sections/deck/tower";
+import { useDeckWords } from "@/components/sections/deck/words";
 import { Reel } from "@/components/ui/reel";
 import { type Altimeter, levelForKey } from "@/hooks/use-altimeter";
 import { useFloorDrag } from "@/hooks/use-floor-drag";
-import { describeLevel, LEVELS } from "@/lib/building";
+import { LEVELS } from "@/lib/building";
 import { ALL_LEVELS, levelAt, levelUnder, sliceAt } from "@/lib/elevation";
 import { duration, ease } from "@/lib/motion";
 
@@ -22,6 +23,7 @@ const HALF = 0.5;
  */
 export function Rail({ altimeter }: { altimeter: Altimeter }) {
   const { level, active } = altimeter;
+  const { copy, describe } = useDeckWords();
   const [hover, setHover] = useState<number | null>(null);
   const { held, grab } = useFloorDrag(altimeter);
   const pointer = useMotionValue(0);
@@ -39,12 +41,12 @@ export function Rail({ altimeter }: { altimeter: Altimeter }) {
       className="rail"
       role="slider"
       tabIndex={0}
-      aria-label="Level"
+      aria-label={copy.level}
       aria-orientation="vertical"
       aria-valuemin={1}
       aria-valuemax={LEVELS}
       aria-valuenow={active}
-      aria-valuetext={describeLevel(active)}
+      aria-valuetext={describe(active)}
       data-cursor="level"
       data-held={held}
       onKeyDown={(event) => {

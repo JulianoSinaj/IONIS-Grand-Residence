@@ -2,9 +2,10 @@
 
 import type { MotionValue } from "motion/react";
 import * as m from "motion/react-m";
+import { useCopy } from "@/components/copy/copy-provider";
 import { Reel } from "@/components/ui/reel";
 import { StatusMark } from "@/components/ui/status-mark";
-import { type Position, STATUS_LABEL, type Unit } from "@/lib/building";
+import { type Position, type Unit } from "@/lib/building";
 import { spring } from "@/lib/motion";
 
 type UnitPillsProps = {
@@ -18,11 +19,13 @@ type UnitPillsProps = {
 
 /** The residences on this floor. Hover or focus lights one on the plan; press opens it. */
 export function UnitPills({ level, units, lit, picked, onPoint, onPick }: UnitPillsProps) {
+  const copy = useCopy("plan");
+  const { status, typology } = useCopy("deck");
   if (units.length === 0) {
-    return <p className="unit-none glass backdrop-blur-xl">No residences on this floor</p>;
+    return <p className="unit-none glass backdrop-blur-xl">{copy.none}</p>;
   }
   return (
-    <div className="units glass backdrop-blur-xl" role="group" aria-label="Residences on this floor">
+    <div className="units glass backdrop-blur-xl" role="group" aria-label={copy.onFloor}>
       {units.map((unit) => (
         <button
           key={unit.position}
@@ -31,7 +34,7 @@ export function UnitPills({ level, units, lit, picked, onPoint, onPick }: UnitPi
           data-unit={unit.position}
           data-lit={lit === unit.position}
           aria-pressed={picked === unit.position}
-          aria-label={`${unit.code}, ${STATUS_LABEL[unit.status]}, ${unit.typology}`}
+          aria-label={`${unit.code}, ${status[unit.status]}, ${typology[unit.typology]}`}
           onPointerEnter={(event) => {
             if (event.pointerType === "mouse") onPoint(unit.position);
           }}
@@ -51,7 +54,7 @@ export function UnitPills({ level, units, lit, picked, onPoint, onPick }: UnitPi
             {unit.position}
           </span>
           <span key={`${unit.code}-state`} className="unit-state">
-            {STATUS_LABEL[unit.status]}
+            {status[unit.status]}
           </span>
         </button>
       ))}

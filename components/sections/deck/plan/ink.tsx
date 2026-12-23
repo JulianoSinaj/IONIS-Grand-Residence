@@ -2,6 +2,7 @@
 
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
+import { useCopy } from "@/components/copy/copy-provider";
 import { type View, ViewCone } from "@/components/sections/deck/plan/view-cone";
 import type { Position, Unit, ZoneId } from "@/lib/building";
 import { duration, ease } from "@/lib/motion";
@@ -21,6 +22,7 @@ type InkProps = {
 
 /** The drawing itself, back to front: sea, light, grid, slab, rooms, walls. */
 export function Ink({ zone, units, lit, view, reach, onPoint, onPick }: InkProps) {
+  const { sea } = useCopy("plan");
   return (
     <svg className="ink" viewBox={VIEW_BOX} aria-hidden="true" focusable="false">
       <defs>
@@ -66,7 +68,7 @@ export function Ink({ zone, units, lit, view, reach, onPoint, onPick }: InkProps
       </g>
       <text className="ink-sea">
         <textPath href="#sea-name" startOffset="50%" textAnchor="middle">
-          Ionian Sea
+          {sea}
         </textPath>
       </text>
 
@@ -120,6 +122,7 @@ function Axes() {
 type PlateProps = Omit<InkProps, "view" | "reach">;
 
 function Plate({ zone, units, lit, onPoint, onPick }: PlateProps) {
+  const { rooms } = useCopy("plan");
   const plate = plateOf(zone);
   const plans = plate.units.flatMap((plan) => {
     const unit = units.find(({ position }) => position === plan.position);
@@ -170,7 +173,7 @@ function Plate({ zone, units, lit, onPoint, onPick }: PlateProps) {
       <g className="ink-rooms">
         {plate.rooms.map(({ name, at: [x, y] }) => (
           <text key={`${x}-${y}`} x={x} y={y} textAnchor="middle" dominantBaseline="middle">
-            {name}
+            {rooms[name]}
           </text>
         ))}
       </g>

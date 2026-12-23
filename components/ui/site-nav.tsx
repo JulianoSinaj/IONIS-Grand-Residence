@@ -1,11 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef } from "react";
+import { useCopy } from "@/components/copy/copy-provider";
+import { LanguageMenu } from "@/components/ui/language-menu";
+import { LocalLink } from "@/components/ui/local-link";
 import { Monogram } from "@/components/ui/monogram";
 import { SiteIndex, SiteLinks } from "@/components/ui/site-index";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { type Lang, pathWithoutLang } from "@/lib/languages";
 
 /** Fired by a chapter that changes its own tone while it is on screen. */
 export const TONE_EVENT = "ionis:tone";
@@ -15,9 +18,10 @@ export const TONE_EVENT = "ionis:tone";
  * from whichever chapter sits behind them, and the bar steps aside while you
  * read on, or while a full-screen instrument (`data-nav="away"`) is in use.
  */
-export function SiteNav() {
+export function SiteNav({ langs }: { langs: readonly Lang[] }) {
   const ref = useRef<HTMLElement>(null);
-  const pathname = usePathname();
+  const pathname = pathWithoutLang(usePathname());
+  const copy = useCopy("shell");
   const home = pathname === "/";
 
   useGSAP(
@@ -101,19 +105,20 @@ export function SiteNav() {
 
   return (
     <header ref={ref} className="site-nav" data-tone="dark" data-hidden="false" data-scrolled="false">
-      <nav className="site-bar" aria-label="Primary">
-        <Link
+      <nav className="site-bar" aria-label={copy.primary}>
+        <LocalLink
           href={home ? "#top" : "/"}
           className="site-mark"
-          aria-label={home ? "The Ionis Grand, back to top" : "The Ionis Grand, home"}
+          aria-label={home ? copy.toTop : copy.toHome}
         >
           <Monogram weight={5} className="shrink-0" />
           <span className="wordmark" translate="no">The Ionis Grand</span>
-        </Link>
+        </LocalLink>
 
         <div className="site-actions">
           <SiteLinks />
-          <SiteIndex />
+          <LanguageMenu langs={langs} />
+          <SiteIndex langs={langs} />
         </div>
       </nav>
 

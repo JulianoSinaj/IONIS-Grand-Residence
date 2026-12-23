@@ -6,14 +6,17 @@
  * painted by CSS.
  */
 import { useRef } from "react";
+import { useCopy } from "@/components/copy/copy-provider";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { query } from "@/lib/motion";
 
-const FACTS = ["29 Stories", "Vlora Marina", "Private Waterfront", "Branded Residences"];
+/** Seconds each fact takes to pass, so a longer list never runs faster. */
+const PACE = 2.25;
 const COPIES = [0, 1, 2, 3];
 
 export function Strip() {
   const ref = useRef<HTMLDivElement>(null);
+  const facts = useCopy("strip");
 
   useGSAP(
     () => {
@@ -24,7 +27,7 @@ export function Strip() {
         gsap.fromTo(
           ".strip-track",
           { xPercent: 0 },
-          { xPercent: -25, ease: "none", duration: 9, repeat: -1 },
+          { xPercent: -25, ease: "none", duration: facts.length * PACE, repeat: -1 },
         );
       });
     },
@@ -36,7 +39,7 @@ export function Strip() {
       <div className="strip-track">
         {COPIES.map((copy) => (
           <ul key={copy} className="strip-run" aria-hidden={copy > 0 || undefined}>
-            {FACTS.map((fact) =>
+            {facts.map((fact) =>
               copy === 0 ? <li key={fact}>{fact}</li> : <li key={fact} data-repeat={fact} />,
             )}
           </ul>

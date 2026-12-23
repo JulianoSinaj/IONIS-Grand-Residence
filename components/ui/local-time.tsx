@@ -14,7 +14,7 @@ function everyFewSeconds(notify: () => void) {
 }
 
 /** The time at the building. Empty on the server, where there is no "now". */
-export function LocalTime({ className }: { className?: string }) {
+export function LocalTime({ className, label }: { className?: string; label: string }) {
   const time = useSyncExternalStore(
     everyFewSeconds,
     () => clock.format(new Date()),
@@ -24,7 +24,7 @@ export function LocalTime({ className }: { className?: string }) {
     <span className={className}>
       {time ? (
         <>
-          <span className="sr-only">Local time in Vlora </span>
+          <span className="sr-only">{label} </span>
           <time>{time}</time>
         </>
       ) : null}

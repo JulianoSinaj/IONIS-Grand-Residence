@@ -1,6 +1,6 @@
-import { INTERESTS, PREFERENCES } from "@/lib/contact";
-
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+import { EMAIL, INTERESTS, PHONE } from "@/lib/contact";
+import { findCountry } from "@/lib/countries";
+import { isLang, LANGUAGES } from "@/lib/languages";
 
 const refuse = (status: number, reason: string) => Response.json({ reason }, { status });
 
@@ -25,19 +25,23 @@ export async function POST(request: Request) {
   }
   if (body.website) return refuse(400, "automated");
 
-  const name = text(body.name, 120);
+  const name = text(body.name, 60);
+  const surname = text(body.surname, 60);
   const email = text(body.email, 254);
-  const phone = text(body.phone, 40);
-  const country = text(body.country, 80);
+  const prefix = findCountry(text(body.prefix, 2));
+  const phone = text(body.phone, 20);
+  const country = findCountry(text(body.country, 2));
   const message = text(body.message, 2000);
   const interest = text(body.interest, 40);
-  const prefer = text(body.prefer, 40);
+  const language = text(body.language, 2);
 
   if (!name) return refuse(422, "name");
+  if (!surname) return refuse(422, "surname");
   if (!EMAIL.test(email)) return refuse(422, "email");
-  if (interest && !(INTERESTS as readonly string[]).includes(interest)) return refuse(400, "interest");
-  if (prefer && !(PREFERENCES as readonly string[]).includes(prefer)) return refuse(400, "prefer");
-  if (prefer && prefer !== "Email" && !phone) return refuse(422, "phone");
+  if (!prefix) return refuse(422, "prefix");
+  if (!PHONE.test(phone)) return refuse(422, "phone");
+  if (!country) return refuse(422, "country");
+  if (!(INTERESTS as readonly string[]).includes(interest)) return refuse(422, "interest");
 
   const webhook = process.env.REQUEST_WEBHOOK_URL;
   if (!webhook) return refuse(503, "closed");
@@ -49,12 +53,14 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         subject: "contact",
         name,
+        surname,
         email,
-        phone,
-        country,
+        phone: `${prefix.dial} ${phone}`,
+        country: country.label,
         interest,
-        prefer,
         message,
+        // The language the visitor was reading, so the team can answer in it.
+        language: isLang(language) ? LANGUAGES[language].name : "",
         receivedAt: new Date().toISOString(),
       }),
       signal: AbortSignal.timeout(8000),

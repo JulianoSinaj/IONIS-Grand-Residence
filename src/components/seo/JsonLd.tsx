@@ -1,4 +1,8 @@
 import { STORIES } from "@/lib/building";
+import { COPY, currentLang } from "@/lib/copy";
+import { say } from "@/lib/copy/words";
+import { type Lang, pathIn } from "@/lib/languages";
+import { shareImage } from "@/src/lib/metadata";
 import { absoluteUrl, siteConfig, whatsappUrl } from "@/src/lib/site-config";
 
 type Json = string | number | boolean | undefined | Json[] | { [key: string]: Json };
@@ -18,13 +22,17 @@ function prune(value: Json): Json {
   return value === "" ? undefined : value;
 }
 
-function graph(): Json {
-  const { brandName, alternateNames, description, language, location, email, phone } = siteConfig;
-  const home = absoluteUrl("/");
+function graph(lang: Lang): Json {
+  const { meta } = COPY[lang];
+  const { description } = meta;
+  const { brandName, alternateNames, location, email, phone } = siteConfig;
+  // One building, one site: the ids stay the same in every language.
+  const root = absoluteUrl("/");
+  const home = absoluteUrl(pathIn(lang, "/"));
   const ids = {
-    organization: `${home}/#organization`,
-    website: `${home}/#website`,
-    building: `${home}/#building`,
+    organization: `${root}/#organization`,
+    website: `${root}/#website`,
+    building: `${root}/#building`,
   };
   const whatsapp = whatsappUrl(siteConfig.whatsapp);
 
@@ -66,7 +74,7 @@ function graph(): Json {
         alternateName: alternateNames,
         url: home,
         description,
-        inLanguage: language,
+        inLanguage: lang,
         publisher: { "@id": ids.organization },
         about: { "@id": ids.building },
       },
@@ -76,8 +84,8 @@ function graph(): Json {
         name: brandName,
         alternateName: alternateNames,
         url: home,
-        description: `${STORIES}-story waterfront residences and hotel next to Vlora Marina in ${location.city}, ${location.country}, facing the Ionian Sea.`,
-        image: absoluteUrl("/opengraph-image.jpg"),
+        description: say(meta.building, { stories: STORIES }),
+        image: absoluteUrl(shareImage(lang)),
         address: {
           "@type": "PostalAddress",
           streetAddress: location.streetAddress,
@@ -92,20 +100,24 @@ function graph(): Json {
           alternateName: location.cityLocal,
           sameAs: "https://www.wikidata.org/wiki/Q159610",
         },
-        additionalProperty: { "@type": "PropertyValue", name: "Number of floors", value: STORIES },
+        additionalProperty: [
+          { "@type": "PropertyValue", name: meta.floors, value: STORIES },
+          { "@type": "PropertyValue", name: meta.architect, value: "XDGA, Xaveer De Geyter Architects" },
+        ],
       },
     ],
   };
 }
 
 /** Who this is, what the site is and where the building stands, as one linked graph. */
-export function JsonLd() {
+export async function JsonLd() {
+  const lang = await currentLang();
   return (
     <script
       type="application/ld+json"
       // "<" is escaped so that no text in the config can close this tag early.
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(prune(graph())).replace(/</g, "\\u003c"),
+        __html: JSON.stringify(prune(graph(lang))).replace(/</g, "\\u003c"),
       }}
     />
   );

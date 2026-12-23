@@ -2,7 +2,8 @@
 
 import { animate, useMotionValue, useMotionValueEvent, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
-import { compassPoint } from "@/lib/building";
+import { useCopy } from "@/components/copy/copy-provider";
+import { compassIndex } from "@/lib/building";
 import { spring } from "@/lib/motion";
 import { onBearing, type Point } from "@/lib/plan/geometry";
 import { PROTRACTOR } from "@/lib/plan/sheet";
@@ -25,6 +26,7 @@ export function ViewCone({ view, lit, reach }: ViewConeProps) {
   const { eye, bearing, spread } = view;
   const [toX, toY] = eye;
   const still = useReducedMotion();
+  const { compass } = useCopy("deck");
   const x = useMotionValue(toX);
   const y = useMotionValue(toY);
   const turn = useMotionValue(bearing - 225);
@@ -83,7 +85,7 @@ export function ViewCone({ view, lit, reach }: ViewConeProps) {
   const inset = (1.25 / inner) * (180 / Math.PI);
   const marks = [
     { bearing: bearing - spread / 2, at: inner, turn: inset, text: "" },
-    { bearing, at: radius + 1.25, turn: 0, text: ` ${compassPoint(bearing)}` },
+    { bearing, at: radius + 1.25, turn: 0, text: ` ${compass.split(" ")[compassIndex(bearing)]}` },
     { bearing: bearing + spread / 2, at: inner, turn: -inset, text: "" },
   ];
 

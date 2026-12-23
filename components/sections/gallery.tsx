@@ -2,8 +2,9 @@
 
 import { ArrowRight, Pause, Play } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { type ReactNode, useEffect, useState } from "react";
+import { useCopy } from "@/components/copy/copy-provider";
+import { LocalLink } from "@/components/ui/local-link";
 import { MaskedHeading } from "@/components/ui/masked-heading";
 import { duration } from "@/lib/motion";
 
@@ -31,6 +32,7 @@ type GalleryProps = {
 
 /** One frame that plays every render in a loop, beside a written list of what it shows. */
 export function Gallery({ id, eyebrow, title, lead, tone, side = "right", shots, more }: GalleryProps) {
+  const copy = useCopy("gallery");
   const [{ active, past }, setFrame] = useState({ active: 0, past: -1 });
   const [mounted, setMounted] = useState(2);
   const [loaded, setLoaded] = useState<ReadonlySet<string>>(new Set());
@@ -60,10 +62,10 @@ export function Gallery({ id, eyebrow, title, lead, tone, side = "right", shots,
         </MaskedHeading>
         <p className="gallery-lead">{lead}</p>
         {more ? (
-          <Link href={more.href} className="gallery-more">
+          <LocalLink href={more.href} className="gallery-more">
             {more.label}
             <ArrowRight size={15} strokeWidth={1.75} aria-hidden />
-          </Link>
+          </LocalLink>
         ) : null}
       </header>
 
@@ -90,7 +92,7 @@ export function Gallery({ id, eyebrow, title, lead, tone, side = "right", shots,
             type="button"
             className="gallery-toggle"
             onClick={() => setPlaying((on) => !on)}
-            aria-label={playing ? "Pause the pictures" : "Play the pictures"}
+            aria-label={playing ? copy.pause : copy.play}
           >
             {playing ? (
               <Pause size={15} strokeWidth={1.5} aria-hidden />

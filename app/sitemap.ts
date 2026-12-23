@@ -1,25 +1,18 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl, type SiteLocale, siteConfig } from "@/src/lib/site-config";
-
-const { routes, locales } = siteConfig;
+import { openLangs, pathIn } from "@/lib/languages";
+import { alternatesOf } from "@/src/lib/metadata";
+import { absoluteUrl, siteConfig } from "@/src/lib/site-config";
 
 /** When this version was built. Read once here, so the sitemap stays a static file. */
 const built = new Date();
 
-const addressOf = (route: string, { prefix }: SiteLocale) =>
-  absoluteUrl(prefix && route === "/" ? prefix : `${prefix}${route}`);
-
-/** Every route in every language. Add either to the config and it appears here. */
+/** Every route in every open language. Add a page to the config, or a language to the list, and it appears here. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.flatMap((route) => {
-    const languages = Object.fromEntries([
-      ...locales.map((locale) => [locale.language, addressOf(route, locale)]),
-      ["x-default", addressOf(route, locales[0])],
-    ]);
-    return locales.map((locale) => ({
-      url: addressOf(route, locale),
+  return siteConfig.routes.flatMap((route) =>
+    openLangs().map((lang) => ({
+      url: absoluteUrl(pathIn(lang, route)),
       lastModified: built,
-      alternates: locales.length > 1 ? { languages } : undefined,
-    }));
-  });
+      alternates: { languages: alternatesOf(route) },
+    })),
+  );
 }

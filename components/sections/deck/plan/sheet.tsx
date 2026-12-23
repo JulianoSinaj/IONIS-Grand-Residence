@@ -3,11 +3,12 @@
 import { useMotionValueEvent, useTransform } from "motion/react";
 import * as m from "motion/react-m";
 import { type RefObject, useRef } from "react";
+import { useCopy } from "@/components/copy/copy-provider";
 import { Ink } from "@/components/sections/deck/plan/ink";
 import type { View } from "@/components/sections/deck/plan/view-cone";
 import { StatusMark } from "@/components/ui/status-mark";
 import type { Camera } from "@/hooks/use-camera";
-import { type Position, STATUS_LABEL, type Unit, type ZoneId } from "@/lib/building";
+import { type Position, type Unit, type ZoneId } from "@/lib/building";
 import { plateOf } from "@/lib/plan/plates";
 import { shareOf } from "@/lib/plan/sheet";
 import { aimed } from "@/lib/pointer";
@@ -31,6 +32,7 @@ const REACH = { near: 27.1, far: 31 };
 /** The window onto the drawing: pan, zoom, point and pick. */
 export function Sheet({ camera, port, paper, label, zone, units, lit, view, onPoint, onPick }: SheetProps) {
   const { x, y, scale } = camera;
+  const { status } = useCopy("deck");
   const stage = useRef<HTMLDivElement>(null);
   const rest = useRef<ReturnType<typeof setTimeout>>(undefined);
   const upright = useTransform(scale, (value) => 1 / value);
@@ -95,7 +97,7 @@ export function Sheet({ camera, port, paper, label, zone, units, lit, view, onPo
                   <span className="tag-letter">{plan.position}</span>
                   <span key={unit.code} className="tag-state">
                     <StatusMark status={unit.status} />
-                    {STATUS_LABEL[unit.status]}
+                    {status[unit.status]}
                   </span>
                 </m.div>
               );

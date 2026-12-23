@@ -1,6 +1,9 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { HeroFilm } from "@/components/sections/hero-film";
+import { Title } from "@/lib/copy/words";
+import { currentCopy } from "@/lib/copy";
+import { Monogram } from "@/components/ui/monogram";
 
 type HeroPhoto = { src: string; alt: string; position?: string };
 
@@ -13,36 +16,29 @@ type HeroProps = {
   film?: ReactNode;
   /** Small caption over the title. Landing pages use it, the home page does not. */
   eyebrow?: string;
-  /** The page's h1 text; set an `em` for the italic half. */
+  /** The page's h1 text; set an `em` for the italic half. Without one, the hero carries the house's own sign. */
   title?: ReactNode;
   /** Accessible prefix read before the title. */
   titlePrefix?: string;
 };
 
-const HOME_POSTER: HeroPhoto = {
-  src: "/images/renders/pool-day.webp",
-  alt: "The white terraces of The Ionis Grand above its pool deck, with Vlora Marina and the Ionian Sea beyond",
-};
+const HOME_POSTER = "/images/renders/pool-day.webp";
 
 /**
  * The opening every page shares: picture, dusk wash and one line of type. The
  * home page plays its film; each landing page rests on one photograph, which
  * may move.
  */
-export function Hero({
+export async function Hero({
   id = "top",
   photo,
   film,
   eyebrow,
-  title = (
-    <>
-      {"Sculpted by "}
-      <em>Light &amp; Sea</em>
-    </>
-  ),
+  title,
   titlePrefix = "The Ionis Grand: ",
 }: HeroProps = {}) {
-  const picture = photo ?? HOME_POSTER;
+  const { hero } = await currentCopy();
+  const picture: HeroPhoto = photo ?? { src: HOME_POSTER, alt: hero.alt };
   return (
     <section
       id={id}
@@ -75,12 +71,22 @@ export function Hero({
 
       <div className="hero-copy">
         {eyebrow ? <p className="hero-eyebrow data">{eyebrow}</p> : null}
-        <h1 id={`${id}-title`} className="hero-title">
-          <span className="sr-only">{titlePrefix}</span>
-          <span className="block">
-            {title}
-          </span>
-        </h1>
+        {title ? (
+          <h1 id={`${id}-title`} className="hero-title">
+            <span className="sr-only">{titlePrefix}</span>
+            <span className="block">{title}</span>
+          </h1>
+        ) : (
+          <>
+            <Monogram className="hero-mark" weight={2} />
+            <h1 id={`${id}-title`} className="hero-title hero-name" translate="no">
+              The Ionis Grand
+            </h1>
+            <p className="hero-line">
+              <Title of={hero.line} />
+            </p>
+          </>
+        )}
       </div>
 
     </section>

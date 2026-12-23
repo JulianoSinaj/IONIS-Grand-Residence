@@ -3,8 +3,9 @@
 import { type MotionValue, useMotionValueEvent, useTransform } from "motion/react";
 import * as m from "motion/react-m";
 import { useEffect, useLayoutEffect, useRef } from "react";
+import { useDeckWords } from "@/components/sections/deck/words";
 import { type Altimeter, levelForKey } from "@/hooks/use-altimeter";
-import { describeLevel, LEVELS, twoDigits, ZONES } from "@/lib/building";
+import { LEVELS, twoDigits, ZONES } from "@/lib/building";
 import { ALL_LEVELS } from "@/lib/elevation";
 
 /** Distance between two floors on the wheel, in CSS pixels. */
@@ -18,6 +19,7 @@ const BOUNDARY = new Set(ZONES.map((zone) => zone.to));
  */
 export function Wheel({ altimeter }: { altimeter: Altimeter }) {
   const { level, active, byWheel, scrub } = altimeter;
+  const { copy, describe } = useDeckWords();
   const ref = useRef<HTMLDivElement>(null);
 
   // Snapping would fight a programmatic glide, so it is off for its duration.
@@ -65,12 +67,12 @@ export function Wheel({ altimeter }: { altimeter: Altimeter }) {
         className="wheel-track"
         role="slider"
         tabIndex={0}
-        aria-label="Level"
+        aria-label={copy.level}
         aria-orientation="horizontal"
         aria-valuemin={1}
         aria-valuemax={LEVELS}
         aria-valuenow={active}
-        aria-valuetext={describeLevel(active)}
+        aria-valuetext={describe(active)}
         onPointerDown={take}
         onWheel={take}
         onScroll={(event) => {

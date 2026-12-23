@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import { type ReactNode, useRef } from "react";
+import { useCopy } from "@/components/copy/copy-provider";
 import { MaskedHeading } from "@/components/ui/masked-heading";
+import { fill, Title } from "@/lib/copy/words";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { query, scrub } from "@/lib/motion";
-import { MOMENTS, type MomentId } from "./moments";
+import type { MomentId } from "./moments";
 
 type FrameProps = {
   file: string;
@@ -46,15 +48,13 @@ function Frame({ file, alt, near = false, drifts = false, held = false, position
 type MomentProps = {
   id: MomentId;
   tone: "light" | "dark";
-  title: ReactNode;
-  /** The words. */
-  children: ReactNode;
   /** One or two frames, placed by the moment's own layout. */
   pictures: ReactNode;
 };
 
-function Moment({ id, tone, title, children, pictures }: MomentProps) {
-  const label = MOMENTS.find((moment) => moment.id === id)?.label;
+function Moment({ id, tone, pictures }: MomentProps) {
+  const copy = useCopy("day");
+  const { label, title, text } = copy[id];
   return (
     <section
       id={id}
@@ -66,9 +66,15 @@ function Moment({ id, tone, title, children, pictures }: MomentProps) {
       <div className="day-copy">
         <p className="day-hour">{label}</p>
         <MaskedHeading id={`${id}-title`} className="day-title" start="top 85%">
-          {title}
+          <Title of={title} />
         </MaskedHeading>
-        <div className="day-text">{children}</div>
+        <div className="day-text">
+          {text.map((paragraph) => (
+            <p key={paragraph}>
+              {fill(paragraph, { levels: <span className="whitespace-nowrap">{copy.levels}</span> })}
+            </p>
+          ))}
+        </div>
       </div>
       {pictures}
     </section>
@@ -78,6 +84,7 @@ function Moment({ id, tone, title, children, pictures }: MomentProps) {
 /** The building told as one day, from the arrival to the pool after dark. */
 export function Day() {
   const ref = useRef<HTMLDivElement>(null);
+  const copy = useCopy("day");
 
   useGSAP(
     () => {
@@ -120,17 +127,11 @@ export function Day() {
       <Moment
         id="arrival"
         tone="light"
-        title={
-          <>
-            {"Drive in, "}
-            <em>ride up.</em>
-          </>
-        }
         pictures={
           <>
             <Frame
               file="parking.webp"
-              alt="A black saloon on the polished floor of the covered parking, lit by a long line of light"
+              alt={copy.arrival.far}
               position="50% 62%"
               sizes="(min-width: 64rem) 54vw, 100vw"
             />
@@ -138,130 +139,80 @@ export function Day() {
               file="lifts.webp"
               near
               drifts
-              alt="A resident waiting at three steel lifts set in walnut and grey marble"
+              alt={copy.arrival.near}
               position="50% 72%"
               sizes="(min-width: 64rem) 21vw, 58vw"
             />
           </>
         }
-      >
-        <p>
-          Three covered levels sit beneath the tower, <span className="whitespace-nowrap">−1 to −3</span>. The lifts open right there and
-          stop at your floor.
-        </p>
-        <p>
-          Guests come in through the lobby, where the reception desk stands against a wall of
-          walnut. Security looks after the building day and night, and housekeeping keeps your home
-          clean and in good repair.
-        </p>
-      </Moment>
+      />
 
       <Moment
         id="morning"
         tone="light"
-        title={
-          <>
-            {"Run beside "}
-            <em>the water.</em>
-          </>
-        }
         pictures={
           <>
             <Frame
               file="gym.webp"
-              alt="A woman on a treadmill in front of a glass wall over the sea"
+              alt={copy.morning.far}
               position="60% 60%"
               sizes="(min-width: 64rem) 38vw, 100vw"
             />
             <Frame
               file="yacht-deck.webp"
               near
-              alt="The shore and the towers seen from the open deck of a yacht"
+              alt={copy.morning.near}
               position="50% 52%"
               sizes="(min-width: 64rem) 56vw, 84vw"
             />
           </>
         }
-      >
-        <p>
-          In the fitness room every machine faces a glass wall over the marina. The yachts lie
-          just below: step aboard, and the rest of the morning is at sea.
-        </p>
-      </Moment>
+      />
 
       <Moment
         id="noon"
         tone="light"
-        title={
-          <>
-            {"Lunch, "}
-            <em>then the roof.</em>
-          </>
-        }
         pictures={
           <>
             <Frame
               file="restaurant.webp"
-              alt="The dining room, its set tables along tall windows over the sea"
+              alt={copy.noon.far}
               position="20% 70%"
               sizes="(min-width: 64rem) 28vw, 50vw"
             />
             <Frame
               file="roof-lounge.webp"
               near
-              alt="Sofas and marble tables on a planted roof terrace above the city"
+              alt={copy.noon.near}
               position="30% 100%"
               sizes="(min-width: 64rem) 28vw, 50vw"
             />
           </>
         }
-      >
-        <p>The restaurant sets its tables along the windows, above the yachts.</p>
-        <p>
-          Coffee can wait for the roof lounge: deep sofas between planted beds, with the city on
-          one side and the bay on the other.
-        </p>
-      </Moment>
+      />
 
       <Moment
         id="afternoon"
         tone="dark"
-        title={
-          <>
-            {"Four levels down, "}
-            <em>still water.</em>
-          </>
-        }
         pictures={
           <Frame
             file="spa.webp"
             held
-            alt="A guest in a white robe resting beside the indoor pool of the spa"
+            alt={copy.afternoon.far}
             position="100% 76%"
-            sizes="(min-width: 64rem) max(66vw, 75vh), max(100vw, 75vh)"
+            sizes="(min-width: 64rem) max(64vw, 75vh), max(100vw, 75vh)"
           />
         }
-      >
-        <p>
-          The spa has level −4 to itself, lined in walnut and marble: an indoor pool, steam rooms,
-          massages and treatments.
-        </p>
-      </Moment>
+      />
 
       <Moment
         id="evening"
         tone="dark"
-        title={
-          <>
-            {"The pool "}
-            <em>after dark.</em>
-          </>
-        }
         pictures={
           <>
             <Frame
               file="pool-champagne.webp"
-              alt="Champagne on ice beside a small lamp, in a curtained cabana by the pool"
+              alt={copy.evening.far}
               position="50% 62%"
               sizes="(min-width: 64rem) 60vw, 100vw"
             />
@@ -269,19 +220,13 @@ export function Day() {
               file="pool-night-water.webp"
               near
               drifts
-              alt="Two guests in evening dress with their feet in the lit water of the pool"
+              alt={copy.evening.near}
               position="50% 62%"
               sizes="(min-width: 64rem) 20vw, 58vw"
             />
           </>
         }
-      >
-        <p>
-          By day the infinity pool runs level with the sea. At night its water is lit from below,
-          and the cabanas draw their curtains towards the lamps of the marina.
-        </p>
-        <p>The bar pours its drinks in the open air, over the lights of the city.</p>
-      </Moment>
+      />
     </div>
   );
 }

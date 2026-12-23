@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { sq } from "@/lib/copy/sq";
+import { MAIN } from "@/lib/languages";
 import { siteConfig } from "@/src/lib/site-config";
 
 export default function manifest(): MetadataRoute.Manifest {
@@ -6,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: siteConfig.brandName,
     short_name: siteConfig.shortName,
-    description: siteConfig.description,
-    lang: siteConfig.language,
+    description: sq.meta.description,
+    lang: MAIN,
     start_url: "/",
     display: "standalone",
     background_color: siteConfig.themeColor,
