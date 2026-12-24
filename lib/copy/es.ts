@@ -645,7 +645,7 @@ export const es: Copy = {
           { term: "Lectores de pantalla", text: "Cada página tiene un título principal, capítulos en orden y zonas con nombre. Las imágenes están descritas. La torre anuncia la planta elegida, su altura y lo que hay en ella." },
           { term: "Texto más grande", text: "Con el zoom del navegador al 200 %, cada página cabe en la pantalla y nada queda cortado." },
           { term: "Menos movimiento", text: "Si su dispositivo pide menos movimiento, las películas no se cargan y nada se desliza ni flota." },
-          { term: "Idiomas", text: "El sitio se puede leer en albanés, inglés, italiano, francés y español." },
+          { term: "Idiomas", text: "El sitio se puede leer en albanés, inglés, italiano, francés, español y alemán." },
         ],
         text: [],
       },

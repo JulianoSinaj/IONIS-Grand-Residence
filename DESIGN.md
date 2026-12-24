@@ -36,7 +36,7 @@ Boldness is spent on the tower. Everything around it stays quiet.
 
 **Audience.** International buyers and design-literate investors, often on a phone. The job: make them ask for the private dossier of one residence, or a viewing.
 
-**Voice.** Plain, exact, unhurried. Short words a buyer understands at once. Physical nouns (walnut, brass, travertine), real numbers with units, no virtue words about ourselves. Buttons are a verb and an object ("Explore the residences", "Arrange a viewing"). The site is written in five languages, Albanian first (§20). **Body copy speaks to feeling (client, 2026-12-23):** a line should make the reader want to be there, not list what is there ("By day, the sea calls you out. By night, the lights call you home."). Two or three short sentences, addressed to "you". Lists, answers and the dossier stay plain and exact.
+**Voice.** Plain, exact, unhurried. Short words a buyer understands at once. Physical nouns (walnut, brass, travertine), real numbers with units, no virtue words about ourselves. Buttons are a verb and an object ("Explore the residences", "Arrange a viewing"). The site is written in six languages, Albanian first (§20). **Body copy speaks to feeling (client, 2026-12-23):** a line should make the reader want to be there, not list what is there ("By day, the sea calls you out. By night, the lights call you home."). Two or three short sentences, addressed to "you". Lists, answers and the dossier stay plain and exact.
 
 **Client wording that must stay as written:** "The home you want, we have it." (`/residences`).
 
@@ -287,7 +287,7 @@ export default async function Page() {
 1. `ENTRIES` in `components/ui/site-index.tsx`, its word in `shell`, for the nav. Pages only, never home chapters.
 2. `routes` in `src/lib/site-config.ts` for the sitemap.
 3. `app/llms.txt/route.ts` if AI search should know it.
-4. Every word goes in `lib/copy`, in all five files; `npm run copy` finds what is missing. Links are `LocalLink`, written without a language.
+4. Every word goes in `lib/copy`, in all six files; `npm run copy` finds what is missing. Links are `LocalLink`, written without a language.
 
 **Before "done":** check 1440×900 and 390×844, console clean, no horizontal scroll, reduced motion usable, keyboard path (`CLAUDE.md` §5). `npm run typecheck` and `npm run lint`.
 
@@ -391,7 +391,7 @@ Linked from the footer.
 2. `LegalPage` "The same view, *for everyone*": five clauses: standard, what works, what does not yet, how we checked, contact.
 3. Curtain.
 
-It states facts about the site. A change that breaks one, or closes a gap, changes the sentence in all five languages in the same commit. Never write "compliant" without an outside audit.
+It states facts about the site. A change that breaks one, or closes a gap, changes the sentence in all six languages in the same commit. Never write "compliant" without an outside audit.
 
 ### Any other address (404)
 `[...missing]` calls `notFound()`, so `not-found.tsx` opens inside the site's own frame, in the visitor's language: hero "This page *does not exist*", still `shore-dusk`, bar and footer as the ways out. Status 404, `noindex`. Next sends an empty document here and draws the page by script.
@@ -653,7 +653,7 @@ public/         images/, images/renders/, video/, brand/, icons/
 - **Cookie policy:** written by Claude, not by a lawyer; needs the same legal reading. `[ANALYTICS_COOKIE_ID]`, `[MARKETING_COOKIE_ID]`, their providers and durations wait for the client's choice of services.
 - **Legal references** (checked against the official texts, 2026-12-23):
   - Data: GDPR and Law 124/2024. Cookies: ePrivacy Directive Art. 5(3) and Law 54/2024 Art. 158(6).
-  - Consumers: Law 9902/2008 until Law 116/2026 enters into force, six months after its publication in Official Gazette 244 of November 2026. **In May 2027 change the `consumers` clause of the terms in all five languages.**
+  - Consumers: Law 9902/2008 until Law 116/2026 enters into force, six months after its publication in Official Gazette 244 of November 2026. **In May 2027 change the `consumers` clause of the terms in all six languages.**
 - **Draft notice:** the privacy policy, terms and cookie policy say under their lead that they are a draft template for a licensed attorney to review. Set `legal.reviewed` to `true` in `site-config.ts` once one has approved them; the notice then goes from all three.
 - **Legal pages:** the contact form's consent box links to `/privacy-policy` and `/terms-and-conditions`. The client must approve both texts before the form opens.
 - **Terms:** written by Claude, not by a lawyer. Before launch an Albanian lawyer must read them, and the five company details in `legal` in `site-config.ts` need their real values (marked gaps show at the foot of every page until then). They state that the Albanian text prevails over the translations: confirm.
@@ -662,18 +662,18 @@ public/         images/, images/renders/, video/, brand/, icons/
 - **Domain:** not set; canonical links point to `https://example.com` until `NEXT_PUBLIC_SITE_URL`.
 - **Launch details:** confirm the contact details in `site-config.ts` are the final ones; plot coordinates are rounded.
 - **Home:** the last two chapters (shore, questions) are to be revisited.
-- **Translations:** all five were reviewed line by line on 2026-12-23 and are open on the live site. No native speaker has read them yet.
+- **Translations:** the first five were reviewed line by line on 2026-12-23; German was added on 2026-12-24. All six are open on the live site. No native speaker has read them yet.
 
 ---
 
 ## 20. Languages (client, 2026-12-23)
 
-Albanian (main), English, Italian, French, Spanish. Nine were considered; five were chosen.
+Albanian (main), English, Italian, French, Spanish, German. Nine were considered and five chosen; the client added German on 2026-12-24.
 
-- **Addresses:** Albanian has no prefix (`/residences`); the others are `/en`, `/it`, `/fr`, `/es`. `/sq` and `/al` lead to Albanian.
-- **On arrival** the site opens by country: Albania and Kosovo in Albanian; Italian-, French- and Spanish-speaking countries in theirs; countries with several languages by the browser's; everyone else in English. A language picked by hand is kept for a year and wins. Addresses with a prefix never move anyone. Search engines and link previews are never moved either. The country comes from Vercel (`x-vercel-ip-country`), so on a local machine nobody is moved.
-- **`lib/languages.ts`** is the one list. `checked: false` hides a language from the live site (menu, sitemap, hreflang, arrival; its addresses lead to English). All five are `true` since 2026-12-23.
-- **`lib/copy/en.ts`** sets the shape; the other files must match it. Headings are `[roman, italic]`; `{names}` in braces are filled in and must survive translation. Register: sq "ju", it "voi", fr "vous", es "usted". Vlora is Valona in Italian. Names stay: The Ionis Grand, The Ionis Hotel, Vlora Marina, XDGA.
+- **Addresses:** Albanian has no prefix (`/residences`); the others are `/en`, `/it`, `/fr`, `/es`, `/de`. `/sq` and `/al` lead to Albanian.
+- **On arrival** the site opens by country: Albania and Kosovo in Albanian; Italian-, French- and Spanish-speaking countries in theirs; Germany, Austria and Liechtenstein in German; countries with several languages by the browser's; everyone else in English. A language picked by hand is kept for a year and wins. Addresses with a prefix never move anyone. Search engines and link previews are never moved either. The country comes from Vercel (`x-vercel-ip-country`), so on a local machine nobody is moved.
+- **`lib/languages.ts`** is the one list. `checked: false` hides a language from the live site (menu, sitemap, hreflang, arrival; its addresses lead to English). All six are `true`.
+- **`lib/copy/en.ts`** sets the shape; the other files must match it. Headings are `[roman, italic]`; `{names}` in braces are filled in and must survive translation. Register: sq "ju", it "voi", fr "vous", es "usted", de "Sie". Vlora is Valona in Italian. The dossier is "Exposé" in German. Names stay: The Ionis Grand, The Ionis Hotel, Vlora Marina, XDGA.
 - **Chooser:** the current language as two letters in the bar, opening a list of names in their own language; one row of letters in the phone menu. No flags: a flag is a country, not a language.
 - **Layout:** text runs up to a third longer than the English. Titles that never wrap must be checked in Albanian and Spanish, the longest.
 - Decimals take a comma except in English.

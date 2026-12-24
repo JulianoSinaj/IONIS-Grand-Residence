@@ -645,7 +645,7 @@ export const it: Copy = {
           { term: "Screen reader", text: "Ogni pagina ha un titolo principale, capitoli in ordine e aree con un nome. Le immagini sono descritte. La torre annuncia il piano scelto, la sua altezza e che cosa vi si trova." },
           { term: "Testo più grande", text: "Con lo zoom del browser al 200% ogni pagina resta nello schermo e nulla viene tagliato." },
           { term: "Meno movimento", text: "Se il vostro dispositivo chiede meno movimento, i filmati non vengono caricati e nulla scorre o fluttua." },
-          { term: "Lingue", text: "Il sito si legge in albanese, inglese, italiano, francese e spagnolo." },
+          { term: "Lingue", text: "Il sito si legge in albanese, inglese, italiano, francese, spagnolo e tedesco." },
         ],
         text: [],
       },

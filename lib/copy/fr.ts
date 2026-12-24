@@ -645,7 +645,7 @@ export const fr: Copy = {
           { term: "Lecteurs d’écran", text: "Chaque page a un titre principal, des chapitres dans l’ordre et des zones nommées. Les images sont décrites. La tour annonce l’étage choisi, sa hauteur et ce qui s’y trouve." },
           { term: "Texte agrandi", text: "Avec un zoom de 200 % dans le navigateur, chaque page tient dans l’écran et rien n’est coupé." },
           { term: "Moins d’animations", text: "Si votre appareil demande moins d’animations, les films ne se chargent pas et rien ne glisse ni ne flotte." },
-          { term: "Langues", text: "Le site se lit en albanais, anglais, italien, français et espagnol." },
+          { term: "Langues", text: "Le site se lit en albanais, anglais, italien, français, espagnol et allemand." },
         ],
         text: [],
       },

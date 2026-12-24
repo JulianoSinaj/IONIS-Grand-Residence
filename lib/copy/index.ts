@@ -1,12 +1,13 @@
 import { lang as rootLang } from "next/root-params";
 import { isLang, type Lang, MAIN } from "@/lib/languages";
+import { de } from "./de";
 import { type Copy, en } from "./en";
 import { es } from "./es";
 import { fr } from "./fr";
 import { it } from "./it";
 import { sq } from "./sq";
 
-export const COPY: Record<Lang, Copy> = { sq, en, it, fr, es };
+export const COPY: Record<Lang, Copy> = { sq, en, it, fr, es, de };
 
 /** The language of the page being rendered. Server components only. */
 export async function currentLang(): Promise<Lang> {

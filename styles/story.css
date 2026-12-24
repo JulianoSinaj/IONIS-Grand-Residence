@@ -20,7 +20,7 @@
   letter-spacing: -0.026em;
   text-wrap: nowrap;
 }
-/* Its second line is the longest of the five languages and never wraps. */
+/* Its second line is the longest of the six languages and never wraps. */
 .story-title:lang(sq) {
   /* Room for the tail of Ç above the dots of Ë. */
   line-height: 1.08;

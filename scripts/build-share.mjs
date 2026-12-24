@@ -20,6 +20,7 @@ const LINES = {
   it: "29 piani sul lungomare di Valona",
   fr: "29 étages sur le front de mer de Vlora",
   es: "29 plantas en el paseo marítimo de Vlora",
+  de: "29 Etagen an der Uferpromenade von Vlora",
 };
 
 const page = (lang, line) => `<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>

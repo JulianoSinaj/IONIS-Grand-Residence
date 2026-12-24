@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 const source = readFileSync(new URL("../lib/countries.ts", import.meta.url), "utf8");
 const codes = [...source.matchAll(/^\s+\["([A-Z]{2})"/gm)].map(([, code]) => code);
 
-const tables = ["sq", "it", "fr", "es"].map((lang) => {
+const tables = ["sq", "it", "fr", "es", "de"].map((lang) => {
   const names = new Intl.DisplayNames(lang, { type: "region", fallback: "none" });
   // The long names of these three are official titles nobody searches for.
   const plain = new Intl.DisplayNames(lang, { type: "region", style: "short" });

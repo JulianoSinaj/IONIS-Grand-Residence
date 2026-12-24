@@ -6,7 +6,7 @@ Gjendja më 23 dhjetor 2026, ora 15:25. Të 20 punët kanë mbaruar. Këtu janë
 
 ## 1. Përmbledhje
 
-- **Faqe të reja:** politika e privatësisë, termat dhe kushtet, politika e cookie-ve, politika e rimbursimit, deklarata e aksesueshmërisë dhe një faqe 404. Të gjitha në pesë gjuhë: shqip, anglisht, italisht, frëngjisht, spanjisht.
+- **Faqe të reja:** politika e privatësisë, termat dhe kushtet, politika e cookie-ve, politika e rimbursimit, deklarata e aksesueshmërisë dhe një faqe 404. Të gjitha në gjashtë gjuhë: shqip, anglisht, italisht, frëngjisht, spanjisht, gjermanisht.
 - **Gjurmimi:** faqja nuk ka asnjë mjet analitike, reklamash apo gjurmimi, dhe asnjë përmbajtje të ngarkuar nga kompani të tjera.
 - **Formulari:** kërkon vetëm emrin, emailin, interesin dhe shënimin e kutisë së pëlqimit.
 - **Mungojnë:** të dhënat e shoqërisë, 11 shifrat e rimbursimit dhe miratimi i avokatit (seksioni 7).

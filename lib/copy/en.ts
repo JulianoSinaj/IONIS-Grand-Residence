@@ -682,7 +682,7 @@ export const en = {
           { term: "Screen readers", text: "Each page has one main heading, chapters in order and named regions. Pictures are described. The tower speaks the chosen floor, its height and what is on it." },
           { term: "Larger text", text: "Zoomed to 200% in the browser, every page still fits the screen and nothing is cut away." },
           { term: "Less motion", text: "If your device asks for less motion, the films do not load and nothing slides or drifts." },
-          { term: "Languages", text: "The website can be read in Albanian, English, Italian, French and Spanish." },
+          { term: "Languages", text: "The website can be read in Albanian, English, Italian, French, Spanish and German." },
         ],
         text: [],
       },

@@ -1,4 +1,5 @@
 /** Compares every translation with the English: same keys, same number of lines, same {names}, nothing empty or left in English. */
+import { de } from "../lib/copy/de.ts";
 import { en } from "../lib/copy/en.ts";
 import { es } from "../lib/copy/es.ts";
 import { fr } from "../lib/copy/fr.ts";
@@ -14,7 +15,7 @@ const names = (text) => [...new Set(text.match(/\{\w+\}/g) ?? [])].sort().join("
 const source = new Map(flat(en));
 let faults = 0;
 
-for (const [lang, copy] of Object.entries({ sq, it, fr, es })) {
+for (const [lang, copy] of Object.entries({ sq, it, fr, es, de })) {
   const words = new Map(flat(copy));
   const report = (path, what) => {
     faults += 1;

@@ -646,7 +646,7 @@ export const sq: Copy = {
           { term: "Lexuesit e ekranit", text: "Çdo faqe ka një titull kryesor, kapituj me radhë dhe zona të emërtuara. Fotografitë janë të përshkruara. Kulla thotë me zë katin e zgjedhur, lartësinë e tij dhe çfarë ka në të." },
           { term: "Tekst më i madh", text: "Me zmadhim 200% në shfletues, çdo faqe e ruan vendin në ekran dhe asgjë nuk pritet." },
           { term: "Më pak lëvizje", text: "Nëse pajisja juaj kërkon më pak lëvizje, filmat nuk ngarkohen dhe asgjë nuk rrëshqet." },
-          { term: "Gjuhët", text: "Faqja lexohet në shqip, anglisht, italisht, frëngjisht dhe spanjisht." },
+          { term: "Gjuhët", text: "Faqja lexohet në shqip, anglisht, italisht, frëngjisht, spanjisht dhe gjermanisht." },
         ],
         text: [],
       },

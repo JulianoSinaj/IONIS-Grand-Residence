@@ -1,6 +1,6 @@
 /**
  * The languages of the site. Albanian is the main one and has no prefix in its
- * address; the others open at /en, /it, /fr and /es.
+ * address; the others open at /en, /it, /fr, /es and /de.
  *
  * `checked`: the translation has been reviewed and may be published. Set it to
  * false and the language works everywhere except on the live site.
@@ -11,6 +11,7 @@ export const LANGUAGES = {
   it: { name: "Italiano", short: "IT", locale: "it_IT", checked: true },
   fr: { name: "Français", short: "FR", locale: "fr_FR", checked: true },
   es: { name: "Español", short: "ES", locale: "es_ES", checked: true },
+  de: { name: "Deutsch", short: "DE", locale: "de_DE", checked: true },
 } as const;
 
 export type Lang = keyof typeof LANGUAGES;
@@ -52,6 +53,7 @@ const COUNTRIES: Record<Exclude<Lang, "en">, string> = {
   it: "IT SM VA",
   fr: "FR MC GP MQ GF RE YT PM WF PF NC BL MF MA DZ TN SN CI ML BF NE TG BJ GA CG CD CM GN MG",
   es: "ES AD MX AR CO CL PE VE EC GT CU BO DO HN PY SV NI CR PA UY PR GQ",
+  de: "DE AT LI",
 };
 /** Countries of several languages: there the browser's own language decides. */
 const MIXED = new Set("CH BE LU CA MK ME".split(" "));

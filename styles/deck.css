@@ -538,7 +538,7 @@
 /* Narrow phones and large type: the count already says what the marks show.
    In the languages with longer words it takes the whole bar sooner. */
 @container (max-width: 22rem) {
-  .bar-marks:is(:lang(it), :lang(fr), :lang(es)) {
+  .bar-marks:is(:lang(it), :lang(fr), :lang(es), :lang(de)) {
     display: none;
   }
 }
